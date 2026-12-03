@@ -4,6 +4,16 @@ All notable changes to `ar5iv-css` are documented here. The format is
 loosely based on [Keep a Changelog](https://keepachangelog.com/), and
 the project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+- **Images on one line of a `center`, `flushleft` or `flushright` sit side by side** (latexml-oxide issue 1134):
+  latexml-oxide now sets the inline boxes of one TeX line in an aligning environment as one aligned paragraph
+  (`ltx_p` with `ltx_align_center`, `ltx_align_left` or `ltx_align_right`), as TeX's `\leavevmode` paragraph sets them.
+  An image there is an inline block, so the line's images share one row, centred or flush as the environment says.
+  The small-icon rule for images in a paragraph, which sizes them as letter-high glyphs, skipped only centred
+  paragraphs; it now skips flush-aligned ones too, where it had shrunk a line of figures to 1rem icons.
+
 ## 0.9.6 — 2026-11-26
 
 A patch release for latexml-oxide 0.8.0. A display in a table cell, `\parbox`, minipage or note draws no scrollbar:
