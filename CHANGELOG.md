@@ -13,6 +13,10 @@ the project follows [semantic versioning](https://semver.org/).
   An image there is an inline block, so the line's images share one row, centred or flush as the environment says.
   The small-icon rule for images in a paragraph, which sizes them as letter-high glyphs, skipped only centred
   paragraphs; it now skips flush-aligned ones too, where it had shrunk a line of figures to 1rem icons.
+- **A figure's child wider than the column stays in reach** (latexml-oxide issue 1135): the figure is a column flexbox
+  with `align-items: center`, so a too-wide child (a wide tabular or a `verbatim` block without `\centering`) was
+  centred past the left edge of the page, where no scrollbar reaches it. Under `align-items: safe center` it starts at
+  the figure's left edge and overflows to the right, as TeX's overfull box does; a child that fits is centred as before.
 
 ## 0.9.6 — 2026-11-26
 
