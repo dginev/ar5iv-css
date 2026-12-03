@@ -4,6 +4,14 @@ All notable changes to `ar5iv-css` are documented here. The format is
 loosely based on [Keep a Changelog](https://keepachangelog.com/), and
 the project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+- **A figure's child wider than the column stays in reach** (latexml-oxide issue 1135): the figure is a column flexbox
+  with `align-items: center`, so a too-wide child (a wide tabular or a `verbatim` block without `\centering`) was
+  centred past the left edge of the page, where no scrollbar reaches it. Under `align-items: safe center` it starts at
+  the figure's left edge and overflows to the right, as TeX's overfull box does; a child that fits is centred as before.
+
 ## 0.9.6 — 2026-11-26
 
 A patch release for latexml-oxide 0.8.0. A display in a table cell, `\parbox`, minipage or note draws no scrollbar:

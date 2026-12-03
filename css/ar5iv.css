@@ -2723,6 +2723,14 @@ svg foreignObject > .ltx_foreignobject_container {
   text-align: center;
   margin: var(--space-xl) auto;
 }
+/* `safe`: a child wider than the figure starts at its left edge, as TeX's overfull box sticks out to the right,
+   instead of spilling off-screen to the left where no scrollbar reaches it (latexml-oxide issue 1135). In @supports,
+   so the minifier keeps `center` for engines without `safe`. */
+@supports (align-items: safe center) {
+  :not(.ltx_flex_cell) > .ltx_figure {
+    align-items: safe center;
+  }
+}
 /* tables use their usual block display with automatic overflow-x;
    unsolved: should we allow growth into the margins for very wide tables?
              or introduce a separate pop-out display mode?
