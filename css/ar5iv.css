@@ -2140,6 +2140,11 @@ blockquote.ltx_epigraph {
 .ltx_author_notes .ltx_graphics {
   display: inline-block;
 }
+/* Images in an aligned line: latexml-oxide sets the inline boxes of one TeX line in a center, flushleft or flushright
+   as one aligned paragraph (latexml-oxide #1134, OD #1200), so they sit side by side as TeX sets them. */
+.ltx_p:is(.ltx_align_center, .ltx_align_left, .ltx_align_right) > .ltx_graphics {
+  display: inline-block;
+}
 
 /* Note 1: The common use of negations is likely a sign we need more work in the data model
    for subfigures and images in general... but it's a start. */
@@ -2185,11 +2190,12 @@ blockquote.ltx_epigraph {
    Size them close to letter-height. See 2108.04810 (math mtext case),
    1502.04633 (height intentionally unset for inline-diagram cases),
    and 1712.01103 (min-* needs !important against per-element style
-   attributes). */
+   attributes). A paragraph aligned by center, flushleft or flushright
+   holds a line of figures, not glyphs (latexml-oxide #1134). */
 :is(
   :not(.ltx_eqn_cell) > math mtext,
   :not(:is(.ltx_flex_cell, .ltx_figure, .ltx_transformed_inner, .ltx_td, .ltx_th))
-    > .ltx_p:not(.ltx_align_center)
+    > .ltx_p:not(.ltx_align_center, .ltx_align_left, .ltx_align_right)
 ) :is(img, object):is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square) {
   width: 1rem;
   /* height intentionally not set; see 1502.04633 above Observation 3.2 */
