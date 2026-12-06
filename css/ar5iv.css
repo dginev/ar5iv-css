@@ -3265,6 +3265,17 @@ span.ltx_transformed_inner {
 
 @layer components {  /* resume layered rules */
 
+/* A Unicode stand-in (latexml-oxide writes it as data-standin on an element
+   classed ltx_standin, e.g. a FontAwesome icon's twin) draws its text only
+   where no other stylesheet draws the element: Font Awesome's own ::before
+   outranks this zero-specificity rule once its stylesheet loads, so an icon
+   shows one glyph online or offline (latexml-oxide OD #1249). */
+:where(.ltx_standin)::before { content: attr(data-standin); }
+/* A named inline image another stylesheet makes an inline-block (Font
+   Awesome's icons, on whatever element they collapsed into) takes no
+   paragraph indent. */
+:where([role="img"]) { text-indent: 0; }
+
 /* \phantom - hide content but still allocate stand-in space */
 .ltx_phantom {
   visibility: hidden;

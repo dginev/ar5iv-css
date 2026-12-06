@@ -7,6 +7,11 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **A FontAwesome icon shows one glyph, online or offline** (latexml-oxide OD #1249): latexml-oxide links Font
+  Awesome's stylesheet and writes an icon's Unicode stand-in as `data-standin` on an element classed `ltx_standin`.
+  `:where(.ltx_standin)::before` draws the stand-in at zero specificity, so Font Awesome's own `::before` wins once its
+  stylesheet loads; offline, the stand-in shows. `:where([role="img"])` keeps such an icon from taking a paragraph
+  indent.
 - **Images on one line of a `center`, `flushleft` or `flushright` sit side by side** (latexml-oxide issue 1134):
   latexml-oxide now sets the inline boxes of one TeX line in an aligning environment as one aligned paragraph
   (`ltx_p` with `ltx_align_center`, `ltx_align_left` or `ltx_align_right`), as TeX's `\leavevmode` paragraph sets them.
