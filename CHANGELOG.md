@@ -8,7 +8,7 @@ the project follows [semantic versioning](https://semver.org/).
 
 ### Fixed
 - **A `smallmatrix`, `{subarray}` and `\substack` set their rows close to TeX's in Chrome; Firefox keeps its own row
-  gap (SCRIPTARRAYFF)** (latexml-oxide issue 1254): latexml-oxide marks the `<mtable>` of these scriptstyle arrays (and
+  gap** (latexml-oxide issue 1254): latexml-oxide marks the `<mtable>` of these scriptstyle arrays (and
   of mathtools' and physics' small matrices and AMS-TeX's `\Sb`) with `ltx_scriptstyle_array`; its cells take 0.15ex
   of vertical padding and `line-height: 1`, and a table nested in such a cell (a `pmatrix` in a `smallmatrix`) keeps
   its own row height. Measured in Chrome, a 2×2 `smallmatrix`'s rows stand 0.64 em apart (0.70 before; pdflatex
