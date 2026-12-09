@@ -266,13 +266,19 @@ math mtd[columnalign="right"] {
 math mtd[columnalign="left"] {
   justify-items: start;
 }
-/* The scriptstyle arrays (smallmatrix, subarray, \substack) set their rows as tight as TeX's, whose rows
-   stand amsmath's \lineskip apart (latexml-oxide issue 1254); line-height: 1 trims the full-size line
-   Firefox gives each row. Mirrors latexml-oxide's LaTeXML.css. */
+/* The scriptstyle arrays (smallmatrix, subarray, \substack) set their rows close to TeX's (latexml-oxide
+   issue 1254): TeX sets a smallmatrix's rows a \baselineskip of 6pt (at 10pt) apart, a subarray's by the
+   script fonts' fontdimens, and a \lineskip only where their ink would come closer (amsmath.sty).
+   line-height: 1 trims the full-size line Firefox gives each row; a table nested in such a cell (a pmatrix
+   in a smallmatrix) keeps its own row height.
+   Mirrors latexml-oxide's LaTeXML.css. */
 math mtable.ltx_scriptstyle_array > mtr > mtd {
   padding-top: 0.15ex;
   padding-bottom: 0.15ex;
   line-height: 1;
+}
+math mtable.ltx_scriptstyle_array > mtr > mtd mtable:not(.ltx_scriptstyle_array) {
+  line-height: normal;
 }
 /* Sometimes .ltx_markedasmath may contain an actual math element
    with a textual trailing dot, say in a <td> (1910.08129)
