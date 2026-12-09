@@ -7,6 +7,11 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **enumitem's description `style=nextline` and `style=multiline` are laid out** (latexml-oxide issue 1210): latexml-oxide
+  marks such a list `ltx_description_nextline` or `ltx_description_multiline`. The item text starts at the list's indent
+  (3em, or the list's own `leftmargin=`); a nextline label wider than the indent takes its own line above the text; a
+  multiline label wraps inside a column of at most half the list, its words whole. The same rules ship in latexml-oxide's
+  bundled LaTeXML.css. `dist/ar5iv.min.css` is rebuilt, which also brings in the CSS of #79 and #80.
 - **Images on one line of a `center`, `flushleft` or `flushright` sit side by side** (latexml-oxide issue 1134):
   latexml-oxide now sets the inline boxes of one TeX line in an aligning environment as one aligned paragraph
   (`ltx_p` with `ltx_align_center`, `ltx_align_left` or `ltx_align_right`), as TeX's `\leavevmode` paragraph sets them.
