@@ -3737,6 +3737,63 @@ dl.ltx_description dl.ltx_description dd {
   margin-bottom: 0.75em;
 }
 
+/* enumitem style=nextline / style=multiline (latexml-oxide issue 1210): the LaTeXML binding marks a description
+   list .ltx_description_nextline or .ltx_description_multiline. The item text starts at the list's body indent
+   (the 3em of `dl.ltx_description dd.ltx_item`). nextline: the label sits in the indent, or takes its own line
+   when wider; multiline: the label wraps inside the indent. Both styles are defined against the list's margin,
+   so a list's own leftmargin=<length> (--ltx-enum-leftmargin on the list itself) is its indent here. */
+dl.ltx_description_nextline,
+dl.ltx_description_multiline {
+  --ltx-desc-indent: 3em;
+}
+dl.ltx_description.ltx_description_nextline[style*="--ltx-enum-leftmargin"],
+dl.ltx_description.ltx_description_multiline[style*="--ltx-enum-leftmargin"] {
+  --ltx-desc-indent: var(--ltx-enum-leftmargin);
+}
+/* nextline: a fixed-width formatting root beside the floated label, pushed below a label wider than the indent;
+   an empty body still holds its label's line. */
+dl.ltx_description.ltx_description_nextline > dt.ltx_item {
+  clear: inline-start;
+  box-sizing: border-box;
+  min-inline-size: var(--ltx-desc-indent);
+  max-inline-size: 100%;
+  margin-inline-end: 0;
+  padding-inline-end: 0.5em;
+}
+dl.ltx_description.ltx_description_nextline > dd.ltx_item {
+  display: flow-root;
+  box-sizing: border-box;
+  inline-size: calc(100% - var(--ltx-desc-indent));
+  margin-inline-start: var(--ltx-desc-indent);
+  min-block-size: 1lh;
+}
+/* multiline: a two-column grid, the label wrapping in the indent's column; a label word wider than the indent
+   widens the column up to half the list (the body keeps the other half, or all but the indent when the indent
+   is wider), then breaks; it never
+   hyphenates (the enclosing .ltx_para's hyphens:auto would let the column's min-content split it). A nested
+   list's label keeps the body's item spacing below it. */
+dl.ltx_description.ltx_description_multiline {
+  display: grid;
+  grid-template-columns: minmax(var(--ltx-desc-indent), min-content) minmax(min(50%, 100% - var(--ltx-desc-indent)), 1fr);
+  align-items: baseline;
+}
+dl.ltx_description.ltx_description_multiline > dt.ltx_item {
+  grid-column: 1;
+  float: none;
+  text-align: start;
+  margin-inline-end: 0;
+  padding-inline-end: 0.5em;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+dl.ltx_description dl.ltx_description.ltx_description_multiline > dt.ltx_item {
+  margin-bottom: 0.75em;
+}
+dl.ltx_description.ltx_description_multiline > dd.ltx_item {
+  grid-column: 2;
+  margin-inline-start: 0;
+}
+
 /* Lists inside a table-containing figure
    should still be left-aligned.
    See 2005.00832, Table IV, for example */
