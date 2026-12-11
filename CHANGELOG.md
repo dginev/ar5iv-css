@@ -25,6 +25,11 @@ the project follows [semantic versioning](https://semver.org/).
   - *A framed image in a gallery cell stays in its cell* (`\fbox{\includegraphics…}` in a subfigure): the frame is capped
     at the cell, border inside, and the image is capped at the frame; it had kept the image's natural width.
   - *A long unbreakable run in a bibliography entry breaks at the column's edge* (a URL printed as plain text).
+- **A picture alone in a figure, and a verbatim line, wider than the column stay in reach.** Here TeX's own box
+  runs past the text column too (an overfull box), so these two rules depart from the page scrolling sideways:
+  - *A picture standing alone in a figure and wider than the column is scaled down to it*, viewBox and all. A
+    picture that fits keeps its natural size, and a gallery's panel is left to its cell.
+  - *A verbatim block's over-long line scrolls inside the block*, as a listing's already does, not the whole page.
 
 ## 0.9.6 — 2026-11-26
 

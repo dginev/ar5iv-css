@@ -2488,6 +2488,13 @@ svg {
   width: min(var(--main-width), 100%);
   height: auto;
 }
+/* A picture standing alone in a figure and wider than the column is scaled down to it, viewBox and all, as an
+   over-wide graphic is capped by its box; one that fits keeps its natural size (2405.19920's tikzDevice plot). A
+   gallery's panel is left to its cell, which grows to fit the picture. */
+:not(.ltx_flex_cell) > .ltx_figure > .ltx_inline-block > svg.ltx_picture:only-child:not(foreignObject *) {
+  max-width: min(var(--main-width), 100%);
+  height: auto;
+}
 
 /*SVG (pgf/tikz & xy) basics */
 svg text,
@@ -3991,6 +3998,12 @@ span.ltx_framed {
    newlines would render as blank lines. */
 .ltx_verbatim:not(code) {
   white-space: pre;
+}
+/* A verbatim block's line wider than the column scrolls inside the block, as a listing's does, not the page
+   (2302.04761's `spverbatim`, which TeX breaks at spaces). */
+pre.ltx_verbatim {
+  max-width: 100%;
+  overflow-x: auto;
 }
 .ltx_verbatim .ltx_parbox {
   white-space: normal;
