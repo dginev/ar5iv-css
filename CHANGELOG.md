@@ -7,6 +7,11 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **An image inside a figure panel's table or picture keeps its size** (ar5iv issue 57): the rules that make a
+  subfigure's image fill its panel (`width: 100%; height: auto`, and a 7-20rem `min-width` by panel count) matched any
+  image under the panel, so the small framed insets of a tabular, or an image in a picture's `foreignObject`, lost the
+  width and height LaTeXML gave them and painted at their natural size, covering the rest of the figure. They now apply
+  only to an image that is not inside a table cell or a `foreignObject`; a panel's own image fills its cell as before.
 - **Images on one line of a `center`, `flushleft` or `flushright` sit side by side** (latexml-oxide issue 1134):
   latexml-oxide now sets the inline boxes of one TeX line in an aligning environment as one aligned paragraph
   (`ltx_p` with `ltx_align_center`, `ltx_align_left` or `ltx_align_right`), as TeX's `\leavevmode` paragraph sets them.

@@ -2210,9 +2210,10 @@ mtext > .ltx_graphics,
   /* see 1502.04633 at (3.3) for a width overflow example */
   max-width: calc(0.9 * var(--main-width)) !important;
 }
-.ltx_flex_cell .ltx_img_landscape,
-.ltx_flex_cell .ltx_img_portrait,
-.ltx_flex_cell .ltx_img_square {
+/* A panel's own image fills its cell; an image inside a table cell or an SVG
+   foreignObject of the panel keeps the size LaTeXML gave it (2201.05989 Fig. 1:
+   framed insets in a tabular, 94x79, painted at 744x626; 1703.01909). */
+.ltx_flex_cell :is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(:where(.ltx_td, .ltx_th, foreignObject) *) {
   width: 100%;
   height: auto;
   max-height: var(--main-width);
@@ -2311,17 +2312,17 @@ mtext > .ltx_graphics,
   max-width: 100%;
   overflow-x: auto;
 }
-.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_2 img.ltx_graphics {
+.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_2 img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
   min-width: 20rem;
 }
-.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_3 img.ltx_graphics {
+.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_3 img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
   min-width: 15rem;
 }
-.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_4 img.ltx_graphics {
+.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_4 img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
   min-width: 10rem;
 }
 /* default: */
-.ltx_flex_figure > .ltx_flex_cell img.ltx_graphics {
+.ltx_flex_figure > .ltx_flex_cell img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
   min-width: 7rem;
 }
 
