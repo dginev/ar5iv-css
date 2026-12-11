@@ -53,6 +53,11 @@ the project follows [semantic versioning](https://semver.org/).
 - **A listing line's label no longer overprints its code**: an algorithm line's `Require:` or `Ensure:` label (and a
   long line number) was clipped to a fixed 1.3rem box and ran into the code after it; the box now grows with its label
   (`min-width` instead of `width`), as LaTeX widens an item label wider than `\labelwidth`. Numbered lines are unchanged.
+- **A picture alone in a figure, and a verbatim line, wider than the column stay in reach.** Here TeX's own box
+  runs past the text column too (an overfull box), so these two rules depart from the page scrolling sideways:
+  - *A picture standing alone in a figure and wider than the column is scaled down to it*, viewBox and all. A
+    picture that fits keeps its natural size, and a gallery's panel is left to its cell.
+  - *A verbatim block's over-long line scrolls inside the block*, as a listing's already does, not the whole page.
 
 ## 0.9.9 — 2026-12-20
 
