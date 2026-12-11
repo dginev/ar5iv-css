@@ -4,6 +4,15 @@ All notable changes to `ar5iv-css` are documented here. The format is
 loosely based on [Keep a Changelog](https://keepachangelog.com/), and
 the project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+- **An image inside a figure panel's table or picture keeps its size** (ar5iv issue 57): the rules that make a
+  subfigure's image fill its panel (`width: 100%; height: auto`, and a 7-20rem `min-width` by panel count) matched any
+  image under the panel, so the small framed insets of a tabular, or an image in a picture's `foreignObject`, lost the
+  width and height LaTeXML gave them and painted at their natural size, covering the rest of the figure. They now apply
+  only to an image that is not inside a table cell or a `foreignObject`; a panel's own image fills its cell as before.
+
 ## 0.9.9 — 2026-12-20
 
 A patch release for latexml-oxide 0.8.1's footnotes: a note's mark opens the note as a native popover,
