@@ -7,6 +7,12 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **Verbatim and listing lines that TeX breaks wrap instead of widening the page** (ar5iv issues 130 and 341):
+  latexml-oxide marks a verbatim whose spaces TeX may break at (spverbatim, latex.ltx `\@vobeyspaces`)
+  `ltx_verbatim_breakspaces`, and a listings `breaklines=true` listing `ltx_lst_breaklines`; its LaTeXML.css wraps
+  both, but ar5iv.css kept them `pre`, so a long prompt or code line ran past the page and the page scrolled
+  sideways. The two classes now wrap here too: a breakspaces verbatim at its spaces, a breaklines line at its spaces
+  and else inside a word, with `!important` and one more class than the `pre` rules for arXiv's later theme layer.
 - **Images on one line of a `center`, `flushleft` or `flushright` sit side by side** (latexml-oxide issue 1134):
   latexml-oxide now sets the inline boxes of one TeX line in an aligning environment as one aligned paragraph
   (`ltx_p` with `ltx_align_center`, `ltx_align_left` or `ltx_align_right`), as TeX's `\leavevmode` paragraph sets them.

@@ -3080,6 +3080,17 @@ svg foreignObject > .ltx_foreignobject_container {
      Witness html_feedback#6632. */
   white-space: pre !important;
 }
+/* A listings `breaklines=true` line longer than \linewidth breaks (lstmisc.sty:1308-1326): at its
+   spaces, else inside a word. latexml-oxide marks such a listing `ltx_lst_breaklines` (its
+   LaTeXML.css carries the same two rules); `!important` and the extra class outrank the `pre`
+   rules above, for the reason given there. Witness: the prompts in 2302.04761 (ar5iv issue 341). */
+.ltx_listing.ltx_lst_breaklines .ltx_listingline {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+.ltx_listing.ltx_lst_breaklines .ltx_lst_space {
+  white-space: pre-wrap !important;
+}
 /* for now hide the download button for listings,
    needs some styling thought and also ensuring it works. */
 .ltx_listing_data {
@@ -3961,6 +3972,11 @@ span.ltx_framed {
    newlines would render as blank lines. */
 .ltx_verbatim:not(code) {
   white-space: pre;
+}
+/* A verbatim whose spaces TeX may break at (spverbatim's `\mbox{}\space`, latex.ltx
+   `\@vobeyspaces`) wraps there; latexml-oxide marks it `ltx_verbatim_breakspaces`. */
+.ltx_verbatim.ltx_verbatim_breakspaces {
+  white-space: pre-wrap;
 }
 .ltx_verbatim .ltx_parbox {
   white-space: normal;
