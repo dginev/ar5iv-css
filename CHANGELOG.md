@@ -17,6 +17,14 @@ the project follows [semantic versioning](https://semver.org/).
   with `align-items: center`, so a too-wide child (a wide tabular or a `verbatim` block without `\centering`) was
   centred past the left edge of the page, where no scrollbar reaches it. Under `align-items: safe center` it starts at
   the figure's left edge and overflows to the right, as TeX's overfull box does; a child that fits is centred as before.
+- **The page no longer scrolls sideways where the PDF keeps its content on the page**, in three places:
+  - *A shared affiliation spans the author block.* When only the last author carries an affiliation, it is set across
+    the whole author row, as the PDF centres it under all the names. It was placed from the last author's column on
+    narrow screens, which pushed it past the right edge. Its box is now the author block, or on wide screens the
+    document, where the margin-note stack keeps its own box.
+  - *A framed image in a gallery cell stays in its cell* (`\fbox{\includegraphics…}` in a subfigure): the frame is capped
+    at the cell, border inside, and the image is capped at the frame; it had kept the image's natural width.
+  - *A long unbreakable run in a bibliography entry breaks at the column's edge* (a URL printed as plain text).
 
 ## 0.9.6 — 2026-11-26
 
