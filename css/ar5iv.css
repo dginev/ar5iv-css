@@ -506,6 +506,22 @@ span.ltx_personname > .ltx_break + .ltx_break {
 .ltx_authors:has(> :nth-child(2)):not(:has(> *:not(:last-child) .ltx_role_affiliation)):has( :last-child.ltx_role_affiliation) {
   margin-bottom: var(--space-xl);
 }
+/* The shared affiliation spans the author block, as the PDF centres it under all the names: its box is the block
+   (on wide screens, the document the block fills), not the last author's column, which the narrow-screen note rule
+   positions, so the page no longer scrolls sideways (2205.06175). The wide-screen margin-note stack needs the
+   document as its box, so the block is positioned on narrow screens only. */
+.ltx_authors:has(> :nth-child(2)):not(:has(> *:not(:last-child) .ltx_role_affiliation)) .ltx_creator:has(:last-child.ltx_role_affiliation) {
+  position: static;
+}
+.ltx_authors:has(> :nth-child(2)):not(:has(> *:not(:last-child) .ltx_role_affiliation)) :last-child.ltx_role_affiliation {
+  inset-inline-start: 0;
+  width: 100%;
+}
+@media only screen and (width < 96rem) {
+  .ltx_authors:has(> :nth-child(2)):not(:has(> *:not(:last-child) .ltx_role_affiliation)):has(:last-child.ltx_role_affiliation) {
+    position: relative;
+  }
+}
 
 /* latexml-oxide (OXIDIZED_DESIGN #159) now normalizes a single affiliation shared by
    ALL authors (e.g. LLNCS `\institute` with no per-author `\inst`) into ONE trailing
@@ -1769,6 +1785,9 @@ span.ltx_font_bold > .ltx_break:last-child {
   grid-column: 2;
   text-align: start;
   line-height: var(--line-height-prose);
+  /* an unbreakable run (a URL printed as text) breaks at the column's edge, as the PDF's bibliography keeps it on
+     the page (2108.07258) */
+  overflow-wrap: break-word;
 }
 @media only screen and (width <= 52rem) {
   /* On narrow viewports the two-column subgrid is too cramped. Drop the grid
@@ -2217,6 +2236,17 @@ mtext > .ltx_graphics,
   height: auto;
   max-height: var(--main-width);
 }
+/* A framed image (`\fbox{\includegraphics…}`) in a gallery cell stays in its cell, as TeX's panel box holds it: the
+   frame is capped at the cell, border inside, so the image's width resolves against the frame (2406.02507).
+   `:is(img, object)` outranks the generic `.ltx_img_*` caps above, whose 39rem would win in a cell. */
+.ltx_flex_cell span.ltx_framed:has(> .ltx_graphics) {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.ltx_flex_cell span.ltx_framed > :is(img, object).ltx_graphics {
+  max-width: 100%;
+  height: auto;
+}
 
 /* footnote graphics need to be contained to small sizes */
 .ltx_note_content .ltx_graphics {
@@ -2456,6 +2486,13 @@ svg {
    them (arXiv 2605.02240 innercode-in-responsebox, 12px -> 30px). */
 .ltx_para > .ltx_inline-block > svg.ltx_picture:only-child:not(foreignObject *) {
   width: min(var(--main-width), 100%);
+  height: auto;
+}
+/* A picture standing alone in a figure and wider than the column is scaled down to it, viewBox and all, as an
+   over-wide graphic is capped by its box; one that fits keeps its natural size (2405.19920's tikzDevice plot). A
+   gallery's panel is left to its cell, which grows to fit the picture. */
+:not(.ltx_flex_cell) > .ltx_figure > .ltx_inline-block > svg.ltx_picture:only-child:not(foreignObject *) {
+  max-width: min(var(--main-width), 100%);
   height: auto;
 }
 
@@ -3961,6 +3998,12 @@ span.ltx_framed {
    newlines would render as blank lines. */
 .ltx_verbatim:not(code) {
   white-space: pre;
+}
+/* A verbatim block's line wider than the column scrolls inside the block, as a listing's does, not the page
+   (2302.04761's `spverbatim`, which TeX breaks at spaces). */
+pre.ltx_verbatim {
+  max-width: 100%;
+  overflow-x: auto;
 }
 .ltx_verbatim .ltx_parbox {
   white-space: normal;
