@@ -3039,7 +3039,8 @@ svg foreignObject > .ltx_foreignobject_container {
   border-right: var(--border-hairline) solid;
   margin-right: 0.3rem;
   text-align: right;
-  width: 1.3rem;
+  /* a wider label (Require:, Ensure:, a long number) widens its box, as latex.ltx's \@item does */
+  min-width: 1.3rem;
   display: inline-block;
   & > .ltx_text {
     /* see algorithm 2 in 2406.04076, for an example of the numbering tags getting wide. */
