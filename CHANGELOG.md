@@ -7,6 +7,9 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **A listing line's label no longer overprints its code**: an algorithm line's `Require:` or `Ensure:` label (and a
+  long line number) was clipped to a fixed 1.3rem box and ran into the code after it; the box now grows with its label
+  (`min-width` instead of `width`), as LaTeX widens an item label wider than `\labelwidth`. Numbered lines are unchanged.
 - **Images on one line of a `center`, `flushleft` or `flushright` sit side by side** (latexml-oxide issue 1134):
   latexml-oxide now sets the inline boxes of one TeX line in an aligning environment as one aligned paragraph
   (`ltx_p` with `ltx_align_center`, `ltx_align_left` or `ltx_align_right`), as TeX's `\leavevmode` paragraph sets them.
