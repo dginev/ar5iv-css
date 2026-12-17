@@ -756,6 +756,29 @@ div.ltx_keywords:empty::before {
 /* Author notes (a \thanks, an authblk or legend note, a \footnote in \author) are laid out with the
    author block's notes rule after the footnote rules below. */
 
+/* Native document endnotes emitted by the opt-in HTML5 converter. */
+.ltx_endnote_ref {
+  vertical-align: super;
+  font-size: 0.75em;
+  line-height: 0;
+}
+.ltx_endnote_ref + .ltx_endnote_ref {
+  margin-inline-start: 0.12em;
+}
+.ltx_endnote_list {
+  list-style: none;
+  padding-inline-start: 0;
+}
+.ltx_endnote_list > li {
+  margin-block: 1em;
+}
+.ltx_endnote_list > li > p {
+  margin-block-start: 0.25em;
+}
+.ltx_endnote_mark {
+  font-weight: bold;
+}
+
 /* Mainmatter Footnotes */
 .ltx_note {
   position: relative;
