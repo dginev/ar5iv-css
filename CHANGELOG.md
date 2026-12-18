@@ -7,6 +7,11 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **An author's lead-in line is shown** (ar5iv issue 297): a line such as "With an appendix by" or "based on research
+  in collaboration with" is the next author's `before` (latexml-oxide 0.8.1), and the stylesheet hides every
+  `.ltx_author_before` because it is otherwise the ", " / " and " separator the author grid replaces. latexml-oxide
+  now marks such an author `ltx_author_leadin`; its lead-in is shown centred on a line of its own above the name, and
+  the separators stay hidden.
 - **Images on one line of a `center`, `flushleft` or `flushright` sit side by side** (latexml-oxide issue 1134):
   latexml-oxide now sets the inline boxes of one TeX line in an aligning environment as one aligned paragraph
   (`ltx_p` with `ltx_align_center`, `ltx_align_left` or `ltx_align_right`), as TeX's `\leavevmode` paragraph sets them.
