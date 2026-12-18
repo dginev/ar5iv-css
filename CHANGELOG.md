@@ -6,6 +6,11 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.8 — 2026-12-18
+
+A patch release. A note's pop-up opens on keyboard focus as it does on hover, and the lead-in line shown since 0.9.7 is
+set in the text font.
+
 ### Fixed
 - **A footnote opens on keyboard focus** as it does on hover: tabbing onto a note's mark shows the note on small
   screens, in table cells and captions at wide widths, and for affiliation and author notes. The `:focus-within`
