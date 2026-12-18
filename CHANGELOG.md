@@ -6,6 +6,14 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.7 — 2026-12-18
+
+A patch release for latexml-oxide's 0.8.1 output. An author's lead-in line ("With an appendix by") is shown, a
+multi-line author block keeps its line breaks and an author's note starts its own line; a portrait figure fits a phone's
+width, a `\makebox` row of panels stays one row, and images on one aligned line sit side by side; text nested in a
+typewriter or sans-serif run keeps its family, an unnumbered algorithm line lines up with the code, `\underline` is
+underlined, and a figure's child wider than the column stays in reach.
+
 ### Fixed
 - **An author's lead-in line is shown** (ar5iv issue 297): a line such as "With an appendix by" or "based on research
   in collaboration with" is the next author's `before` (latexml-oxide 0.8.1), and the stylesheet hides every
