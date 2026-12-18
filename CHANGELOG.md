@@ -12,6 +12,28 @@ the project follows [semantic versioning](https://semver.org/).
   `.ltx_author_before` because it is otherwise the ", " / " and " separator the author grid replaces. latexml-oxide
   now marks such an author `ltx_author_leadin`; its lead-in is shown centred on a line of its own above the name, and
   the separators stay hidden.
+- **An author's note starts its own line after an affiliation or other contact** (ar5iv issue 483, 2312.11805): only
+  affiliation after affiliation (or ORCID) broke the line, so "Google" and the note "See Contributions and
+  Acknowledgments section …" ran together. A note contact after any contact is now a block, as an affiliation is.
+- **A `\makebox[\textwidth]` row of panels stays one row** (ar5iv issue 293, 2211.09760 Figs. 3 and 43-46): TeX never
+  breaks an `\hbox`, but the box (`ltx_text ltx_inline-block` with `--ltx-box-width`) wrapped at its spaces, so a row
+  of four panels set as 3+1. A box holding only pictures, graphics, minipages and parboxes now keeps its row and
+  overflows to the right; a box holding text still wraps, since the screen font is wider than the PDF's.
+- **Text nested in a typewriter or sans-serif run keeps its family** (2112.05682 Fig. 1): the serif default on every
+  `.ltx_text` reset a nested run without a family class of its own, so a listing's spaces and the words of a string
+  after its first run were set in Noto Serif, and the code's columns drifted. Such a run now inherits the family.
+- **An unnumbered line of a numbered algorithm lines up with the numbered lines' code** (2405.03553 Algorithms 1 and
+  2): a `\Statex` line or the text after a hidden `\End…` has no line-number tag, so its code started at the
+  listing's left edge, about 1.9rem left of the other lines'. It is now padded by the tag's box, as the PDF aligns it.
+- **A portrait figure fits a phone's width** (ar5iv issue 263, 1706.03762 Fig. 1): the portrait image's cap of
+  `--main-width / 1.33` outranked the narrow screen's `max-width: 95%`, so the figure ran past a 375 px viewport's right
+  edge. Under 52rem the narrower of the two applies.
+- **`\underline{…}` in text is underlined** (2405.04517): latexml-oxide writes it as `ltx_underline`, which had no rule
+  here, so a table whose caption says the second-best results are underlined showed no underline. The rule is
+  LaTeXML.css's `text-decoration: underline`.
+- **A multi-line author block keeps every line break** (ar5iv issue 7, 1907.09358): the rule hiding a personname's
+  `<br>` after another `<br>` also hid breaks with text between them (a sibling combinator skips text), so every line
+  after the first ran into one. The rule is removed; its witness, 0709.4011, has no breaks in its names any more.
 - **Images on one line of a `center`, `flushleft` or `flushright` sit side by side** (latexml-oxide issue 1134):
   latexml-oxide now sets the inline boxes of one TeX line in an aligning environment as one aligned paragraph
   (`ltx_p` with `ltx_align_center`, `ltx_align_left` or `ltx_align_right`), as TeX's `\leavevmode` paragraph sets them.
