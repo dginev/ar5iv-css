@@ -460,6 +460,16 @@ span.ltx_personname > .ltx_break + .ltx_break {
 .ltx_author_after {
   display: none;
 }
+/* A creator's `before` is usually the binding's ", " or " and " separator, which the author grid replaces, so it
+   stays hidden above. latexml-oxide marks a creator whose `before` is a lead-in the document prints ("With an appendix
+   by", "based on research in collaboration with"; class ltx_author_leadin, OXIDIZED_DESIGN_DIVERGENCES #1322): that
+   one is shown, centred on a line of its own above its author (2106.10165, where the PDF prints it so; 1110.1237,
+   where the PDF prints lead-in and name on one line). */
+.ltx_author_before:has(+ .ltx_creator.ltx_author_leadin) {
+  display: block;
+  flex-basis: 100%;
+  text-align: center;
+}
 .ltx_dates {
   margin-top: 0rem;
   margin-bottom: var(--space-sm);
