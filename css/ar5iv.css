@@ -402,12 +402,9 @@ span.ltx_personname > br.ltx_break + span {
   display: inline-block;
   padding-top: 0.75em;
 }
-/* Try to limit the spacing via consequtive breaks in personname.
-  It doesn't usually translate to good HTML rendering (0709.4011). */
-
-span.ltx_personname > .ltx_break + .ltx_break {
-  display: none;
-}
+/* AR5IVBRPERSON: no rule hides a personname's second <br>. The sibling combinator skips the text between two
+   breaks, so `.ltx_break + .ltx_break` hid every break after the first and ran a multi-line author block together
+   (1907.09358, ar5iv issue 7); 0709.4011, the witness for hiding consecutive breaks, no longer has any. */
 /* The person name metadata is not the best place to do math-based scripted "dagger" marks.
    The precise sizing tricks for PDF don't really work well in HTML. Ignore them.
    see arXiv:2006.13760 */
@@ -538,7 +535,10 @@ span.ltx_personname > .ltx_break + .ltx_break {
 /* Detail: avoid vertical breaks for the case in which affiliations are notes */
 span.ltx_role_affiliation:not(.ltx_note)
   + span.ltx_role_affiliation:not(.ltx_note),
-span.ltx_role_orcid + span.ltx_role_affiliation:not(.ltx_note) {
+span.ltx_role_orcid + span.ltx_role_affiliation:not(.ltx_note),
+/* AR5IVAUTHNOTE: an author's note contact after another contact starts its own line (2312.11805: "Google" then "See
+   Contributions and Acknowledgments section …" ran together; ar5iv issue 483) */
+span.ltx_contact + span.ltx_contact.ltx_role_note {
   margin-top: var(--space-xs);
   display: block;
 }
@@ -2183,9 +2183,12 @@ blockquote.ltx_epigraph {
 
 /* intention: downsize keeping the aspect ratio, when on a viewport smaller than main-width */
 @media only screen and (width <= 52rem) {
+  /* AR5IVPORTRAIT: the portrait cap above outranks `.ltx_graphics { max-width: 95% }`, so a portrait figure ran past a
+     375 px viewport (1706.03762 Fig. 1, ar5iv issue 263; 2206.00364 Figs. 6, 9, 10, 14); the narrower of the two holds. */
   :not(mtext):not(.ltx_flex_cell)
     > :not(mtext):not(.ltx_flex_cell)
     > .ltx_img_portrait {
+    max-width: min(95%, calc(var(--main-width) / 1.33));
     height: auto;
   }
   :not(mtext):not(.ltx_flex_cell)
@@ -2719,6 +2722,22 @@ svg foreignObject > .ltx_foreignobject_container {
   display: none;
 }
 
+/* MAKEBOXNOWRAP: a text box given a width (\makebox[w], \hbox to w: latexml-oxide's `ltx_text ltx_inline-block` with
+   --ltx-box-width) is an \hbox, which TeX never breaks (latex.ltx \@imakebox -> \hb@xt@). When it holds only pictures,
+   graphics, minipages and parboxes, boxes whose widths are TeX's, its row stays one row and overflows the box to the
+   right: a \makebox[\textwidth] row of four panels had wrapped 3+1 (2211.09760 Figs. 3, 43-46, ar5iv issue 293). A box
+   holding text is left to wrap: the screen font is wider than the PDF's, so its line would overrun the box and print
+   over its neighbour (2206.00364 Fig. 2's \makebox[113.9pt] subcaptions). A table cell's own box is left out too: the
+   cell's min-content floor (below) would widen the column to the whole row. */
+.ltx_text.ltx_inline-block[style*="--ltx-box-width:"]:has(> :is(svg, img, object, .ltx_graphics, .ltx_minipage, .ltx_parbox)):not(
+    :has(> :not(svg, img, object, .ltx_graphics, .ltx_minipage, .ltx_parbox)),
+    :is(.ltx_td, .ltx_th) > *
+  ) {
+  white-space: nowrap;
+}
+.ltx_text.ltx_inline-block[style*="--ltx-box-width:"] > :is(.ltx_minipage, .ltx_parbox) {
+  white-space: normal;
+}
 /* TODO: it appears our width estimations for the individual rows of an inline block
          are not always accurate? Revert ot auto for now,
          see 2105.00613 for examples */
@@ -3060,6 +3079,14 @@ svg foreignObject > .ltx_foreignobject_container {
     font-size: 0.7rem !important;
   }
 }
+/* ALGXUNTAGGEDCOL: in a numbered algorithm, a line with no `ltx_tag_listingline` (a `\Statex` line, the text after a
+   hidden `\End…`) starts where the numbered lines' code starts, past the tag's box (width, padding, margin, rule), as
+   the PDF aligns it (2405.03553 Algorithms 1 and 2: "return Top-1 of C" under "Build"). algorithm2e places its tags
+   itself (`.ltx_lst_numbers_left` below). */
+.ltx_listing:not(.ltx_lstlisting, .ltx_lst_numbers_left):has(> .ltx_listingline > .ltx_tag_listingline)
+  > .ltx_listingline:not(:has(> .ltx_tag_listingline)) {
+  padding-left: calc(1.3rem + 0.6rem + var(--border-hairline));
+}
 /* algorithm2e (`.ltx_algorithm`, `numbers_left`) emits the line-number tag at the
    END of the listingline in the DOM, yet the numbers belong in a LEFT gutter — the
    pdflatex golden, and what `ltx_lst_numbers_left` means. Reserve a gutter on each
@@ -3306,6 +3333,13 @@ span.ltx_transformed_inner {
 }
 .ltx_font_typewriter {
   font-family: var(--code-font-family);
+}
+/* AR5IVTTNEST: a text run nested in a typewriter or sans-serif run keeps that family unless it names its own; the
+   `.ltx_text` serif default had reset it (2112.05682 S4.F1 lines 5 and 44: a listing's spaces and string in Noto
+   Serif; `\texttt{ab \textit{cd}}`). Mirrors the foreignObject content's typewriter-parbox rule. */
+:is(.ltx_font_typewriter, .ltx_font_sansserif)
+  .ltx_text:not(.ltx_font_serif, .ltx_font_sansserif, .ltx_font_typewriter, .ltx_font_mathcaligraphic) {
+  font-family: inherit;
 }
 /* dingbats should be converted to unicode? */
 /* Math font families handled within math: script, symbol, fraktur, blackboard ? */
@@ -3943,6 +3977,11 @@ span.ltx_framed {
 .ltx_framed_underline {
   border-bottom-style: solid;
   border-bottom-width: var(--border-hairline);
+}
+/* UNDERLINECSS: `\underline{…}` in text is `ltx_text ltx_underline` (LaTeXML.css `.ltx_underline`); 2405.04517 S4.T1
+   underlines its second-best results. */
+.ltx_underline {
+  text-decoration: underline;
 }
 .ltx_framed_topbottom {
   border-top-style: solid;
