@@ -41,9 +41,13 @@ mjx-container :focus-visible:not(:is(a, button, [tabindex])) {
   descendant) reveals the popover and keeps it open.
 
   IMPORTANT: this only works if LaTeXML emits a focusable element at
-  the mark site (e.g. <sup><a>…</a></sup>). If the mark is rendered
-  as a non-interactive span, the precondition is missing and the
-  upstream markup must be updated.
+  the mark site. latexml-oxide's footnote ARIA change makes the mark
+  itself focusable (`tabindex="0"`, described by the note text).
+
+  These rules sit in the `base` layer, so the `display: none` of the
+  `components` layer wins over them; the open state on focus is set
+  next to the :hover/:active rules in ar5iv.css (small screens, table
+  and caption notes, affiliation and author notes).
 */
 
 /* Small-screen path: mirrors the (width < 96rem) hover/active rule

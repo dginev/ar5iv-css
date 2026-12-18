@@ -6,6 +6,15 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+### Fixed
+- **A footnote opens on keyboard focus** as it does on hover: tabbing onto a note's mark shows the note on small
+  screens, in table cells and captions at wide widths, and for affiliation and author notes. The `:focus-within`
+  rules in `a11y.css` sit in the `base` layer and lost to the `components` layer's `display: none`; the focus
+  selectors now sit beside the `:hover`/`:active` ones. They take effect once latexml-oxide marks are focusable
+  (`tabindex="0"`, from its footnote ARIA change).
+- **An author's lead-in line is set in the text font**: the line shown since 0.9.7 ("With an appendix by") rendered in
+  the browser's default serif, while the names use `--text-font-family`.
+
 ## 0.9.7 — 2026-12-18
 
 A patch release for latexml-oxide's 0.8.1 output. An author's lead-in line ("With an appendix by") is shown, a
