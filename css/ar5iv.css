@@ -4165,6 +4165,125 @@ mfrac > * {
   display: block;
 }
 
+/* N1. A footnote mark that opens its note as a native popover (latexml-oxide 0.8.1). In this layer so that the open
+   note wins over the components layer's hover, focus and margin rules, as the preview it replaces does not.
+   The 1.5rem tap target sits over the button: the click goes through to it. */
+.ltx_note > .ltx_note_mark:has(> button)::before {
+  pointer-events: none;
+}
+
+/* A hovered or focused mark's button stays above its own preview, which below 96rem overlaps its lower part, so a
+   click on the mark opens the note; other marks stay under that preview. */
+.ltx_note_mark > button {
+  position: relative;
+}
+
+.ltx_note:is(:hover, :focus-within) > .ltx_note_mark > button {
+  z-index: calc(var(--z-popover) + 1);
+}
+
+.ltx_note_mark > button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Below 96rem the note's outer box is display: none, as it is at every width in a caption or a table cell, which would
+   keep the open popover from rendering. */
+@media only screen and (width < 96rem) {
+  .ltx_note_outer:has(> .ltx_note_content:popover-open) {
+    display: contents;
+  }
+}
+
+:is(figcaption, th, td, .ltx_th, .ltx_td) .ltx_note_outer:has(> .ltx_note_content:popover-open) {
+  display: contents;
+}
+
+.ltx_note .ltx_note_content:popover-open {
+  display: block;
+  opacity: 1;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  box-sizing: border-box;
+  max-width: min(40rem, 90vw);
+  max-height: 80vh;
+  overflow: auto;
+  z-index: var(--z-popover);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  border: var(--border-double) double currentcolor;
+  border-width: var(--border-double) 0;
+  padding: 1.5rem 2rem;
+}
+
+.ltx_note .ltx_note_content:popover-open > .ltx_note_mark {
+  display: inline;
+  position: static;
+  margin: 0 0.3em 0 0;
+  opacity: 1;
+}
+
+.ltx_note .ltx_note_content:popover-open:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+}
+
+/* A note inside a note (A&A's table notes, no popover of their own), whether the outer note is open, hovered or in the
+   margin: its text runs inline after its mark, not floated, hidden or popped up; the content's copy of the mark and a
+   footnotetext label stay out. */
+.ltx_note_content .ltx_note {
+  display: inline;
+  position: static;
+  font-size: inherit;
+}
+
+.ltx_note_content .ltx_note > .ltx_note_outer,
+.ltx_note_content .ltx_note .ltx_note_content {
+  display: inline;
+  opacity: 1;
+  position: static;
+  float: none;
+  clear: none;
+  inset: auto;
+  z-index: auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: inherit;
+  overflow: visible;
+}
+
+.ltx_note_content .ltx_note .ltx_note_content {
+  padding-inline-start: 0.2em;
+}
+
+.ltx_note_content .ltx_note .ltx_note_content > .ltx_note_mark,
+.ltx_note_content .ltx_note.ltx_role_footnotetext .ltx_note_type,
+.ltx_note_content .ltx_note > .ltx_note_mark::before {
+  display: none;
+}
+
+/* Esc gives the focus back to the mark: while it shows there, the note's preview (pointer or :focus-within) stays
+   hidden, so a screen reader does not read the note again (latexml-oxide PR 1354). The preview is the outer box; the
+   margin notes at >= 96rem stay. */
+@media only screen and (width < 96rem) {
+  .ltx_note:has(> .ltx_note_mark > button:focus-visible) > .ltx_note_outer:not(:has(> .ltx_note_content:popover-open)) {
+    display: none;
+  }
+}
+
+:is(figcaption, th, td, .ltx_th, .ltx_td)
+  .ltx_note:has(> .ltx_note_mark > button:focus-visible)
+  > .ltx_note_outer:not(:has(> .ltx_note_content:popover-open)) {
+  display: none;
+}
+
 }  /* end @layer fixes */
 
 /* latexml-oxide #475: MathJax gives its display container a 1em block margin (v3/v4
