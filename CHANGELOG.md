@@ -4,7 +4,10 @@ All notable changes to `ar5iv-css` are documented here. The format is
 loosely based on [Keep a Changelog](https://keepachangelog.com/), and
 the project follows [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.9.9 — 2026-12-20
+
+A patch release for latexml-oxide 0.8.1's footnotes: a note's mark opens the note as a native popover,
+without script, and a note inside a note runs inline in it.
 
 ### Added
 - **A footnote mark opens its note as a native popover.** latexml-oxide 0.8.1 puts a `<button popovertarget>` in a
