@@ -171,3 +171,29 @@ mjx-container :focus-visible:not(:is(a, button, [tabindex])) {
     color: MarkText;
   }
 }
+
+/* A footnote mark that opens its note as a native popover (latexml-oxide 0.8.1: `<button popovertarget>` in the mark,
+   `popover="auto"` on the note's content). Zero specificity in the base layer: every ar5iv rule on the note box wins
+   over this reset of the browser's `[popover]` box, and the button reads as the mark it replaces. */
+:where(.ltx_note_content[popover]) {
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.ltx_note_mark > button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}

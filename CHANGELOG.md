@@ -6,6 +6,19 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+### Added
+- **A footnote mark opens its note as a native popover.** latexml-oxide 0.8.1 puts a `<button popovertarget>` in a
+  note's mark and `popover="auto"` on its content, with no script: a click, Enter or Space opens the note in a
+  centred box, Esc or a click outside closes it and gives the focus back to the mark. The browser's `[popover]` box is
+  reset in the `base` layer and the button reads as the mark; in the `fixes` layer the open note shows below 96rem and
+  in captions and table cells, a click on a mark reaches its button through the tap target and the hover preview, and
+  while Esc's returned focus shows on the mark its preview stays hidden, so a screen reader does not read the note
+  again. Pages without the button are unchanged.
+
+### Fixed
+- **A note inside a note runs inline in it** (A&A's table notes): its text follows its mark in the hovered, focused,
+  margin or open note, where it floated or stayed hidden.
+
 ## 0.9.8 — 2026-12-18
 
 A patch release. A note's pop-up opens on keyboard focus as it does on hover, and the lead-in line shown since 0.9.7 is
