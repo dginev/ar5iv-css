@@ -252,9 +252,10 @@ mjx-container {
   overflow-wrap: break-word;
   white-space: nowrap;
 }
-/* add some padding to math table cells, e.g. space out cells with fractions */
+/* Rows keep the browser's own 0.5ex above and below, so that a row of digits or dots does not touch the
+   one above it (TeX gives each row a strut); the columns sit closer than its 0.4em. */
 mtd {
-  padding: 0.1rem;
+  padding: 0.5ex 0.1rem;
 }
 /* An `aligned`/`split` table (columnspacing="0pt") meets its columns at the relation, as TeX
    does: its cells carry no padding (latexml-oxide issue 756). Mirrors latexml-oxide's LaTeXML.css. */
