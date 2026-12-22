@@ -28,6 +28,9 @@ the project follows [semantic versioning](https://semver.org/).
 - **A turned or scaled label in a drawing is turned or scaled**: the stylesheet switches LaTeXML's transforms off, which
   suits a table squeezed into a column, but a node's frame has the turned label's size, so a `\rotatebox{90}{…}` label
   ran sideways out of it. Inside a drawing the transform now stands; a table among a `tcolorbox`'s text is still reset.
+- **A picture in a figure panel is never wider than the panel**: three plots in an `adjustbox` row kept their full width in
+  cells a third of the column wide and covered one another. A picture wider than its panel now shrinks to it, labels
+  included.
 
 ## 0.9.9 — 2026-12-20
 

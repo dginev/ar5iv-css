@@ -2469,6 +2469,16 @@ svg {
   }
 }
 
+/* A figure panel's picture is never wider than the panel, where it covered its neighbour (1911.05953 Fig. 8,
+   1905.00863 Figs. 6-7); its wrapper would grow to it. Not in a cell, where a percentage could shrink it to nothing. */
+.ltx_flex_cell .ltx_inline-block:has(> svg.ltx_picture:only-child):not(:where(.ltx_td, .ltx_th, foreignObject) *),
+.ltx_flex_cell svg.ltx_picture:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
+  max-width: 100%;
+}
+.ltx_flex_cell svg.ltx_picture:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
+  height: auto;
+}
+
 /* Block-level pictures scale to the allotted figure column (user,
    2026-07-04). The viewBox makes this native: the whole coordinate
    system — strokes, text, foreignObject HTML — zooms proportionally and
