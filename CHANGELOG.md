@@ -44,6 +44,8 @@ the project follows [semantic versioning](https://semver.org/).
   image under the panel, so the small framed insets of a tabular, or an image in a picture's `foreignObject`, lost the
   width and height LaTeXML gave them and painted at their natural size, covering the rest of the figure. They now apply
   only to an image that is not inside a table cell or a `foreignObject`; a panel's own image fills its cell as before.
+  The caps that fit an article's images to the column skip a picture's images too: on a phone they gave an inset its
+  file's own size, or 95% of its label's; and a formula's image in a picture is not squeezed to the height of a letter.
 - **Verbatim and listing lines that TeX breaks wrap instead of widening the page** (ar5iv issues 130 and 341):
   latexml-oxide marks a verbatim whose spaces TeX may break at (spverbatim, latex.ltx `\@vobeyspaces`)
   `ltx_verbatim_breakspaces`, and a listings `breaklines=true` listing `ltx_lst_breaklines`; its LaTeXML.css wraps
@@ -53,6 +55,25 @@ the project follows [semantic versioning](https://semver.org/).
 - **A listing line's label no longer overprints its code**: an algorithm line's `Require:` or `Ensure:` label (and a
   long line number) was clipped to a fixed 1.3rem box and ran into the code after it; the box now grows with its label
   (`min-width` instead of `width`), as LaTeX widens an item label wider than `\labelwidth`. Numbered lines are unchanged.
+- **A one-line label of a drawing stays on one line**: a TikZ node text without `text width` is an `\hbox`, which TeX
+  never breaks, but the browser wrapped it at the TeX width of its box, because the page's font is wider than the PDF's,
+  and the second line printed over the neighbouring label or frame. Paragraphs, table cells, minipages and parboxes in a
+  node still wrap. A `\vphantom` in a label keeps its zero width, where the width rule for labels gave it the whole
+  label's and pushed the text to the right.
+- **An aligned paragraph in a drawing's node is aligned, and its lists and formulas are laid out**: the rule that gives a
+  label's parts the label's width made a node paragraph shrink to its text, so `align=right` or `\centering` had no
+  effect; in a `\parbox` it gave every part the whole width, which spread a formula's symbols apart and put a list's
+  text beyond the frame. A paragraph now fills its node, and what it holds has its own width.
+- **A scaled picture is not cut off**: a TikZ picture in a `\scalebox` or `\resizebox` was set to its box's width and cut at
+  the box's TeX height, so a panel that widened the box lost the lower part of the drawing, and a small icon in a line
+  of text its lower half. The box is now as high as the picture, so the caption stays below it, and never wider than
+  the column.
+- **A turned or scaled label in a drawing is turned or scaled**: the stylesheet switches LaTeXML's transforms off, which
+  suits a table squeezed into a column, but a node's frame has the turned label's size, so a `\rotatebox{90}{…}` label
+  ran sideways out of it. Inside a drawing the transform now stands; a table among a `tcolorbox`'s text is still reset.
+- **A picture in a figure panel is never wider than the panel**: three plots in an `adjustbox` row kept their full width in
+  cells a third of the column wide and covered one another. A picture wider than its panel now shrinks to it, labels
+  included.
 - **A picture alone in a figure, and a verbatim line, wider than the column stay in reach.** Here TeX's own box
   runs past the text column too (an overfull box), so these two rules depart from the page scrolling sideways:
   - *A picture standing alone in a figure and wider than the column is scaled down to it*, viewBox and all. A
