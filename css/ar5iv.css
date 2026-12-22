@@ -2146,14 +2146,15 @@ blockquote.ltx_epigraph {
   display: block;
 }
 /* let us avoid overflowing the screen width with images
-   when we're viewing at less than --main-width */
+   when we're viewing at less than --main-width. Here and below, not an image in a picture's foreignObject, whose size is
+   TeX's: its file's own size, or a share of its label's, moved it off its frame (2011.09855 Figs. 8, 11, 12 on a phone). */
 @media only screen and (width <= 52rem) {
-  .ltx_graphics {
+  .ltx_graphics:not(:where(foreignObject) *) {
     max-width: 95%;
   }
 }
 @media only screen and (width > 52rem) {
-  .ltx_graphics {
+  .ltx_graphics:not(:where(foreignObject) *) {
     max-width: var(--main-width);
   }
 }
@@ -2174,7 +2175,7 @@ blockquote.ltx_epigraph {
 /* Note 2: what is a reasonable "tallest" figure? All ratios subject to further tweaking. */
 :not(mtext):not(.ltx_flex_cell)
   > :not(mtext):not(.ltx_flex_cell)
-  > .ltx_img_landscape {
+  > .ltx_img_landscape:not(:where(foreignObject) *) {
   max-width: 100%;
   max-height: calc(var(--main-width) / 1.66);
   width: auto;
@@ -2182,14 +2183,14 @@ blockquote.ltx_epigraph {
 }
 :not(mtext):not(.ltx_flex_cell)
   > :not(mtext):not(.ltx_flex_cell)
-  > .ltx_img_portrait {
+  > .ltx_img_portrait:not(:where(foreignObject) *) {
   max-height: var(--main-width);
   max-width: calc(var(--main-width) / 1.33);
   width: auto;
 }
 :not(mtext):not(.ltx_flex_cell)
   > :not(mtext):not(.ltx_flex_cell)
-  > .ltx_img_square {
+  > .ltx_img_square:not(:where(foreignObject) *) {
   max-height: calc(var(--main-width) / 1.33);
   width: auto;
 }
@@ -2200,13 +2201,13 @@ blockquote.ltx_epigraph {
      375 px viewport (1706.03762 Fig. 1, ar5iv issue 263; 2206.00364 Figs. 6, 9, 10, 14); the narrower of the two holds. */
   :not(mtext):not(.ltx_flex_cell)
     > :not(mtext):not(.ltx_flex_cell)
-    > .ltx_img_portrait {
+    > .ltx_img_portrait:not(:where(foreignObject) *) {
     max-width: min(95%, calc(var(--main-width) / 1.33));
     height: auto;
   }
   :not(mtext):not(.ltx_flex_cell)
     > :not(mtext):not(.ltx_flex_cell)
-    > .ltx_img_square {
+    > .ltx_img_square:not(:where(foreignObject) *) {
     height: auto;
   }
 }

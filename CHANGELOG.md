@@ -12,6 +12,8 @@ the project follows [semantic versioning](https://semver.org/).
   image under the panel, so the small framed insets of a tabular, or an image in a picture's `foreignObject`, lost the
   width and height LaTeXML gave them and painted at their natural size, covering the rest of the figure. They now apply
   only to an image that is not inside a table cell or a `foreignObject`; a panel's own image fills its cell as before.
+  The caps that fit an article's images to the column skip a picture's images too: on a phone they gave an inset its
+  file's own size, or 95% of its label's.
 - **A one-line label of a drawing stays on one line**: a TikZ node text without `text width` is an `\hbox`, which TeX
   never breaks, but the browser wrapped it at the TeX width of its box, because the page's font is wider than the PDF's,
   and the second line printed over the neighbouring label or frame. Paragraphs, table cells, minipages and parboxes in a
