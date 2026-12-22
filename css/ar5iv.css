@@ -2224,6 +2224,36 @@ blockquote.ltx_epigraph {
 .ltx_p:is(.ltx_align_center, .ltx_align_left, .ltx_align_right) > .ltx_graphics {
   display: inline-block;
 }
+/* An image or table alone in flushright or flushleft, or under a figure's \raggedleft, has no paragraph around it and
+   stands at that margin itself (latexml-oxide #1134; 1212.2548, 2609.39601 Fig. 5), as in latexml-oxide's LaTeXML.css;
+   one in a line or a cell (2206.04438 Table 1) stays there, and \centering wins (1304.6517). */
+:is(.ltx_graphics, .ltx_tabular):is(.ltx_align_left, .ltx_align_right):not(
+    .ltx_centering,
+    :is(.ltx_p, .ltx_text, .ltx_td, .ltx_th) > *
+  ) {
+  display: block;
+  margin-inline: 0 auto;
+
+  &.ltx_align_right {
+    margin-inline: auto 0;
+  }
+
+  &.ltx_tabular {
+    display: table;
+  }
+}
+/* A TikZ picture's wrapper, an inline-block of the picture's size, is the box to move (not in LaTeXML.css). */
+.ltx_inline-block:has(> .ltx_picture:is(.ltx_align_left, .ltx_align_right):not(.ltx_centering):only-child):not(
+    :is(.ltx_p, .ltx_text, .ltx_td, .ltx_th) > *
+  ) {
+  display: block;
+  width: fit-content;
+  margin-inline: 0 auto;
+
+  &:has(> .ltx_align_right) {
+    margin-inline: auto 0;
+  }
+}
 
 /* Note 1: The common use of negations is likely a sign we need more work in the data model
    for subfigures and images in general... but it's a start. */
