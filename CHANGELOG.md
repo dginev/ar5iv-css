@@ -11,6 +11,9 @@ the project follows [semantic versioning](https://semver.org/).
   an `array`, `cases` or `aligned` keep the browser's own space above and below, close to TeX's.
 - **Mirrored and upside-down text and symbols stay so**: a `\reflectbox`, a box turned by 180 degrees and a turned symbol in
   a formula were drawn unturned, so a mirrored → (a left arrow) read as a right arrow.
+- **A turned or scaled box in a formula stands as TeX sets it**, on pages from latexml-oxide 0.8.1 on: `\rotatebox{45}{$\to$}`
+  was drawn as →, not ↗. Such a box now turns by any angle and is centred on the size the page states, as in the bundled
+  LaTeXML.css. Earlier pages keep the reset for angles other than quarter and half turns.
 - **A figure's single image is as wide as its author asked**: where the page states the image's fraction of the line
   (latexml-oxide's `--ltx-panel-width`), an image set directly in a figure or table is drawn at that fraction, at most
   1.5 times its printed size, on screens wider than 40rem. It was drawn at its file's own size, within the shape caps.
