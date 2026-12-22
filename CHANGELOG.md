@@ -74,6 +74,11 @@ the project follows [semantic versioning](https://semver.org/).
 - **A picture in a figure panel is never wider than the panel**: three plots in an `adjustbox` row kept their full width in
   cells a third of the column wide and covered one another. A picture wider than its panel now shrinks to it, labels
   included.
+- **A picture alone in a figure, and a verbatim line, wider than the column stay in reach.** Here TeX's own box
+  runs past the text column too (an overfull box), so these two rules depart from the page scrolling sideways:
+  - *A picture standing alone in a figure and wider than the column is scaled down to it*, viewBox and all. A
+    picture that fits keeps its natural size, and a gallery's panel is left to its cell.
+  - *A verbatim block's over-long line scrolls inside the block*, as a listing's already does, not the whole page.
 
 ## 0.9.9 — 2026-12-20
 
