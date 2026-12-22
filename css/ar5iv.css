@@ -2302,6 +2302,31 @@ blockquote.ltx_epigraph {
   }
 }
 
+/* An image set directly in an outermost float is as wide as its author asked: its fraction of the line, at most
+   `--ltx-zoom` times its printed size, on a screen wider than a phone (latexml-oxide's LaTeXML.css has the twin rule).
+   `!important` over a natural-size image's inline em size; `:where` so that a reader's own important width wins. Not a
+   wrapped float nor one with a box width of its own, and not where the page states no fraction (older conversions). */
+@media only screen and (width > 40rem) {
+  :where(
+      :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"][style*="--ltx-panel-column:"]:not(
+          :is(.ltx_figure, .ltx_table, .ltx_float) *,
+          .ltx_align_floatleft,
+          .ltx_align_floatright,
+          [style*="--ltx-box-width:"]
+        )
+        > .ltx_graphics[style*="--ltx-panel-width:"]
+    ) {
+    width: min(
+      var(--ltx-panel-width) * 100%,
+      var(--ltx-zoom, 1.5) * var(--ltx-panel-width) * var(--ltx-panel-line, 1) * var(--ltx-panel-column, 34.5) * 1rem
+    ) !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    box-sizing: border-box;
+  }
+}
+
 /* An image in math or in a paragraph has the size TeX gave it: `revert-layer` restores the width attribute that the
    shape rules above drop (2108.04810 in an mtext, 1502.04633, 1712.01103 a glyph; math/0606318, 1411.6363). An aligned
    paragraph holds a line of figures (latexml-oxide #1134); a zero-width box and \scalerel have rules of their own. */
