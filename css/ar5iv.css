@@ -90,6 +90,11 @@ img {
   background-color: var(--image-background-color);
   color: var(--image-color);
 }
+/* A transparent image in a drawing shows what lies under it, as in the PDF (2003.11527, 2506.04037). In dark mode it
+   keeps the white backdrop: its black lines would sit on the dark page. */
+foreignObject {
+  --image-background-color: light-dark(transparent, white);
+}
 /* Custom author-specified colors from the LaTeX source: */
 [style*="--ltx-fg-color:"] {
   --text-color: var(--ltx-fg-color);
@@ -2731,8 +2736,9 @@ svg foreignObject > .ltx_foreignobject_container {
        frame (arXiv 2605.00468 Prompt 2, +3700px). */
     /* A \vphantom keeps its zero width: its label shifted right by it (2003.02320 Fig. 5). A node paragraph fills
        TeX's width, to be aligned in it (2102.04360 Fig. 3); what it holds is `auto`, for that width, inherited, put a
-       list's text outside its box (2605.02240 App. G). Math, displays and transformed boxes keep theirs. */
-    & *:not(svg, foreignObject, image, rect, use, .ltx_parbox, .ltx_foreignobject_content > .ltx_minipage:only-child, .ltx_vphantom, .ltx_eqn_table, .ltx_eqn_center_padleft, .ltx_eqn_center_padright, math, math *, .ltx_transformed_outer, .ltx_transformed_outer *, .ltx_font_typewriter .ltx_inline-block) {
+       list's text outside its box (2605.02240 App. G). Math, displays, transformed boxes and a \makebox[W] that is the
+       whole label keep theirs. */
+    & *:not(svg, foreignObject, image, rect, use, .ltx_parbox, .ltx_foreignobject_content > .ltx_minipage:only-child, .ltx_foreignobject_content > .ltx_text.ltx_inline-block:only-child, .ltx_vphantom, .ltx_eqn_table, .ltx_eqn_center_padleft, .ltx_eqn_center_padright, math, math *, .ltx_transformed_outer, .ltx_transformed_outer *, .ltx_font_typewriter .ltx_inline-block) {
       width: auto !important;
     }
     & > .ltx_minipage:only-child {
