@@ -4,6 +4,15 @@ All notable changes to `ar5iv-css` are documented here. The format is
 loosely based on [Keep a Changelog](https://keepachangelog.com/), and
 the project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+- **A keywords or classification label prints one colon, not "Keywords: :"**: the `::after` rule that added ": " after
+  `.ltx_title_keywords` and `.ltx_title_classification` is gone. It assumed brucemiller/LaTeXML#2767 had dropped the
+  separator, but #2767 moved it from the XSLT into the label macro (`\lx@keywords@name` is `Keywords:~`; amsart's is
+  `Key words and phrases:~`), and a class binding sets its own (IEEEtran's "Index Terms"), so every page with keywords
+  showed the colon twice (ar5iv 2003.04755).
+
 ## 0.9.9 — 2026-12-20
 
 A patch release for latexml-oxide 0.8.1's footnotes: a note's mark opens the note as a native popover,
