@@ -2585,8 +2585,8 @@ svg foreignObject > .ltx_foreignobject_container {
        frame (arXiv 2605.00468 Prompt 2, +3700px). */
     /* A \vphantom keeps its zero width: its label shifted right by it (2003.02320 Fig. 5). A node paragraph fills
        TeX's width, to be aligned in it (2102.04360 Fig. 3); what it holds is `auto`, for that width, inherited, put a
-       list's text outside its box (2605.02240 App. G). Math and displays keep theirs. */
-    & *:not(svg, foreignObject, image, rect, use, .ltx_parbox, .ltx_foreignobject_content > .ltx_minipage:only-child, .ltx_vphantom, .ltx_eqn_table, .ltx_eqn_center_padleft, .ltx_eqn_center_padright, math, math *, .ltx_font_typewriter .ltx_inline-block) {
+       list's text outside its box (2605.02240 App. G). Math, displays and transformed boxes keep theirs. */
+    & *:not(svg, foreignObject, image, rect, use, .ltx_parbox, .ltx_foreignobject_content > .ltx_minipage:only-child, .ltx_vphantom, .ltx_eqn_table, .ltx_eqn_center_padleft, .ltx_eqn_center_padright, math, math *, .ltx_transformed_outer, .ltx_transformed_outer *, .ltx_font_typewriter .ltx_inline-block) {
       width: auto !important;
     }
     & > .ltx_minipage:only-child {
@@ -3247,13 +3247,14 @@ svg foreignObject > .ltx_foreignobject_container {
    unscaled SVG viewport — the multi-line green ORCID "iD" in arXiv:2608.12272.
    Figures and tables (self or descendant) still get the reset, since that is
    where LaTeXML's declared transform sizes were found unreliable. */
-.ltx_transformed_outer:not(.ltx_inline-block:not(.ltx_figure):not(.ltx_table):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) {
+.ltx_transformed_outer:not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))), .ltx_inline-block:not(.ltx_figure):not(.ltx_table):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) {
   width: auto !important;
   height: auto !important;
   vertical-align: initial !important;
 }
 
 /* For now, disable transformed_inner over figures and tables as well */
+:is(
 .ltx_table > .ltx_inline-block > .ltx_transformed_inner,
 .ltx_figure > .ltx_inline-block > .ltx_transformed_inner,
 .ltx_table > .ltx_transformed_outer > .ltx_transformed_inner,
@@ -3273,9 +3274,25 @@ svg foreignObject > .ltx_foreignobject_container {
 /* sometimes the inline block is *wrapping* the table, see
 /* https://ar5iv.labs.arxiv.org/html/2110.07681#A1.p6.10
    a :has(table) selector could be made more precise, when browser support is available. */
-.ltx_para > .ltx_inline-block:only-child.ltx_transformed_outer > .ltx_transformed_inner {
+.ltx_para > .ltx_inline-block:only-child.ltx_transformed_outer > .ltx_transformed_inner
+):not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) > *) {
   transform: none !important;
   width: initial !important;
+}
+
+/* Inside a drawing LaTeXML's transform stands, laid out as in LaTeXML.css: a node's frame is TeX's, and a \rotatebox
+   label is turned (2102.04360 Fig. 1). A table among a box's text (a tcolorbox) is taller than TeX's and is reset. */
+foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) {
+  position: relative;
+  & > .ltx_transformed_inner {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: max-content;
+  }
+  & > .ltx_transformed_inner > .ltx_p:not(.ltx_parbox, .ltx_minipage) {
+    white-space: nowrap;
+  }
 }
 
 /* Counterpart to the transformed_outer exclusion above: for an inline scaled
@@ -3284,12 +3301,12 @@ svg foreignObject > .ltx_foreignobject_container {
    SVG viewport. Keeps the icon a text-height inline glyph (arXiv:2608.12272).
    Only the width is the box's: the panel may widen it, and a picture as wide is taller than TeX's height, which cut it
    off (2606.18919 Fig. 1, 2402.15332 Fig. 1, 2210.00108 Fig. 2). No line-height, or an icon's box is a line high. */
-.ltx_inline-block.ltx_transformed_outer:not(.ltx_figure):not(.ltx_table):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table)) {
+.ltx_inline-block.ltx_transformed_outer:not(.ltx_figure, .ltx_table, foreignObject *):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table)) {
   height: auto !important;
   max-width: 100%;
   line-height: 0;
 }
-.ltx_inline-block.ltx_transformed_outer:not(.ltx_figure):not(.ltx_table):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table)) .ltx_picture {
+.ltx_inline-block.ltx_transformed_outer:not(.ltx_figure, .ltx_table, foreignObject *):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table)) .ltx_picture {
   width: 100% !important;
   height: auto !important;
 }
@@ -3322,13 +3339,15 @@ span.ltx_transformed_inner {
   margin: 0;
   padding: 0;
 }
+:is(
 /* TODO: Maybe re-allow after latexml becomes very accurate with equation transforms?
  see equations 1 and 2 in arXiv:2111.15640 */
 .ltx_eqn_cell > .ltx_transformed_outer > .ltx_transformed_inner,
 /* TODO: Similarly, scale() on tables seems to be unpredictably different than the intention in PDF,
  disable for now? Needs a proper latexml fix.
  Example: subfigure scaled tables in 2111.00396 */
-.ltx_flex_cell > .ltx_transformed_outer > .ltx_transformed_inner {
+.ltx_flex_cell > .ltx_transformed_outer > .ltx_transformed_inner
+):not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) > *) {
   transform: none !important;
 }
 

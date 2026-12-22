@@ -25,6 +25,9 @@ the project follows [semantic versioning](https://semver.org/).
   the box's TeX height, so a panel that widened the box lost the lower part of the drawing, and a small icon in a line
   of text its lower half. The box is now as high as the picture, so the caption stays below it, and never wider than
   the column.
+- **A turned or scaled label in a drawing is turned or scaled**: the stylesheet switches LaTeXML's transforms off, which
+  suits a table squeezed into a column, but a node's frame has the turned label's size, so a `\rotatebox{90}{…}` label
+  ran sideways out of it. Inside a drawing the transform now stands; a table among a `tcolorbox`'s text is still reset.
 
 ## 0.9.9 — 2026-12-20
 
