@@ -31,6 +31,14 @@ the project follows [semantic versioning](https://semver.org/).
   its own row height. Measured in Chrome, a 2×2 `smallmatrix`'s rows stand 0.64 em apart (0.70 before; pdflatex
   0.64), a `\substack`'s 0.72 em (0.82; pdflatex 0.62); in Firefox 1.61 em (1.92) and 0.85 em (1.08). Mirrors
   latexml-oxide's bundled LaTeXML.css.
+- **The page no longer scrolls sideways where the PDF keeps its content on the page**, in three places:
+  - *A shared affiliation spans the author block.* When only the last author carries an affiliation, it is set across
+    the whole author row, as the PDF centres it under all the names. It was placed from the last author's column on
+    narrow screens, which pushed it past the right edge. Its box is now the author block, or on wide screens the
+    document, where the margin-note stack keeps its own box.
+  - *A framed image in a gallery cell stays in its cell* (`\fbox{\includegraphics…}` in a subfigure): the frame is capped
+    at the cell, border inside, and the image is capped at the frame; it had kept the image's natural width.
+  - *A long unbreakable run in a bibliography entry breaks at the column's edge* (a URL printed as plain text).
 
 ## 0.9.9 — 2026-12-20
 
