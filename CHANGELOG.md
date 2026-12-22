@@ -84,6 +84,15 @@ the project follows [semantic versioning](https://semver.org/).
   `ltx_overflowing` get the same.
 - **An icon scaled with `\scalerel` has the height of its line**: an image inside it, as `\scalerel*{\includegraphics…}{X}`,
   rendered at the file's own size.
+- **Boxes stand where TeX puts them**:
+  - *A wrapped table no longer covers the text beside it.* The rules for a wrapped figure (gutter, no 4rem top margin,
+    full width on a phone, panels confined to the float) now hold for a wrapped table or listing too. A wrapped table is
+    as wide as its cells need, a second wrapped float on the same side stacks below the first instead of squeezing the
+    text, and subtables have no 4rem gaps between them.
+  - *An image, table or TikZ picture alone in `flushright` stands at the right margin* (latexml-oxide issue 1134), and one
+    under a figure's `\raggedleft` or `\raggedright` at that side; it was at the left margin, or centred in the figure.
+  - *A minipage's or `\parbox`'s text is justified in a centred figure or `center`*, as LaTeX resets it in the box, unless
+    the box has an alignment of its own; it took over the centring around it (arXiv 2203.07814).
 
 ## 0.9.9 — 2026-12-20
 
