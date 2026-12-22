@@ -2990,6 +2990,15 @@ svg foreignObject > .ltx_foreignobject_container {
   text-indent: 0rem;
   display: inline-block;
 }
+/* A minipage or \parbox justifies its text whatever is around it, a \centering figure too (latex.ltx \@parboxrestore;
+   2203.07814 Figs. 2 and A7), but for an alignment of its own or a verbatim line's fixed spaces. A box without text
+   keeps the figure's alignment: its cell is wider than TeX's box, or what \centering placed is inline (2302.13988). */
+:is(.ltx_minipage, .ltx_parbox):not(.ltx_align_center, .ltx_align_left, .ltx_align_right, .ltx_verbatim *):is(
+    .ltx_p,
+    :has(> .ltx_p:not(.ltx_align_center, .ltx_align_left, .ltx_align_right))
+  ) {
+  text-align: justify;
+}
 /* floats, such as Algorithm listings.
    align-self is only overridden by .ltx_minipage.ltx_align_center below;
    inherit-from-parent is the natural default and was the same as the

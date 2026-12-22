@@ -91,6 +91,8 @@ the project follows [semantic versioning](https://semver.org/).
     text, and subtables have no 4rem gaps between them.
   - *An image, table or TikZ picture alone in `flushright` stands at the right margin* (latexml-oxide issue 1134), and one
     under a figure's `\raggedleft` or `\raggedright` at that side; it was at the left margin, or centred in the figure.
+  - *A minipage's or `\parbox`'s text is justified in a centred figure or `center`*, as LaTeX resets it in the box, unless
+    the box has an alignment of its own; it took over the centring around it (arXiv 2203.07814).
 
 ## 0.9.9 — 2026-12-20
 
