@@ -15,6 +15,8 @@ the project follows [semantic versioning](https://semver.org/).
   box, one letter per line, and an image in it vanished. It now keeps its lines and sticks out on the side the box's
   alignment leaves open, as in TeX, with images and minipages capped by the column. Boxes that latexml-oxide marks
   `ltx_overflowing` get the same.
+- **An icon scaled with `\scalerel` has the height of its line**: an image inside it, as `\scalerel*{\includegraphics…}{X}`,
+  rendered at the file's own size.
 
 ## 0.9.9 — 2026-12-20
 

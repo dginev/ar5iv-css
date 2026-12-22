@@ -3322,11 +3322,12 @@ svg foreignObject > .ltx_foreignobject_container {
   height: 1em;
   vertical-align: -0.1em;
 }
+/* the paragraph between passes the height on (2311.17005 Table 7) */
+.ltx_scalerel > .ltx_p,
 .ltx_scalerel .ltx_inline-block {
   height: 100%;
 }
-.ltx_scalerel svg,
-.ltx_scalerel img {
+.ltx_scalerel :is(svg, img, object) {
   height: 100%;
   width: auto;
 }
