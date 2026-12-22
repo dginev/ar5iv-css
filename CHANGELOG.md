@@ -7,6 +7,9 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **A figure's single image is as wide as its author asked**: where the page states the image's fraction of the line
+  (latexml-oxide's `--ltx-panel-width`), an image set directly in a figure or table is drawn at that fraction, at most
+  1.5 times its printed size, on screens wider than 40rem. It was drawn at its file's own size, within the shape caps.
 - **Images in scaled boxes and narrow boxes keep their shape and place**:
   - *An image in a `\resizebox` or `\scalebox` is no longer stretched or squeezed.* Its width followed the column and its
     height the caps for tall figures, each alone, so a row of plots was drawn at half its width or twice its height. The
