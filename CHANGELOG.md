@@ -14,6 +14,11 @@ the project follows [semantic versioning](https://semver.org/).
   showed the colon twice (ar5iv 2003.04755).
 - **arydshln's dashed borders show on all four sides** (latexml-oxide #1021): a dashed side keeps its rule's width and
   colour, and pages converted before that change keep their hairline dashed rule.
+- **A FontAwesome icon shows one glyph, online or offline** (latexml-oxide OD #1249): latexml-oxide links Font
+  Awesome's stylesheet and writes an icon's Unicode stand-in as `data-standin` on an element classed `ltx_standin`.
+  `:where(.ltx_standin)::before` draws the stand-in at zero specificity, so Font Awesome's own `::before` wins once its
+  stylesheet loads; offline, the stand-in shows. `:where([role="img"])` keeps such an icon from taking a paragraph
+  indent.
 
 ## 0.9.9 — 2026-12-20
 
