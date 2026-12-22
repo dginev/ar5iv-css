@@ -7,6 +7,14 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **Images in scaled boxes and narrow boxes keep their shape and place**:
+  - *An image in a `\resizebox` or `\scalebox` is no longer stretched or squeezed.* Its width followed the column and its
+    height the caps for tall figures, each alone, so a row of plots was drawn at half its width or twice its height. The
+    height now follows the width.
+  - *In a table cell such an image has TeX's size*, as an unscaled one has there; it was drawn as wide as the column and
+    pushed the table off the page.
+  - *An image in a `\parbox` or `minipage` inside a figure panel fills that box*; the panel's minimum image width made it
+    run over the next panel.
 - **Images and labels inside drawings**:
   - *A transparent image no longer hides the drawing under it.* Every image got a white background, which also covered
     the lines and images below it in a TikZ picture or a `picture` environment. In dark mode the white stays.
