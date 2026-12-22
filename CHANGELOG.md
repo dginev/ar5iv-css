@@ -44,6 +44,12 @@ the project follows [semantic versioning](https://semver.org/).
   image under the panel, so the small framed insets of a tabular, or an image in a picture's `foreignObject`, lost the
   width and height LaTeXML gave them and painted at their natural size, covering the rest of the figure. They now apply
   only to an image that is not inside a table cell or a `foreignObject`; a panel's own image fills its cell as before.
+- **Verbatim and listing lines that TeX breaks wrap instead of widening the page** (ar5iv issues 130 and 341):
+  latexml-oxide marks a verbatim whose spaces TeX may break at (spverbatim, latex.ltx `\@vobeyspaces`)
+  `ltx_verbatim_breakspaces`, and a listings `breaklines=true` listing `ltx_lst_breaklines`; its LaTeXML.css wraps
+  both, but ar5iv.css kept them `pre`, so a long prompt or code line ran past the page and the page scrolled
+  sideways. The two classes now wrap here too: a breakspaces verbatim at its spaces, a breaklines line at its spaces
+  and else inside a word, with `!important` and one more class than the `pre` rules for arXiv's later theme layer.
 
 ## 0.9.9 — 2026-12-20
 
