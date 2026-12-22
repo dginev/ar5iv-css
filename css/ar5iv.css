@@ -3482,7 +3482,7 @@ svg foreignObject > .ltx_foreignobject_container {
 /* https://ar5iv.labs.arxiv.org/html/2110.07681#A1.p6.10
    a :has(table) selector could be made more precise, when browser support is available. */
 .ltx_para > .ltx_inline-block:only-child.ltx_transformed_outer > .ltx_transformed_inner
-):not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) > *) {
+):not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) > *, .ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > :is([style*="scale(-"], [style*="scale(1,-"], [style*="rotate(180deg)"], [style*="rotate(-180deg)"], math [style*="rotate(90deg)"], math [style*="rotate(-90deg)"])) {
   transform: none !important;
   width: initial !important;
 }
@@ -3500,6 +3500,27 @@ foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:ha
   & > .ltx_transformed_inner > .ltx_p:not(.ltx_parbox, .ltx_minipage) {
     white-space: nowrap;
   }
+}
+
+/* Text or math that is mirrored or upside down, and a symbol turned by a right angle in a formula, stays so: the turn is
+   its meaning, \reflectbox{$\vec{}$} is a left arrow (2006.01613). It turns about its own centre, on the text's line and
+   at its own size like the rest here. Turned words stay reset: our font is wider than TeX's box. */
+.ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > :is([style*="scale(-"], [style*="scale(1,-"], [style*="rotate(180deg)"], [style*="rotate(-180deg)"], math [style*="rotate(90deg)"], math [style*="rotate(-90deg)"]) {
+  width: initial !important;
+  transform: var(--turn) !important;
+  --turn: rotate(180deg);
+}
+.ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > [style*="scale(-"] {
+  --turn: scale(-1, 1);
+}
+.ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > [style*="scale(1,-"] {
+  --turn: scale(1, -1);
+}
+math .ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > [style*="rotate(90deg)"] {
+  --turn: rotate(90deg);
+}
+math .ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > [style*="rotate(-90deg)"] {
+  --turn: rotate(-90deg);
 }
 
 /* Counterpart to the transformed_outer exclusion above: for an inline scaled
@@ -3588,7 +3609,7 @@ span.ltx_transformed_inner {
  disable for now? Needs a proper latexml fix.
  Example: subfigure scaled tables in 2111.00396 */
 .ltx_flex_cell > .ltx_transformed_outer > .ltx_transformed_inner
-):not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) > *) {
+):not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) > *, .ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > :is([style*="scale(-"], [style*="scale(1,-"], [style*="rotate(180deg)"], [style*="rotate(-180deg)"], math [style*="rotate(90deg)"], math [style*="rotate(-90deg)"])) {
   transform: none !important;
 }
 
