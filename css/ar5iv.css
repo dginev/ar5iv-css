@@ -2487,6 +2487,15 @@ mtext > .ltx_graphics,
 .ltx_flex_figure > .ltx_flex_cell img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
   min-width: 7rem;
 }
+/* Those minimums keep a cell from shrinking under its image. A \parbox or minipage that keeps its own width in the
+   cell is as wide as TeX made it, so its image fills it and does not run over the next panel (hep-ex/0703011 Fig. 6). A
+   box that is the cell's own child is stretched to the cell, whose image still needs the minimum. */
+.ltx_flex_cell
+  :is(.ltx_parbox, .ltx_minipage)[style*="--ltx-box-width:"]:not(.ltx_flex_cell > :is(.ltx_minipage, .ltx_inline-block))
+  > img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
+  min-width: 0;
+  max-width: 100%;
+}
 
 .ltx_flex_cell.ltx_flex_size_1,
 .ltx_flex_cell.ltx_flex_size_1 .ltx_tabular,
@@ -3486,6 +3495,35 @@ foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:ha
 .ltx_inline-block.ltx_transformed_outer:not(.ltx_figure, .ltx_table, foreignObject *):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table)) .ltx_picture {
   width: 100% !important;
   height: auto !important;
+}
+
+/* The same for an image alone in a \resizebox or \scalebox in a table cell, where an unscaled image has TeX's size too: its
+   box has TeX's width, and the image fills it at its own shape (1303.4687). A turned or mirrored one keeps the reset, and
+   on a phone the image shrinks with its column, as the table could not. */
+@media (width > 46rem) {
+  :is(.ltx_td, .ltx_th) .ltx_transformed_outer:has(> .ltx_transformed_inner[style*="scale("]:not([style*="rotate("], [style*="scale(-"]) > .ltx_graphics:only-child):not(foreignObject *) {
+    width: var(--ltx-box-width, auto) !important;
+    max-width: 100%;
+
+    & > .ltx_transformed_inner {
+      transform: none !important;
+      width: 100% !important;
+    }
+
+    & > .ltx_transformed_inner > .ltx_graphics {
+      width: 100% !important;
+      height: auto !important;
+      min-width: 0;
+      max-width: 100%;
+      max-height: none;
+    }
+  }
+}
+/* In a figure such an image fills the line. Its height follows its width; where the largest height above cuts it, it keeps
+   its shape in the space (1604.07648 Fig. 1 was squeezed to half its width, 2201.05994 Fig. 1 drawn too high). */
+.ltx_transformed_inner:not([style*="rotate("]) > .ltx_graphics:only-child:not(foreignObject *) {
+  height: auto !important;
+  object-fit: contain;
 }
 
 /* arXiv/html_feedback#6895: latexml-oxide now binds `\scalerel` (the `scalerel`
