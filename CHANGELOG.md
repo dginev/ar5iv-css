@@ -7,6 +7,10 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **Images and labels inside drawings**:
+  - *A transparent image no longer hides the drawing under it.* Every image got a white background, which also covered
+    the lines and images below it in a TikZ picture or a `picture` environment. In dark mode the white stays.
+  - *A `\makebox[W]` label keeps its width*, so its text is centred or aligned in `W` as TeX sets it.
 - **A keywords or classification label prints one colon, not "Keywords: :"**: the `::after` rule that added ": " after
   `.ltx_title_keywords` and `.ltx_title_classification` is gone. It assumed brucemiller/LaTeXML#2767 had dropped the
   separator, but #2767 moved it from the XSLT into the label macro (`\lx@keywords@name` is `Keywords:~`; amsart's is
