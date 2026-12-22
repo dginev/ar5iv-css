@@ -7,6 +7,8 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **Mirrored and upside-down text and symbols stay so**: a `\reflectbox`, a box turned by 180 degrees and a turned symbol in
+  a formula were drawn unturned, so a mirrored → (a left arrow) read as a right arrow.
 - **A figure's single image is as wide as its author asked**: where the page states the image's fraction of the line
   (latexml-oxide's `--ltx-panel-width`), an image set directly in a figure or table is drawn at that fraction, at most
   1.5 times its printed size, on screens wider than 40rem. It was drawn at its file's own size, within the shape caps.
