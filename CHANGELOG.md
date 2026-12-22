@@ -4,6 +4,14 @@ All notable changes to `ar5iv-css` are documented here. The format is
 loosely based on [Keep a Changelog](https://keepachangelog.com/), and
 the project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+- **An image in math or in a paragraph shows at its own size.** Such an image was forced to one letter's width, from when
+  they were mostly missing symbols: a photo beside a paragraph or a plot in an `array` rendered 16 px wide. It now has
+  the width the page states, capped by the column. On a phone, a row of images in a formula or table wider than the
+  screen scrolls in its own box instead of widening the page.
+
 ## 0.9.9 — 2026-12-20
 
 A patch release for latexml-oxide 0.8.1's footnotes: a note's mark opens the note as a native popover,
