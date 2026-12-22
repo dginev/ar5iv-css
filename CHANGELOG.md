@@ -19,6 +19,11 @@ the project follows [semantic versioning](https://semver.org/).
   `:where(.ltx_standin)::before` draws the stand-in at zero specificity, so Font Awesome's own `::before` wins once its
   stylesheet loads; offline, the stand-in shows. `:where([role="img"])` keeps such an icon from taking a paragraph
   indent.
+- **enumitem's description `style=nextline` and `style=multiline` are laid out** (latexml-oxide issue 1210):
+  latexml-oxide marks such a list `ltx_description_nextline` or `ltx_description_multiline`. The item text starts at
+  the list's indent (3em, or the list's own `leftmargin=`); a nextline label wider than the indent takes its own line
+  above the text; a multiline label wraps inside a column of at most half the list, its words whole. The same rules
+  ship in latexml-oxide's bundled LaTeXML.css.
 
 ## 0.9.9 — 2026-12-20
 
