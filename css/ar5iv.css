@@ -2213,11 +2213,13 @@ blockquote.ltx_epigraph {
 
 /* An image in math or in a paragraph has the size TeX gave it: `revert-layer` restores the width attribute that the
    shape rules above drop (2108.04810 in an mtext, 1502.04633, 1712.01103 a glyph; math/0606318, 1411.6363). An aligned
-   paragraph holds a line of figures (latexml-oxide #1134); \scalerel has a rule of its own. */
+   paragraph holds a line of figures (latexml-oxide #1134); a zero-width box and \scalerel have rules of their own. */
 :is(
   :not(.ltx_eqn_cell) > math mtext,
   :not(:is(.ltx_flex_cell, .ltx_figure, .ltx_transformed_inner, .ltx_td, .ltx_th))
-    > .ltx_p:not(.ltx_align_center, .ltx_align_left, .ltx_align_right)
+    > .ltx_p:not(.ltx_align_center, .ltx_align_left, .ltx_align_right),
+  :is(.ltx_text.ltx_inline-block, .ltx_p)[style*="--ltx-box-width:0.0pt"],
+  .ltx_overflowing
 ) :is(img, object):is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(.ltx_scalerel *) {
   width: revert-layer;
   height: revert-layer;
@@ -2253,6 +2255,8 @@ blockquote.ltx_epigraph {
   }
 
   :is(mtext > .ltx_graphics, .ltx_markedasmath > .ltx_graphics, .ltx_markedasmath.ltx_graphics):not(
+      [style*="--ltx-box-width:0.0pt"] *,
+      .ltx_overflowing *,
       .ltx_scalerel *,
       svg *
     ) {
@@ -4320,6 +4324,72 @@ mfrac > * {
 @media only screen and (width <= 52rem) {
   :is(.ltx_para, .ltx_minipage, .ltx_parbox, .ltx_note_content) > .ltx_p > .ltx_graphics {
     max-width: 100%;
+  }
+}
+
+/* A box narrower than its content (\makebox[0pt], \hbox to 0pt, or marked ltx_overflowing) keeps its width in the
+   line; its content is not wrapped to it and sticks out on the side its alignment leaves open, as \hss does in
+   latex.ltx \@imakebox. Images and blocks are capped by the column (2111.12486, 2011.08062, 1607.03191). */
+:is(.ltx_text.ltx_inline-block, .ltx_p)[style*="--ltx-box-width:0.0pt"],
+.ltx_overflowing {
+  text-wrap: nowrap;
+  text-align: start;
+
+  &.ltx_align_center {
+    text-align: center;
+  }
+
+  &.ltx_align_right {
+    text-align: end;
+  }
+
+  /* the negative margins let the line start before the box and end after it */
+  &:is(.ltx_align_center, .ltx_align_right)::before {
+    content: "";
+    margin-inline-start: -200rem;
+  }
+
+  &.ltx_align_center::after {
+    content: "";
+    margin-inline-end: -200rem;
+  }
+
+  > :is(.ltx_minipage, .ltx_parbox, .ltx_tabular, .ltx_inline-block):not(.ltx_text) {
+    width: max-content;
+    text-wrap: wrap;
+  }
+
+  > :is(.ltx_minipage, .ltx_parbox, .ltx_tabular, .ltx_inline-block):not(
+      .ltx_text,
+      .ltx_align_center,
+      .ltx_align_left,
+      .ltx_align_right
+    ) {
+    text-align: start;
+  }
+
+  > :is(.ltx_minipage, .ltx_parbox, .ltx_tabular, .ltx_inline-block, .ltx_graphics, svg):not(.ltx_text),
+  > .ltx_text:not(.ltx_inline-block) .ltx_graphics {
+    display: inline-block;
+    max-width: min(var(--main-width), 95vw);
+  }
+}
+
+/* On a phone, such a box alone in its paragraph takes its content's width, so the content stays on the screen
+   (1707.04993's [s] posters, 2112.12027's title page). */
+@media only screen and (width <= 52rem) {
+  .ltx_p
+    > :is(.ltx_text.ltx_inline-block[style*="--ltx-box-width:0.0pt"], .ltx_overflowing):only-child:has(
+      > :is(.ltx_minipage, .ltx_parbox, .ltx_tabular, .ltx_inline-block, .ltx_graphics, svg):not(.ltx_text)
+    ) {
+    width: auto !important;
+    max-width: 100%;
+    text-wrap: wrap;
+
+    &::before,
+    &::after {
+      content: none;
+    }
   }
 }
 

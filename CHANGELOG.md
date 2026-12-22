@@ -11,6 +11,10 @@ the project follows [semantic versioning](https://semver.org/).
   they were mostly missing symbols: a photo beside a paragraph or a plot in an `array` rendered 16 px wide. It now has
   the width the page states, capped by the column. On a phone, a row of images in a formula or table wider than the
   screen scrolls in its own box instead of widening the page.
+- **A box narrower than its content shows it whole** (`\makebox[0pt]{…}`, `\hbox to 0pt`): the content was wrapped to the
+  box, one letter per line, and an image in it vanished. It now keeps its lines and sticks out on the side the box's
+  alignment leaves open, as in TeX, with images and minipages capped by the column. Boxes that latexml-oxide marks
+  `ltx_overflowing` get the same.
 
 ## 0.9.9 — 2026-12-20
 
