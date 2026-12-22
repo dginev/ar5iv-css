@@ -2241,23 +2241,58 @@ blockquote.ltx_epigraph {
   }
 }
 
-/* Inline images in math mtext, or in paragraphs outside layout-managed
-   contexts, are sometimes used as missing-unicode-symbol fallbacks.
-   Size them close to letter-height. See 2108.04810 (math mtext case),
-   1502.04633 (height intentionally unset for inline-diagram cases),
-   and 1712.01103 (min-* needs !important against per-element style
-   attributes). A paragraph aligned by center, flushleft or flushright
-   holds a line of figures, not glyphs (latexml-oxide #1134); an image in a
-   picture's label has TeX's size (math/0606630, xy diagrams of drawings). */
+/* An image in math or in a paragraph has the size TeX gave it: `revert-layer` restores the width attribute that the
+   shape rules above drop (2108.04810 in an mtext, 1502.04633, 1712.01103 a glyph; math/0606318, 1411.6363). An aligned
+   paragraph holds a line of figures (latexml-oxide #1134); a zero-width box and \scalerel have rules of their own. */
 :is(
   :not(.ltx_eqn_cell) > math mtext,
   :not(:is(.ltx_flex_cell, .ltx_figure, .ltx_transformed_inner, .ltx_td, .ltx_th))
-    > .ltx_p:not(.ltx_align_center, .ltx_align_left, .ltx_align_right)
-) :is(img, object):is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(:where(foreignObject) *) {
-  width: 1rem;
-  /* height intentionally not set; see 1502.04633 above Observation 3.2 */
-  min-width: 1rem !important;
-  min-height: 1rem !important;
+    > .ltx_p:not(.ltx_align_center, .ltx_align_left, .ltx_align_right),
+  :is(.ltx_text.ltx_inline-block, .ltx_p)[style*="--ltx-box-width:0.0pt"],
+  .ltx_overflowing
+) :is(img, object):is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(.ltx_scalerel *) {
+  width: revert-layer;
+  height: revert-layer;
+  max-width: none;
+  max-height: none;
+
+  /* capped by the column it keeps its shape; in a drawing it scales with the drawing (math/0606630) */
+  &:not(svg *) {
+    height: auto !important;
+    max-width: min(var(--main-width), 95vw);
+  }
+}
+
+/* On a phone, a formula or table wider than the screen for the images it holds scrolls in its own box (1908.05427,
+   1603.07115; 1311.7657 in a panel, math/0606542 in a display, 2506.19668 in a table). Not beside a note, whose pop-up
+   a scroll box would clip. */
+@media only screen and (width <= 52rem) {
+  .ltx_p:has(> math mtable mtext > .ltx_graphics):not(:has(.ltx_note)),
+  :is(.ltx_figure, .ltx_flex_cell) > .ltx_p:has(> math mtext > .ltx_graphics):not(:has(.ltx_note)),
+  :is(.ltx_eqn_table, .ltx_tabular):has(math mtext > .ltx_graphics):not(:has(.ltx_note)) {
+    max-width: 100%;
+    overflow: auto hidden;
+  }
+
+  :is(.ltx_eqn_table, .ltx_tabular):has(math mtext > .ltx_graphics):not(:has(.ltx_note)) {
+    display: block;
+  }
+
+  /* its width does not widen the panels around it */
+  :is(.ltx_figure, .ltx_flex_cell) > .ltx_p:has(> math mtext > .ltx_graphics):not(:has(.ltx_note)) {
+    width: 100%;
+    contain: inline-size;
+  }
+
+  :is(mtext > .ltx_graphics, .ltx_markedasmath > .ltx_graphics, .ltx_markedasmath.ltx_graphics):not(
+      [style*="--ltx-box-width:0.0pt"] *,
+      .ltx_overflowing *,
+      .ltx_scalerel *,
+      svg *
+    ) {
+    max-width: 90vw !important;
+    height: auto !important;
+  }
 }
 
 mtext > .ltx_graphics,
@@ -3390,11 +3425,12 @@ foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:ha
   height: 1em;
   vertical-align: -0.1em;
 }
+/* the paragraph between passes the height on (2311.17005 Table 7) */
+.ltx_scalerel > .ltx_p,
 .ltx_scalerel .ltx_inline-block {
   height: 100%;
 }
-.ltx_scalerel svg,
-.ltx_scalerel img {
+.ltx_scalerel :is(svg, img, object) {
   height: 100%;
   width: auto;
 }
@@ -4475,6 +4511,79 @@ mfrac > * {
   .ltx_note:has(> .ltx_note_mark > button:focus-visible)
   > .ltx_note_outer:not(:has(> .ltx_note_content:popover-open)) {
   display: none;
+}
+
+/* On a phone, an image in a paragraph fits the box around the paragraph (a minipage, a list item). */
+@media only screen and (width <= 52rem) {
+  :is(.ltx_para, .ltx_minipage, .ltx_parbox, .ltx_note_content) > .ltx_p > .ltx_graphics {
+    max-width: 100%;
+  }
+}
+
+/* A box narrower than its content (\makebox[0pt], \hbox to 0pt, or marked ltx_overflowing) keeps its width in the
+   line; its content is not wrapped to it and sticks out on the side its alignment leaves open, as \hss does in
+   latex.ltx \@imakebox. Images and blocks are capped by the column (2111.12486, 2011.08062, 1607.03191). */
+:is(.ltx_text.ltx_inline-block, .ltx_p)[style*="--ltx-box-width:0.0pt"],
+.ltx_overflowing {
+  text-wrap: nowrap;
+  text-align: start;
+
+  &.ltx_align_center {
+    text-align: center;
+  }
+
+  &.ltx_align_right {
+    text-align: end;
+  }
+
+  /* the negative margins let the line start before the box and end after it */
+  &:is(.ltx_align_center, .ltx_align_right)::before {
+    content: "";
+    margin-inline-start: -200rem;
+  }
+
+  &.ltx_align_center::after {
+    content: "";
+    margin-inline-end: -200rem;
+  }
+
+  > :is(.ltx_minipage, .ltx_parbox, .ltx_tabular, .ltx_inline-block):not(.ltx_text) {
+    width: max-content;
+    text-wrap: wrap;
+  }
+
+  > :is(.ltx_minipage, .ltx_parbox, .ltx_tabular, .ltx_inline-block):not(
+      .ltx_text,
+      .ltx_align_center,
+      .ltx_align_left,
+      .ltx_align_right
+    ) {
+    text-align: start;
+  }
+
+  > :is(.ltx_minipage, .ltx_parbox, .ltx_tabular, .ltx_inline-block, .ltx_graphics, svg):not(.ltx_text),
+  > .ltx_text:not(.ltx_inline-block) .ltx_graphics {
+    display: inline-block;
+    max-width: min(var(--main-width), 95vw);
+  }
+}
+
+/* On a phone, such a box alone in its paragraph takes its content's width, so the content stays on the screen
+   (1707.04993's [s] posters, 2112.12027's title page). */
+@media only screen and (width <= 52rem) {
+  .ltx_p
+    > :is(.ltx_text.ltx_inline-block[style*="--ltx-box-width:0.0pt"], .ltx_overflowing):only-child:has(
+      > :is(.ltx_minipage, .ltx_parbox, .ltx_tabular, .ltx_inline-block, .ltx_graphics, svg):not(.ltx_text)
+    ) {
+    width: auto !important;
+    max-width: 100%;
+    text-wrap: wrap;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
 }
 
 }  /* end @layer fixes */

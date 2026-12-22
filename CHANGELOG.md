@@ -74,6 +74,16 @@ the project follows [semantic versioning](https://semver.org/).
 - **A picture in a figure panel is never wider than the panel**: three plots in an `adjustbox` row kept their full width in
   cells a third of the column wide and covered one another. A picture wider than its panel now shrinks to it, labels
   included.
+- **An image in math or in a paragraph shows at its own size.** Such an image was forced to one letter's width, from when
+  they were mostly missing symbols: a photo beside a paragraph or a plot in an `array` rendered 16 px wide. It now has
+  the width the page states, capped by the column. On a phone, a row of images in a formula or table wider than the
+  screen scrolls in its own box instead of widening the page.
+- **A box narrower than its content shows it whole** (`\makebox[0pt]{…}`, `\hbox to 0pt`): the content was wrapped to the
+  box, one letter per line, and an image in it vanished. It now keeps its lines and sticks out on the side the box's
+  alignment leaves open, as in TeX, with images and minipages capped by the column. Boxes that latexml-oxide marks
+  `ltx_overflowing` get the same.
+- **An icon scaled with `\scalerel` has the height of its line**: an image inside it, as `\scalerel*{\includegraphics…}{X}`,
+  rendered at the file's own size.
 
 ## 0.9.9 — 2026-12-20
 
