@@ -3455,7 +3455,7 @@ svg foreignObject > .ltx_foreignobject_container {
    unscaled SVG viewport — the multi-line green ORCID "iD" in arXiv:2608.12272.
    Figures and tables (self or descendant) still get the reset, since that is
    where LaTeXML's declared transform sizes were found unreliable. */
-.ltx_transformed_outer:not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))), .ltx_inline-block:not(.ltx_figure):not(.ltx_table):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) {
+.ltx_transformed_outer:not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))), .ltx_inline-block:not(.ltx_figure):not(.ltx_table):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table)), mtext :has(> :is([style^="transform:rotate("], [style^="transform:scale("])):not(:has(.ltx_graphics))) {
   width: auto !important;
   height: auto !important;
   vertical-align: initial !important;
@@ -3483,7 +3483,7 @@ svg foreignObject > .ltx_foreignobject_container {
 /* https://ar5iv.labs.arxiv.org/html/2110.07681#A1.p6.10
    a :has(table) selector could be made more precise, when browser support is available. */
 .ltx_para > .ltx_inline-block:only-child.ltx_transformed_outer > .ltx_transformed_inner
-):not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) > *, .ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > :is([style*="scale(-"], [style*="scale(1,-"], [style*="rotate(180deg)"], [style*="rotate(-180deg)"], math [style*="rotate(90deg)"], math [style*="rotate(-90deg)"])) {
+):not(foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:has(.ltx_tabular, .ltx_figure, .ltx_table))) > *, .ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > :is([style*="scale(-"], [style*="scale(1,-"], [style*="rotate(180deg)"], [style*="rotate(-180deg)"], math [style*="rotate(90deg)"], math [style*="rotate(-90deg)"]), mtext :is([style^="transform:rotate("], [style^="transform:scale("]):not(:has(.ltx_graphics))) {
   transform: none !important;
   width: initial !important;
 }
@@ -3506,22 +3506,61 @@ foreignObject .ltx_transformed_outer:is(.ltx_foreignobject_content > *, :not(:ha
 /* Text or math that is mirrored or upside down, and a symbol turned by a right angle in a formula, stays so: the turn is
    its meaning, \reflectbox{$\vec{}$} is a left arrow (2006.01613). It turns about its own centre, on the text's line and
    at its own size like the rest here. Turned words stay reset: our font is wider than TeX's box. */
-.ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > :is([style*="scale(-"], [style*="scale(1,-"], [style*="rotate(180deg)"], [style*="rotate(-180deg)"], math [style*="rotate(90deg)"], math [style*="rotate(-90deg)"]) {
+.ltx_transformed_outer:not(mtext :has(> :is([style^="transform:rotate("], [style^="transform:scale("])):not(:has(.ltx_graphics))):not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > :is([style*="scale(-"], [style*="scale(1,-"], [style*="rotate(180deg)"], [style*="rotate(-180deg)"], math [style*="rotate(90deg)"], math [style*="rotate(-90deg)"]) {
   width: initial !important;
   transform: var(--turn) !important;
+}
+.ltx_transformed_inner:is([style*="rotate(180deg)"], [style*="rotate(-180deg)"]) {
   --turn: rotate(180deg);
 }
-.ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > [style*="scale(-"] {
+.ltx_transformed_inner[style*="scale(-"] {
   --turn: scale(-1, 1);
 }
-.ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > [style*="scale(1,-"] {
+.ltx_transformed_inner[style*="scale(1,-"] {
   --turn: scale(1, -1);
 }
-math .ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > [style*="rotate(90deg)"] {
+.ltx_transformed_inner[style*="rotate(90deg)"] {
   --turn: rotate(90deg);
 }
-math .ltx_transformed_outer:not(foreignObject *, .ltx_figure, .ltx_table, :has(.ltx_tabular, .ltx_figure, .ltx_table, .ltx_graphics, .ltx_picture)) > [style*="rotate(-90deg)"] {
+.ltx_transformed_inner[style*="rotate(-90deg)"] {
   --turn: rotate(-90deg);
+}
+
+/* latexml-oxide 0.8.1 writes a transformed box of a formula without a translation, at any angle and size; earlier pages
+   start with `translate(`. Such a box stands as in LaTeXML.css: centred on the size it states, else as its content does.
+   As an mtext's child it is a block, which no vertical-align moves: an empty strut as high as the box gives it its
+   baseline. A box that holds an image keeps the reset above: the scale it states can rest on an unknown image size
+   (cond-mat/0306438 (71)). */
+mtext .ltx_transformed_outer:has(> :is([style^="transform:rotate("], [style^="transform:scale("])):not(:has(.ltx_graphics)) {
+  position: relative;
+  & > .ltx_transformed_inner {
+    line-height: normal;
+  }
+  &[style*="--ltx-box-width:"] > .ltx_transformed_inner {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+  }
+  & > .ltx_transformed_inner > .ltx_p {
+    display: block;
+    white-space: nowrap;
+  }
+  & > .ltx_transformed_inner > .ltx_p[style*="--ltx-box-width:"] {
+    white-space: normal;
+  }
+}
+mtext > .ltx_transformed_outer[style*="--ltx-box-height:"]:has(> :is([style^="transform:rotate("], [style^="transform:scale("])):not(:has(.ltx_graphics)) {
+  line-height: 0;
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: var(--ltx-box-height);
+  }
+}
+mtext math.ltx_lone_formula {
+  display: block math;
 }
 
 /* Counterpart to the transformed_outer exclusion above: for an inline scaled
