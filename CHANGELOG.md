@@ -50,6 +50,9 @@ the project follows [semantic versioning](https://semver.org/).
   both, but ar5iv.css kept them `pre`, so a long prompt or code line ran past the page and the page scrolled
   sideways. The two classes now wrap here too: a breakspaces verbatim at its spaces, a breaklines line at its spaces
   and else inside a word, with `!important` and one more class than the `pre` rules for arXiv's later theme layer.
+- **A listing line's label no longer overprints its code**: an algorithm line's `Require:` or `Ensure:` label (and a
+  long line number) was clipped to a fixed 1.3rem box and ran into the code after it; the box now grows with its label
+  (`min-width` instead of `width`), as LaTeX widens an item label wider than `\labelwidth`. Numbered lines are unchanged.
 
 ## 0.9.9 — 2026-12-20
 
