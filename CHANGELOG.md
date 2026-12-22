@@ -84,6 +84,11 @@ the project follows [semantic versioning](https://semver.org/).
   `ltx_overflowing` get the same.
 - **An icon scaled with `\scalerel` has the height of its line**: an image inside it, as `\scalerel*{\includegraphics…}{X}`,
   rendered at the file's own size.
+- **Boxes stand where TeX puts them**:
+  - *A wrapped table no longer covers the text beside it.* The rules for a wrapped figure (gutter, no 4rem top margin,
+    full width on a phone, panels confined to the float) now hold for a wrapped table or listing too. A wrapped table is
+    as wide as its cells need, a second wrapped float on the same side stacks below the first instead of squeezing the
+    text, and subtables have no 4rem gaps between them.
 
 ## 0.9.9 — 2026-12-20
 

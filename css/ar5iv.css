@@ -2108,8 +2108,8 @@ blockquote.ltx_epigraph {
 .ltx_align_floatright {
   float: right;
 }
-/* Wrapped (floated) figures: a gutter on the side the text flows past, no top
-   margin (align the figure's top with the adjacent text instead of inheriting
+/* Wrapped floats (a wrapfigure, a wraptable, a wrapped listing): a gutter on the
+   side the text flows past, no top margin (align the figure's top with the adjacent text instead of inheriting
    the 4rem block-figure margin), zero margin on the column edge it hugs, and a
    small gap below. These must out-specify the generic
    `:not(.ltx_flex_cell) > .ltx_figure { margin: var(--space-xl) auto }`
@@ -2117,10 +2117,10 @@ blockquote.ltx_epigraph {
    raise specificity; otherwise that later, equal-specificity rule clobbers the
    gutter (auto margins collapse to 0 on a float) and re-adds the top margin.
    Margin order: top right bottom left. */
-:not(.ltx_flex_cell) > .ltx_figure.ltx_align_floatleft {
+:not(.ltx_flex_cell) > :is(.ltx_figure, .ltx_table, .ltx_float).ltx_align_floatleft {
   margin: 0 var(--space-md) var(--space-sm) 0;
 }
-:not(.ltx_flex_cell) > .ltx_figure.ltx_align_floatright {
+:not(.ltx_flex_cell) > :is(.ltx_figure, .ltx_table, .ltx_float).ltx_align_floatright {
   margin: 0 0 var(--space-sm) var(--space-md);
 }
 /* Wrapfigures carry a fixed pt width from the source so text can flow beside
@@ -2128,11 +2128,37 @@ blockquote.ltx_epigraph {
    for the text, so un-float and center the figure full width (overriding the
    inline width:NNpt). Above the breakpoint they keep wrapping as intended. */
 @media only screen and (width <= 52rem) {
-  :not(.ltx_flex_cell) > .ltx_figure.ltx_align_floatleft,
-  :not(.ltx_flex_cell) > .ltx_figure.ltx_align_floatright {
+  :not(.ltx_flex_cell)
+    > :is(.ltx_figure, .ltx_table, .ltx_float):is(.ltx_align_floatleft, .ltx_align_floatright) {
     float: none;
     width: auto !important;
     margin: var(--space-md) auto;
+  }
+}
+
+@media only screen and (width > 52rem) {
+  /* A wrapped table is as wide as its cells need: the screen font is wider than the PDF's, so at the source's width it
+     would scroll (2110.02178 Table 3, 2512.16022). Not in a minipage, which it would leave on the left (2609.39601
+     Table 16), and not a wrapped figure, whose listing scrolls (2605.03143). */
+  .ltx_table:is(.ltx_align_floatleft, .ltx_align_floatright):not(:where(.ltx_minipage, .ltx_parbox) *) {
+    min-width: min-content;
+    max-width: 100%;
+  }
+  /* A second wrapped float on the same side stacks below the first, as wrapfig sets it; beside it, the two would
+     leave no room for the text. Not a proof's end mark, an ltx_text at the right margin (2111.04274). */
+  :is(.ltx_figure, .ltx_table, .ltx_float).ltx_align_floatleft {
+    clear: left;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float).ltx_align_floatright {
+    clear: right;
+  }
+}
+/* On wide screens a footnote in the paragraph before is itself a float, in the right margin (.ltx_note_outer), and the
+   clear above would push the wrapped float below it (2303.00257 Fig. 13, 1811.09864 Fig. 4). */
+@media only screen and (width >= 96rem) {
+  :has(.ltx_note_outer)
+    + :is(.ltx_figure, .ltx_table, .ltx_float):is(.ltx_align_floatleft, .ltx_align_floatright) {
+    clear: none;
   }
 }
 
@@ -2400,18 +2426,16 @@ mtext > .ltx_graphics,
    box, so the content (e.g. a minted listing) overflows LEFTWARD out of the float and
    paints over the wrapped paragraph. Confine the cell to the float and let over-long
    code scroll within it. Witness arXiv 2605.03143 §2.1/§2.2. */
-.ltx_figure.ltx_align_floatleft > .ltx_flex_figure,
-.ltx_figure.ltx_align_floatright > .ltx_flex_figure {
+:is(.ltx_figure, .ltx_table, .ltx_float):is(.ltx_align_floatleft, .ltx_align_floatright) > .ltx_flex_figure {
   flex-flow: column;
   align-items: stretch;
 }
-.ltx_figure.ltx_align_floatleft .ltx_flex_cell.ltx_flex_size_1,
-.ltx_figure.ltx_align_floatright .ltx_flex_cell.ltx_flex_size_1 {
+:is(.ltx_figure, .ltx_table, .ltx_float):is(.ltx_align_floatleft, .ltx_align_floatright)
+  .ltx_flex_cell.ltx_flex_size_1 {
   min-width: 0;
   max-width: 100%;
 }
-.ltx_figure.ltx_align_floatleft .ltx_listing,
-.ltx_figure.ltx_align_floatright .ltx_listing {
+:is(.ltx_figure, .ltx_table, .ltx_float):is(.ltx_align_floatleft, .ltx_align_floatright) .ltx_listing {
   max-width: 100%;
   overflow-x: auto;
 }
@@ -2499,6 +2523,11 @@ mtext > .ltx_graphics,
 
 .ltx_flex_cell > .ltx_figure {
   margin: 0rem;
+}
+/* A subtable's cell sets its distance, as a subfigure's does; the 4rem of a table of its own left gaps between the
+   subtables (2110.02178 Table 1). The inline margins stay auto, to centre one narrower than its cell. */
+.ltx_flex_cell > .ltx_table {
+  margin-block: 0;
 }
 .ltx_flex_figure .ltx_tabular .ltx_td,
 .ltx_flex_figure .ltx_tabular .ltx_th {
