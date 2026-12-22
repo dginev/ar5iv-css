@@ -2496,6 +2496,14 @@ svg .ltx_foreignobject_content {
        to font metrics. This will likely be a subject of future improvements in LaTeXML. */
   font-size: var(--svg-text-size);
   text-align: left; }
+/* A node text without `text width` is an \hbox, which TeX never breaks; the screen font is wider than the PDF's
+   (2201.11903 Figs. 2 and 7, 2210.00108 Fig. 2, 1705.07115 Fig. 2). Paragraphs (.ltx_p), cells and boxes in it wrap. */
+svg .ltx_foreignobject_content {
+  white-space: nowrap;
+}
+.ltx_foreignobject_content :where(.ltx_td, .ltx_th, .ltx_minipage, .ltx_parbox, .ltx_para, .ltx_title, .ltx_caption) {
+  white-space: normal;
+}
 /* Newer LaTeXML emits an exact TeX font anchor (`font-size:<N>pt`)
    inline on each foreignObject; the `--svg-text-size: 0.82em`
    heuristic above approximated that anchor when it was absent
@@ -2575,7 +2583,8 @@ svg foreignObject > .ltx_foreignobject_container {
        each part to the full inherited width stacks them into 3-4 line
        boxes per source line, tripling the box height past the measured
        frame (arXiv 2605.00468 Prompt 2, +3700px). */
-    & *:not(svg, foreignObject, image, rect, use, .ltx_parbox, .ltx_font_typewriter .ltx_inline-block) {
+    /* A \vphantom keeps its zero width: its label shifted right by it (2003.02320 Fig. 5). */
+    & *:not(svg, foreignObject, image, rect, use, .ltx_parbox, .ltx_vphantom, .ltx_font_typewriter .ltx_inline-block) {
       width: inherit !important;
     }
     & .ltx_description,
