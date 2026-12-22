@@ -70,10 +70,10 @@ Three things stay **un-layered**, deliberately:
   layer; staying un-layered keeps them at the top of the cascade).
 
 **Subtlety:** with `!important`, layer order *inverts*. An `!important`
-declaration in an earlier layer beats one in a later layer. Un-layered
-`!important` beats all named-layer `!important`. If you need a fix to
-override *everything*, leave it un-layered (or place it in `reset`
-which is the earliest named layer).
+declaration in an earlier layer beats one in a later layer, and an
+un-layered `!important` loses to every layered one. If you need a fix to
+override *everything*, make it `!important` in `reset`, the earliest
+named layer.
 
 ## :is() vs :where()
 
