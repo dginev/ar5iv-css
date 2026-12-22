@@ -44,6 +44,8 @@ the project follows [semantic versioning](https://semver.org/).
   image under the panel, so the small framed insets of a tabular, or an image in a picture's `foreignObject`, lost the
   width and height LaTeXML gave them and painted at their natural size, covering the rest of the figure. They now apply
   only to an image that is not inside a table cell or a `foreignObject`; a panel's own image fills its cell as before.
+  The caps that fit an article's images to the column skip a picture's images too: on a phone they gave an inset its
+  file's own size, or 95% of its label's.
 - **Verbatim and listing lines that TeX breaks wrap instead of widening the page** (ar5iv issues 130 and 341):
   latexml-oxide marks a verbatim whose spaces TeX may break at (spverbatim, latex.ltx `\@vobeyspaces`)
   `ltx_verbatim_breakspaces`, and a listings `breaklines=true` listing `ltx_lst_breaklines`; its LaTeXML.css wraps
@@ -53,16 +55,6 @@ the project follows [semantic versioning](https://semver.org/).
 - **A listing line's label no longer overprints its code**: an algorithm line's `Require:` or `Ensure:` label (and a
   long line number) was clipped to a fixed 1.3rem box and ran into the code after it; the box now grows with its label
   (`min-width` instead of `width`), as LaTeX widens an item label wider than `\labelwidth`. Numbered lines are unchanged.
-## Unreleased
-
-### Fixed
-- **An image inside a figure panel's table or picture keeps its size** (ar5iv issue 57): the rules that make a
-  subfigure's image fill its panel (`width: 100%; height: auto`, and a 7-20rem `min-width` by panel count) matched any
-  image under the panel, so the small framed insets of a tabular, or an image in a picture's `foreignObject`, lost the
-  width and height LaTeXML gave them and painted at their natural size, covering the rest of the figure. They now apply
-  only to an image that is not inside a table cell or a `foreignObject`; a panel's own image fills its cell as before.
-  The caps that fit an article's images to the column skip a picture's images too: on a phone they gave an inset its
-  file's own size, or 95% of its label's.
 - **A one-line label of a drawing stays on one line**: a TikZ node text without `text width` is an `\hbox`, which TeX
   never breaks, but the browser wrapped it at the TeX width of its box, because the page's font is wider than the PDF's,
   and the second line printed over the neighbouring label or frame. Paragraphs, table cells, minipages and parboxes in a
