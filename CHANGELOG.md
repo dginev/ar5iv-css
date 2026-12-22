@@ -39,6 +39,11 @@ the project follows [semantic versioning](https://semver.org/).
   - *A framed image in a gallery cell stays in its cell* (`\fbox{\includegraphics…}` in a subfigure): the frame is capped
     at the cell, border inside, and the image is capped at the frame; it had kept the image's natural width.
   - *A long unbreakable run in a bibliography entry breaks at the column's edge* (a URL printed as plain text).
+- **An image inside a figure panel's table or picture keeps its size** (ar5iv issue 57): the rules that make a
+  subfigure's image fill its panel (`width: 100%; height: auto`, and a 7-20rem `min-width` by panel count) matched any
+  image under the panel, so the small framed insets of a tabular, or an image in a picture's `foreignObject`, lost the
+  width and height LaTeXML gave them and painted at their natural size, covering the rest of the figure. They now apply
+  only to an image that is not inside a table cell or a `foreignObject`; a panel's own image fills its cell as before.
 
 ## 0.9.9 — 2026-12-20
 
