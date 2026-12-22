@@ -2583,9 +2583,14 @@ svg foreignObject > .ltx_foreignobject_container {
        each part to the full inherited width stacks them into 3-4 line
        boxes per source line, tripling the box height past the measured
        frame (arXiv 2605.00468 Prompt 2, +3700px). */
-    /* A \vphantom keeps its zero width: its label shifted right by it (2003.02320 Fig. 5). */
-    & *:not(svg, foreignObject, image, rect, use, .ltx_parbox, .ltx_vphantom, .ltx_font_typewriter .ltx_inline-block) {
-      width: inherit !important;
+    /* A \vphantom keeps its zero width: its label shifted right by it (2003.02320 Fig. 5). A node paragraph fills
+       TeX's width, to be aligned in it (2102.04360 Fig. 3); what it holds is `auto`, for that width, inherited, put a
+       list's text outside its box (2605.02240 App. G). Math and displays keep theirs. */
+    & *:not(svg, foreignObject, image, rect, use, .ltx_parbox, .ltx_foreignobject_content > .ltx_minipage:only-child, .ltx_vphantom, .ltx_eqn_table, .ltx_eqn_center_padleft, .ltx_eqn_center_padright, math, math *, .ltx_font_typewriter .ltx_inline-block) {
+      width: auto !important;
+    }
+    & > .ltx_minipage:only-child {
+      width: 100% !important;
     }
     & .ltx_description,
     & .ltx_itemize,

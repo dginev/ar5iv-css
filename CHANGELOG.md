@@ -17,6 +17,10 @@ the project follows [semantic versioning](https://semver.org/).
   and the second line printed over the neighbouring label or frame. Paragraphs, table cells, minipages and parboxes in a
   node still wrap. A `\vphantom` in a label keeps its zero width, where the width rule for labels gave it the whole
   label's and pushed the text to the right.
+- **An aligned paragraph in a drawing's node is aligned, and its lists and formulas are laid out**: the rule that gives a
+  label's parts the label's width made a node paragraph shrink to its text, so `align=right` or `\centering` had no
+  effect; in a `\parbox` it gave every part the whole width, which spread a formula's symbols apart and put a list's
+  text beyond the frame. A paragraph now fills its node, and what it holds has its own width.
 
 ## 0.9.9 — 2026-12-20
 
