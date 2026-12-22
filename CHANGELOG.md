@@ -24,6 +24,13 @@ the project follows [semantic versioning](https://semver.org/).
   the list's indent (3em, or the list's own `leftmargin=`); a nextline label wider than the indent takes its own line
   above the text; a multiline label wraps inside a column of at most half the list, its words whole. The same rules
   ship in latexml-oxide's bundled LaTeXML.css.
+- **A `smallmatrix`, `{subarray}` and `\substack` set their rows close to TeX's in Chrome; Firefox keeps its own row
+  gap** (latexml-oxide issue 1254): latexml-oxide marks the `<mtable>` of these scriptstyle arrays (and
+  of mathtools' and physics' small matrices and AMS-TeX's `\Sb`) with `ltx_scriptstyle_array`; its cells take 0.15ex
+  of vertical padding and `line-height: 1`, and a table nested in such a cell (a `pmatrix` in a `smallmatrix`) keeps
+  its own row height. Measured in Chrome, a 2×2 `smallmatrix`'s rows stand 0.64 em apart (0.70 before; pdflatex
+  0.64), a `\substack`'s 0.72 em (0.82; pdflatex 0.62); in Firefox 1.61 em (1.92) and 0.85 em (1.08). Mirrors
+  latexml-oxide's bundled LaTeXML.css.
 
 ## 0.9.9 — 2026-12-20
 
