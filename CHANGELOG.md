@@ -12,6 +12,8 @@ the project follows [semantic versioning](https://semver.org/).
   separator, but #2767 moved it from the XSLT into the label macro (`\lx@keywords@name` is `Keywords:~`; amsart's is
   `Key words and phrases:~`), and a class binding sets its own (IEEEtran's "Index Terms"), so every page with keywords
   showed the colon twice (ar5iv 2003.04755).
+- **arydshln's dashed borders show on all four sides** (latexml-oxide #1021): a dashed side keeps its rule's width and
+  colour, and pages converted before that change keep their hairline dashed rule.
 
 ## 0.9.9 — 2026-12-20
 
