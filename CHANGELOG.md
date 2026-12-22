@@ -45,7 +45,7 @@ the project follows [semantic versioning](https://semver.org/).
   width and height LaTeXML gave them and painted at their natural size, covering the rest of the figure. They now apply
   only to an image that is not inside a table cell or a `foreignObject`; a panel's own image fills its cell as before.
   The caps that fit an article's images to the column skip a picture's images too: on a phone they gave an inset its
-  file's own size, or 95% of its label's.
+  file's own size, or 95% of its label's; and a formula's image in a picture is not squeezed to the height of a letter.
 - **Verbatim and listing lines that TeX breaks wrap instead of widening the page** (ar5iv issues 130 and 341):
   latexml-oxide marks a verbatim whose spaces TeX may break at (spverbatim, latex.ltx `\@vobeyspaces`)
   `ltx_verbatim_breakspaces`, and a listings `breaklines=true` listing `ltx_lst_breaklines`; its LaTeXML.css wraps

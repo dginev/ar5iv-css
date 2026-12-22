@@ -2247,12 +2247,13 @@ blockquote.ltx_epigraph {
    1502.04633 (height intentionally unset for inline-diagram cases),
    and 1712.01103 (min-* needs !important against per-element style
    attributes). A paragraph aligned by center, flushleft or flushright
-   holds a line of figures, not glyphs (latexml-oxide #1134). */
+   holds a line of figures, not glyphs (latexml-oxide #1134); an image in a
+   picture's label has TeX's size (math/0606630, xy diagrams of drawings). */
 :is(
   :not(.ltx_eqn_cell) > math mtext,
   :not(:is(.ltx_flex_cell, .ltx_figure, .ltx_transformed_inner, .ltx_td, .ltx_th))
     > .ltx_p:not(.ltx_align_center, .ltx_align_left, .ltx_align_right)
-) :is(img, object):is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square) {
+) :is(img, object):is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(:where(foreignObject) *) {
   width: 1rem;
   /* height intentionally not set; see 1502.04633 above Observation 3.2 */
   min-width: 1rem !important;
