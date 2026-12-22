@@ -3281,13 +3281,17 @@ svg foreignObject > .ltx_foreignobject_container {
 /* Counterpart to the transformed_outer exclusion above: for an inline scaled
    picture (ORCID / academicon), the transform box carries LaTeXML's computed
    size, so fill the picture to that box instead of leaving it at the unscaled
-   SVG viewport. Keeps the icon a text-height inline glyph (arXiv:2608.12272). */
+   SVG viewport. Keeps the icon a text-height inline glyph (arXiv:2608.12272).
+   Only the width is the box's: the panel may widen it, and a picture as wide is taller than TeX's height, which cut it
+   off (2606.18919 Fig. 1, 2402.15332 Fig. 1, 2210.00108 Fig. 2). No line-height, or an icon's box is a line high. */
 .ltx_inline-block.ltx_transformed_outer:not(.ltx_figure):not(.ltx_table):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table)) {
-  overflow: hidden;
+  height: auto !important;
+  max-width: 100%;
+  line-height: 0;
 }
 .ltx_inline-block.ltx_transformed_outer:not(.ltx_figure):not(.ltx_table):has(.ltx_picture):not(:has(.ltx_tabular, .ltx_figure, .ltx_table)) .ltx_picture {
   width: 100% !important;
-  height: 100% !important;
+  height: auto !important;
 }
 
 /* arXiv/html_feedback#6895: latexml-oxide now binds `\scalerel` (the `scalerel`

@@ -21,6 +21,10 @@ the project follows [semantic versioning](https://semver.org/).
   label's parts the label's width made a node paragraph shrink to its text, so `align=right` or `\centering` had no
   effect; in a `\parbox` it gave every part the whole width, which spread a formula's symbols apart and put a list's
   text beyond the frame. A paragraph now fills its node, and what it holds has its own width.
+- **A scaled picture is not cut off**: a TikZ picture in a `\scalebox` or `\resizebox` was set to its box's width and cut at
+  the box's TeX height, so a panel that widened the box lost the lower part of the drawing, and a small icon in a line
+  of text its lower half. The box is now as high as the picture, so the caption stays below it, and never wider than
+  the column.
 
 ## 0.9.9 — 2026-12-20
 
