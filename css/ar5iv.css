@@ -2346,7 +2346,31 @@ blockquote.ltx_epigraph {
   /* capped by the column it keeps its shape; in a drawing it scales with the drawing (math/0606630) */
   &:not(svg *) {
     height: auto !important;
-    max-width: min(var(--main-width), 95vw);
+    max-width: var(--note-image-width, min(var(--main-width), 95vw));
+  }
+}
+
+/* An image in a note is no wider than the note: open, as a preview, or in the margin (1208.3870's 482 px in 301). */
+.ltx_note_content {
+  --note-image-width: min(36rem, 90vw - 4rem);
+}
+/* the note's box, as wide as TeX's margin, grows to its image: an open note showed 192 px of 482 */
+.ltx_note_content .ltx_minipage {
+  min-width: min-content;
+}
+@media only screen and (width <= 46rem) {
+  .ltx_note_content:not(:popover-open) {
+    --note-image-width: 14.4rem;
+  }
+}
+@media only screen and (96rem < width <= 109rem) {
+  .ltx_note_content:not(:popover-open) {
+    --note-image-width: 18.8rem;
+  }
+}
+@media only screen and (width > 109rem) {
+  .ltx_note_content:not(:popover-open) {
+    --note-image-width: 25.8rem;
   }
 }
 
