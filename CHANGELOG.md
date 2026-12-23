@@ -7,6 +7,9 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **Labels in a drawing no longer wrap into the next box**: a tree or flow-chart node whose text is set with `align=` holds a
+  small table, and its one-line cells wrapped because the screen font is wider than the PDF's. Such cells stay on one line,
+  as TeX sets them; paragraph columns still wrap.
 - **An image in a margin note or footnote is shown whole**: one wider than its note ran out of it, or was cut by the
   note's scroll box. It is now as wide as the note at most, and an open note grows to its image.
 - **Small text in a fraction keeps its size**: `\frac{\mbox{\scriptsize …}}{…}` was drawn at the size of the formula, because
