@@ -7,6 +7,8 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **An image in a margin note or footnote is shown whole**: one wider than its note ran out of it, or was cut by the
+  note's scroll box. It is now as wide as the note at most, and an open note grows to its image.
 - **Small text in a fraction keeps its size**: `\frac{\mbox{\scriptsize …}}{…}` was drawn at the size of the formula, because
   a rule for every part of a fraction overrode the size the page states.
 - **Matrix rows no longer touch**: a row of dots, digits or small letters ran into the row above it. Rows of a matrix,
