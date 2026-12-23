@@ -2707,7 +2707,8 @@ svg .ltx_foreignobject_content {
   font-size: var(--svg-text-size);
   text-align: left; }
 /* A node text without `text width` is an \hbox, which TeX never breaks; the screen font is wider than the PDF's
-   (2201.11903 Figs. 2 and 7, 2210.00108 Fig. 2, 1705.07115 Fig. 2). Paragraphs (.ltx_p), cells and boxes in it wrap. */
+   (2201.11903 Figs. 2 and 7, 2210.00108 Fig. 2, 1705.07115 Fig. 2). Paragraphs (.ltx_p) and boxes in it wrap, and cells
+   but for those of l, c and r columns (below). */
 svg .ltx_foreignobject_content {
   white-space: nowrap;
 }
@@ -4293,6 +4294,12 @@ dl.ltx_description.ltx_description_multiline > dd.ltx_item {
   max-width: var(--main-width);
   overflow-wrap: break-word;
   white-space: normal;
+}
+/* Not in a drawing: its boxes are drawn at TeX's size, and TeX never breaks an l, c or r cell. The screen font is wider,
+   so a one-line label of a tree node wrapped and ran into the next node (2408.15150 Fig. 1, 2403.14608 Fig. 3). The
+   `ltx_wrap` cells (p, m, b columns) and paragraphs still wrap. */
+:where(svg .ltx_foreignobject_content) .ltx_tabular :is(.ltx_td, .ltx_th):is(.ltx_align_left, .ltx_align_right, .ltx_align_center):not(.ltx_wrap) {
+  white-space: nowrap;
 }
 /* A display in a p{} cell keeps its own cell padding, not the tabular's
    (its cells are `ltx_td` too; latexml-oxide #972). */
