@@ -4,7 +4,11 @@ All notable changes to `ar5iv-css` are documented here. The format is
 loosely based on [Keep a Changelog](https://keepachangelog.com/), and
 the project follows [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.9.10 — 2026-12-23
+
+A patch release for latexml-oxide 0.8.1's drawings and boxes: labels of trees and diagrams stand where TeX sets them,
+scaled pictures and images in boxes keep their size, shape and place, and turned or mirrored symbols in formulas keep
+their turn.
 
 ### Fixed
 - **A one-line label in a drawing stands on its baseline**: a tree, TikZ or commutative-diagram label without a descender
