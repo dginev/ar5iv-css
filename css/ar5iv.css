@@ -4295,6 +4295,11 @@ dl.ltx_description.ltx_description_multiline > dd.ltx_item {
   overflow-wrap: break-word;
   white-space: normal;
 }
+/* In a drawing the rows are a line apart, as TeX sets them and measured the box: with the padding a node of eight rows ran
+   over its frame (2504.03151 Fig. 4). */
+:where(svg .ltx_foreignobject_content) .ltx_tabular :is(.ltx_td, .ltx_th) {
+  padding-block: 0;
+}
 /* Not in a drawing: its boxes are drawn at TeX's size, and TeX never breaks an l, c or r cell. The screen font is wider,
    so a one-line label of a tree node wrapped and ran into the next node (2408.15150 Fig. 1, 2403.14608 Fig. 3). The
    `ltx_wrap` cells (p, m, b columns) and paragraphs still wrap. */
