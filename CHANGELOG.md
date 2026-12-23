@@ -7,6 +7,8 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **Small text in a fraction keeps its size**: `\frac{\mbox{\scriptsize …}}{…}` was drawn at the size of the formula, because
+  a rule for every part of a fraction overrode the size the page states.
 - **Matrix rows no longer touch**: a row of dots, digits or small letters ran into the row above it. Rows of a matrix,
   an `array`, `cases` or `aligned` keep the browser's own space above and below, close to TeX's.
 - **Mirrored and upside-down text and symbols stay so**: a `\reflectbox`, a box turned by 180 degrees and a turned symbol in
