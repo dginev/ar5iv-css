@@ -7,6 +7,9 @@ the project follows [semantic versioning](https://semver.org/).
 ## Unreleased
 
 ### Fixed
+- **A one-line label in a drawing stands on its baseline**: a tree, TikZ or commutative-diagram label without a descender
+  stood 3-5px too high, across its box's upper edge or on its arrow. On pages that state the label's depth
+  (`--ltx-fo-depth`) the line now stands where TeX sets it. Labels of several lines are unchanged.
 - **A label of many lines stays inside its box in a drawing**: the rows of a node's text carried the padding of table cells,
   so a node of eight lines ran over its frame. They are now a line apart, as in the PDF.
 - **Labels in a drawing no longer wrap into the next box**: a tree or flow-chart node whose text is set with `align=` holds a

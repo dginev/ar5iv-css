@@ -2747,6 +2747,20 @@ svg foreignObject > .ltx_foreignobject_container {
   width: clamp(calc(0.1 * var(--main-width)), var(--ltx-fo-width), 100%);
   height: 100%;
 }
+/* A one-line label stands on TeX's baseline, `--ltx-fo-depth` above its place's bottom edge: with `end` the line's own
+   descent held a label without a descender 3-5px too high (1807.11702 Fig. 1, 2405.20976 Fig. 1). The empty strut carries
+   that depth; the label's negative margin leaves the strut to place the line. */
+svg foreignObject[style*="font-size"][style*="--ltx-fo-depth"] > .ltx_foreignobject_container:not(:has(.ltx_tabular, .ltx_minipage, .ltx_parbox, .ltx_para, .ltx_p, .ltx_inline-block, .ltx_transformed_outer, .ltx_eqn_table, img, svg, br)) {
+  align-items: last baseline;
+  &::before {
+    content: "";
+    height: 0;
+    margin-bottom: var(--ltx-fo-depth);
+  }
+  & > .ltx_foreignobject_content {
+    margin-bottom: -9em;
+  }
+}
 svg foreignObject > .ltx_foreignobject_container {
   /* Also horizontally for single math, since Chrome adds a lot of left/right spacing. */
   /* Note: there is a diversity of arrangement, see arXiv:2501.11021, arXiv:1604.02256 */
