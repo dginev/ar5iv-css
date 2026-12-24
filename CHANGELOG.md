@@ -23,6 +23,7 @@ the project follows [semantic versioning](https://semver.org/).
   width, which SVG does not draw; whole grids and all the numbers in a tree's nodes were gone.
 - A centred box of no width in a formula, a drawing or a rotated label no longer widens the page in Firefox (one page
   was 31,000 pixels wide, and drawings left the screen).
+- Words around a line end in such a box no longer vanish off the page's left edge.
 - **Thin rules are drawn in Firefox**: about half of TeX's 0.4pt rules were missing there, because a line thinner than a
   pixel is painted only where it covers the middle of one.
 - An icon from a vector file stays in its line of text, as one from an image file does.

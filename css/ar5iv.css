@@ -4990,18 +4990,20 @@ mfrac > * {
 }
 
 /* In a formula, a drawing or a rotated box Firefox counts those margins into the page: it grew to 31,000px (1508.00510)
-   and drawings left the screen (1705.01641 Fig. 1). A flex line reaches out to both sides without margins; only Firefox
-   has the value that keeps the spaces between its items. A box in the box keeps the margins: as a flex item it would
-   lose its place on the line. */
+   and drawings left the screen (1705.01641 Fig. 1). A flex line reaches out to both sides without margins, where it
+   sets the box as a line does: words, or words and one element on the line. As flex items a second element loses the
+   space before it, a subscript, a table or a box its place (1907.01464 Fig. 1): these keep the margins. Only Firefox
+   has the value that keeps the spaces between the items. */
 @supports (white-space-collapse: preserve-spaces) {
   :is(:is(.ltx_text.ltx_inline-block, .ltx_p)[style*="--ltx-box-width:0.0pt"], .ltx_overflowing):is(
       .ltx_align_center,
       .ltx_align_right
     ):is(math *, svg *, .ltx_transformed_inner *):not(
-      :has(> :is(.ltx_inline-block, svg, img, object, table, div))
+      :has(> :nth-child(2), > :is(.ltx_inline-block, svg, img, object, table, div, sub, sup))
     ) {
     display: inline-flex;
     justify-content: center;
+    align-items: baseline;
     white-space-collapse: preserve-spaces !important;
 
     &.ltx_align_right {
@@ -5017,6 +5019,12 @@ mfrac > * {
       flex: none;
     }
   }
+}
+
+/* A line end in such a box ends no line, as in TeX: the margins would stand on two lines and take the words off the page. */
+:is(.ltx_text.ltx_inline-block[style*="--ltx-box-width:0.0pt"], .ltx_text.ltx_overflowing)
+  > :is(br, .ltx_text:not(.ltx_inline-block) > br) {
+  display: none;
 }
 
 /* A zero-width box of text that states no side takes its text's width. It is mostly a hand-made label (plain TeX's
