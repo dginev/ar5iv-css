@@ -6,6 +6,10 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.12 — 2026-12-24
+
+A patch release for hand-made reference lists: use it instead of 0.9.11, which printed their numbers over the text.
+
 ### Fixed
 
 - A label set in a zero-width box, such as the numbers of a hand-made reference list in plain TeX, stands before its
