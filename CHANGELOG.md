@@ -14,8 +14,8 @@ the project follows [semantic versioning](https://semver.org/).
 - Text before the first line of an algorithm wraps, as in the PDF.
 - A drawn line whose source states no width, such as the indent lines of many algorithms, is a hairline as in the PDF, not
   a bar as wide as a space.
-- Icons scaled to the text (`\scalerel`) are as high as the text in every size, images from PDF files too, and no longer
-  stretch a table in Firefox, which kept their full width in its columns.
+- Icons scaled to the text (`\scalerel`) are as high as the text in every size and in drawings, images from PDF files
+  too, and no longer stretch a table in Firefox, which kept their full width in its columns.
 
 ## 0.9.12 — 2026-12-24
 
