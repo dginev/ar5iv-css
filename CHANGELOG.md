@@ -10,6 +10,10 @@ the project follows [semantic versioning](https://semver.org/).
 - **A centred drawing in the text is centred**: a TikZ picture alone in a `center` environment stood at the left margin, or
   inside a line of a list item, because margins on the picture did not move the box around it. It now has a line of its own
   in the middle of the column, at the same size.
+- **Underlined and struck-out text shows its line**: the lines of the `ulem` package (`\uline`, `\uwave`, `\sout` and the others)
+  and `\overline` in text had no rule here, so struck-out words read as plain text.
+- **An underlined formula shows its line**: `\underline{$0.541$}`, as tables mark their best results, drew no line, because a
+  text decoration does not reach a formula.
 
 ## 0.9.10 — 2026-12-23
 
