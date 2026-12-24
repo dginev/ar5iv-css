@@ -2260,6 +2260,12 @@ blockquote.ltx_epigraph {
     margin-inline: auto 0;
   }
 }
+/* So is one alone in a center in the text (2004.05631), where margins on the picture itself move nothing. */
+.ltx_para > .ltx_inline-block:has(> .ltx_picture.ltx_centering:only-child) {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
 
 /* Note 1: The common use of negations is likely a sign we need more work in the data model
    for subfigures and images in general... but it's a start. */
