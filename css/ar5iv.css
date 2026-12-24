@@ -3522,6 +3522,11 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
   */
   background-color: var(--border-color) !important;
 }
+/* TeX's size for a rule whose source states none (`\vrule height 9pt`): without it the rule is as wide as the space it
+   holds (the indent lines of 2301.12995's algorithms). A leader fills its space instead (1211.6786). */
+.ltx_rule:not(.ltx_leader) {
+  width: 0.4pt;
+}
 /* A rule drawn in the author's colour keeps it: a bar chart made of rules in a table (2310.00718 Table 3). */
 .ltx_rule[style*="--ltx-fg-color:"] {
   --border-color: var(--ltx-fg-color);
