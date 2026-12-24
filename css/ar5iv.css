@@ -4922,6 +4922,19 @@ mfrac > * {
   }
 }
 
+/* A zero-width box of text that states no side takes its text's width. It is mostly a hand-made label (plain TeX's
+   \item, an \llap), which reaches to the left in TeX; reaching to the right it prints over the text it labels
+   (hep-ph/9405286, cond-mat/9509129). In an equation the box is a \lefteqn, which does reach over the next cells. */
+.ltx_text.ltx_inline-block[style*="--ltx-box-width:0.0pt"]:not(
+    .ltx_align_left,
+    .ltx_align_center,
+    .ltx_align_right,
+    .ltx_overflowing,
+    .ltx_eqn_cell *
+  ):not(:has(img, svg, object, .ltx_graphics, .ltx_minipage, .ltx_parbox, .ltx_tabular, .ltx_inline-block)) {
+  width: auto !important;
+}
+
 /* On a phone, such a box alone in its paragraph takes its content's width, so the content stays on the screen
    (1707.04993's [s] posters, 2112.12027's title page). */
 @media only screen and (width <= 52rem) {
