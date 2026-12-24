@@ -12,6 +12,8 @@ the project follows [semantic versioning](https://semver.org/).
   stand in the middle of the box instead of running over its edge. Labels scaled by the author keep to one line.
 - A drawing alone in a centred minipage stands in the middle; two on a line stay side by side.
 - Text before the first line of an algorithm wraps, as in the PDF.
+- A drawn line whose source states no width, such as the indent lines of many algorithms, is a hairline as in the PDF, not
+  a bar as wide as a space.
 
 ## 0.9.12 — 2026-12-24
 
