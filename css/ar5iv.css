@@ -84,6 +84,33 @@
   vertical-align: calc(-1 * var(--ltx-box-depth)) !important;
 }
 
+@layer reset {
+  /* latexml-oxide writes a paragraph, text or box that holds a table as a div, not as the p or span in which HTML allows
+     no table: it stands as the p or span did. */
+  :where(div.ltx_p) {
+    margin-block-end: 1em;
+  }
+  :where(div:is(.ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inline-block:not(.ltx_transformed_outer)) :is(p, div).ltx_p) {
+    margin-block: 0;
+  }
+  :where(div.ltx_text) {
+    display: inline;
+  }
+  :where(div:is(.ltx_text, .ltx_p).ltx_framed) {
+    display: inline-block;
+    text-indent: 0;
+  }
+  /* In such a table the cells of a row share a baseline (2601.10229 Table 3; a \multirow is centred), and a head has the
+     weight and place of its text (2511.23135 Table 2). */
+  :where(div:is(.ltx_p, .ltx_text, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inline-block:not(.ltx_transformed_outer)) .ltx_td:not([rowspan]:not([rowspan="1"]))) {
+    vertical-align: baseline;
+  }
+  :where(div:is(.ltx_p, .ltx_text, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inline-block:not(.ltx_transformed_outer)) th) {
+    font-weight: inherit;
+    text-align: inherit;
+  }
+}
+
 @layer components {
 img {
   filter: none;
@@ -1702,6 +1729,7 @@ span.ltx_font_bold > .ltx_break:last-child {
 }
 .ltx_runin + .ltx_para,
 .ltx_runin + .ltx_para p:first-child,
+.ltx_runin + .ltx_para > div.ltx_p:first-child,
 .ltx_runin + p:first-child {
   display: inline;
 }
@@ -2835,7 +2863,7 @@ svg foreignObject > .ltx_foreignobject_container {
     & .ltx_item + .ltx_item {
       margin-top: 0.2em;
     }
-    & span.ltx_p:not(:last-child) {
+    & :is(span, div).ltx_p:not(:last-child) {
       margin-bottom: 0.3em;
     }
     /* Verbatim blocks arrive as one ltx_p PER LINE whose only child is a
@@ -3064,6 +3092,10 @@ svg foreignObject > .ltx_foreignobject_container {
   line-height: var(--line-height-prose);
   margin-top: var(--space-md);
   margin-bottom: var(--space-md);
+}
+/* A float in a box and its caption have no margins above and below, as the span form had (2502.01441 Table 2). */
+div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inline-block:not(.ltx_transformed_outer)) :is(figure:is(.ltx_table, .ltx_figure, .ltx_float), figcaption) {
+  margin-block: 0;
 }
 .ltx_flex_figure .ltx_figure .ltx_caption {
   text-align: center;
@@ -3685,7 +3717,9 @@ mtext math.ltx_lone_formula {
   width: auto;
 }
 
-span.ltx_transformed_inner {
+/* a div where the box holds a table */
+span.ltx_transformed_inner,
+.ltx_inline-block > .ltx_transformed_inner {
   display: inline-block;
 }
 /* see flipped RL in 1912.02875 for one example */
@@ -4357,6 +4391,10 @@ dl.ltx_description.ltx_description_multiline > dd.ltx_item {
   display: inline-block;
   vertical-align: top;
   min-height: 1em;
+}
+/* A row of thin pictures is no higher than they are (1508.00510 Table 1), in a table in a box (see @layer reset). */
+:where(div:is(.ltx_p, .ltx_text, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inline-block:not(.ltx_transformed_outer))) .ltx_tabular .ltx_tr :is(td, th):first-child::after {
+  content: none;
 }
 
 /* see the last table in 1607.01446 for why

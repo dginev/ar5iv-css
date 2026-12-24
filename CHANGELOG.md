@@ -18,6 +18,10 @@ the project follows [semantic versioning](https://semver.org/).
   text decoration does not reach a formula.
 - **A coloured rule keeps its colour**: `\textcolor{red}{\rule{2cm}{4pt}}`, as tables use for small bar charts, was painted
   in the colour of the page's own lines. Rules without a colour of their own look as before.
+- **A table in a box is ready to be a real table**: the next latexml-oxide writes a table inside a frame, a minipage or a scaled
+  box as `<table>`, and the box around it as `<div>` instead of `<span>`. These rules let the new form stand where the old one
+  did: same lines, margins and centring, cells of a row on one baseline, heads as bold as their text. Pages already served
+  look as before.
 
 ## 0.9.10 — 2026-12-23
 
