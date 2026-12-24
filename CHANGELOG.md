@@ -4,6 +4,13 @@ All notable changes to `ar5iv-css` are documented here. The format is
 loosely based on [Keep a Changelog](https://keepachangelog.com/), and
 the project follows [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+- **A centred drawing in the text is centred**: a TikZ picture alone in a `center` environment stood at the left margin, or
+  inside a line of a list item, because margins on the picture did not move the box around it. It now has a line of its own
+  in the middle of the column, at the same size.
+
 ## 0.9.10 — 2026-12-23
 
 A patch release for latexml-oxide 0.8.1's drawings and boxes: labels of trees and diagrams stand where TeX sets them,
