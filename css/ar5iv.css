@@ -4473,9 +4473,60 @@ span.ltx_framed {
   border-bottom-width: var(--border-hairline);
 }
 /* UNDERLINECSS: `\underline{…}` in text is `ltx_text ltx_underline` (LaTeXML.css `.ltx_underline`); 2405.04517 S4.T1
-   underlines its second-best results. */
-.ltx_underline {
+   underlines its second-best results. ulem's lines are in LaTeXML's ltx-ulem.css, which a page with this sheet alone
+   does not load: `\sout` read as plain text (1602.02769). */
+.ltx_underline,
+.ltx_ulem_uline {
   text-decoration: underline;
+}
+.ltx_overline {
+  text-decoration: overline;
+}
+.ltx_ulem_uuline {
+  text-decoration: underline double;
+}
+.ltx_ulem_dashuline {
+  text-decoration: underline dashed;
+}
+.ltx_ulem_dotuline {
+  text-decoration: underline dotted;
+}
+.ltx_ulem_uwave {
+  text-decoration: underline wavy;
+}
+.ltx_ulem_sout,
+.ltx_ulem_xout {
+  text-decoration: line-through;
+}
+/* A formula is a box no text decoration reaches (`\underline{$0.541$}`, 2304.09409 S4.T1), and so are its symbols: there
+   the line is a border under the whole text, or under the symbol, and a strike is painted over it. */
+:is(.ltx_underline, .ltx_ulem_uline, .ltx_ulem_uuline, .ltx_ulem_dashuline, .ltx_ulem_dotuline, .ltx_ulem_uwave):is(
+    :has(> math),
+    math *
+  ) {
+  text-decoration: none;
+  border-block-end: 1px solid currentColor;
+
+  &.ltx_ulem_uuline {
+    border-block-end-width: 3px;
+    border-block-end-style: double;
+  }
+
+  &.ltx_ulem_dashuline {
+    border-block-end-style: dashed;
+  }
+
+  &.ltx_ulem_dotuline {
+    border-block-end-style: dotted;
+  }
+
+  &.ltx_ulem_uwave {
+    border-block-end: 3px groove;
+  }
+}
+:is(.ltx_ulem_sout, .ltx_ulem_xout) > math,
+math :is(.ltx_ulem_sout, .ltx_ulem_xout) {
+  background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1px no-repeat;
 }
 .ltx_framed_topbottom {
   border-top-style: solid;
