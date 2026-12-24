@@ -16,6 +16,16 @@ the project follows [semantic versioning](https://semver.org/).
   a bar as wide as a space.
 - Icons scaled to the text (`\scalerel`) are as high as the text in every size and in drawings, images from PDF files
   too, and no longer stretch a table in Firefox, which kept their full width in its columns.
+- The panels of a figure with text around it stand side by side, as in the PDF, not one above the other.
+- **Rows of formulas in a figure break their lines in Firefox too**: figures of inference rules ran out of the page, some
+  by thousands of pixels, because Firefox ends no line before a formula or box that does not break itself.
+- **Labels and lines missing from drawings in Firefox are back**: a label set in a box of no width has a frame of no
+  width, which SVG does not draw; whole grids and all the numbers in a tree's nodes were gone.
+- A centred box of no width in a formula, a drawing or a rotated label no longer widens the page in Firefox (one page
+  was 31,000 pixels wide, and drawings left the screen).
+- **Thin rules are drawn in Firefox**: about half of TeX's 0.4pt rules were missing there, because a line thinner than a
+  pixel is painted only where it covers the middle of one.
+- An icon from a vector file stays in its line of text, as one from an image file does.
 
 ## 0.9.12 — 2026-12-24
 

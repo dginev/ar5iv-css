@@ -122,6 +122,14 @@ img {
 foreignObject {
   --image-background-color: light-dark(transparent, white);
 }
+/* A label in a box 0pt wide has a frame 0 wide, and SVG draws nothing in a frame without width or height: Firefox left
+   those labels out, Chrome does not (1907.01464 Fig. 1). A pixel is enough, the label may stick out. */
+foreignObject:is([width="0"], [width="0.00"], [width^="-"]) {
+  width: 1px;
+}
+foreignObject:is([height="0"], [height="0.00"], [height^="-"]) {
+  height: 1px;
+}
 /* Custom author-specified colors from the LaTeX source: */
 [style*="--ltx-fg-color:"] {
   --text-color: var(--ltx-fg-color);
@@ -279,6 +287,17 @@ mjx-container {
   overflow-wrap: break-word;
   white-space: nowrap;
 }
+/* Firefox ends no line before a formula that is itself `nowrap`. In running text that is welcome (no break between a
+   formula and its full stop or bracket), but figures and centred paragraphs set rows of formulas with \quad between
+   them: there the `nowrap` moves inside, or the inference rules of 2303.03170 run 6,000px out of the page. */
+:is(.ltx_figure, .ltx_table, .ltx_float) .ltx_p > math,
+.ltx_p.ltx_align_center > math {
+  white-space: inherit;
+}
+:is(.ltx_figure, .ltx_table, .ltx_float) .ltx_p > math > *,
+.ltx_p.ltx_align_center > math > * {
+  white-space: nowrap;
+}
 /* Rows keep the browser's own 0.5ex above and below, so that a row of digits or dots does not touch the
    one above it (TeX gives each row a strut); the columns sit closer than its 0.4em. */
 mtd {
@@ -317,6 +336,14 @@ math mtable.ltx_scriptstyle_array > mtr > mtd mtable:not(.ltx_scriptstyle_array)
    with a textual trailing dot, say in a <td> (1910.08129)
    avoid breaks in those cases */
 .ltx_markedasmath {
+  white-space: nowrap;
+}
+/* A box in it is one piece already; the line may end before it. Firefox ends no line before an inline that is itself
+   `nowrap`, so rows of inference rules ran out of the page (1807.08117 Fig. 1). */
+.ltx_text.ltx_markedasmath:has(> .ltx_inline-block:only-child) {
+  white-space: inherit;
+}
+.ltx_text.ltx_markedasmath > .ltx_inline-block:only-child {
   white-space: nowrap;
 }
 
@@ -2550,6 +2577,13 @@ mtext > .ltx_graphics,
   flex-flow: column;
   align-items: stretch;
 }
+/* panels that share a row in the source keep it, over the float's whole width (2405.03553 Fig. 5) */
+:is(.ltx_figure, .ltx_table, .ltx_float):is(.ltx_align_floatleft, .ltx_align_floatright)
+  > .ltx_flex_figure:has(> .ltx_flex_cell:not(.ltx_flex_size_1)) {
+  flex-flow: row wrap;
+  align-items: flex-end;
+  align-self: stretch;
+}
 :is(.ltx_figure, .ltx_table, .ltx_float):is(.ltx_align_floatleft, .ltx_align_floatright)
   .ltx_flex_cell.ltx_flex_size_1 {
   min-width: 0;
@@ -2677,8 +2711,8 @@ mtext > .ltx_graphics,
   background-color: white;
 }
 /* Tweaks from arXiv */
-/* not all images are in figures, some are even inline in ltx_p */
-.ltx_p > img.ltx_graphics {
+/* not all images are in figures, some are even inline in ltx_p (an `object` is an image from a vector file) */
+.ltx_p > :is(img, object).ltx_graphics {
   display: inline;
 }
 /* some svg figures use raw TeX to find themselves in an ltx_para */
@@ -3526,6 +3560,12 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
    holds (the indent lines of 2301.12995's algorithms). A leader fills its space instead (1211.6786). */
 .ltx_rule:not(.ltx_leader) {
   width: 0.4pt;
+}
+/* A drawn line is at least a pixel thick: Firefox rounds a thinner one to nothing, half of TeX's 0.4pt rules
+   (1807.08117 Fig. 1). A rule without width or height is a strut and shows nothing. */
+.ltx_rule:not([style*="width:0pt"], [style*="width:0.0pt"], [style*="height:0pt"], [style*="height:0.0pt"]) {
+  min-width: 1px;
+  min-height: 1px;
 }
 /* A rule drawn in the author's colour keeps it: a bar chart made of rules in a table (2310.00718 Table 3). */
 .ltx_rule[style*="--ltx-fg-color:"] {
@@ -4946,6 +4986,36 @@ mfrac > * {
   > .ltx_text:not(.ltx_inline-block) .ltx_graphics {
     display: inline-block;
     max-width: min(var(--main-width), 95vw);
+  }
+}
+
+/* In a formula, a drawing or a rotated box Firefox counts those margins into the page: it grew to 31,000px (1508.00510)
+   and drawings left the screen (1705.01641 Fig. 1). A flex line reaches out to both sides without margins; only Firefox
+   has the value that keeps the spaces between its items. A box in the box keeps the margins: as a flex item it would
+   lose its place on the line. */
+@supports (white-space-collapse: preserve-spaces) {
+  :is(:is(.ltx_text.ltx_inline-block, .ltx_p)[style*="--ltx-box-width:0.0pt"], .ltx_overflowing):is(
+      .ltx_align_center,
+      .ltx_align_right
+    ):is(math *, svg *, .ltx_transformed_inner *):not(
+      :has(> :is(.ltx_inline-block, svg, img, object, table, div))
+    ) {
+    display: inline-flex;
+    justify-content: center;
+    white-space-collapse: preserve-spaces !important;
+
+    &.ltx_align_right {
+      justify-content: flex-end;
+    }
+
+    &::before,
+    &::after {
+      content: none;
+    }
+
+    > * {
+      flex: none;
+    }
   }
 }
 
