@@ -3735,11 +3735,12 @@ mtext math.ltx_lone_formula {
 }
 /* What holds the image, and the image, take over the box's height. Not a percentage: Firefox gives a table column the
    full width of an image with a percent height (2311.17005 Table 7). Not 1em: a drawing states its own font size
-   (2101.04106). `!important`: an image states its size in its style attribute. */
-.ltx_scalerel :is(.ltx_inline-block, svg, img, object, :has(svg, img, object)):not(svg *) {
+   (2101.04106). `!important`: an image states its size in its style attribute. The inside of the scaled drawing itself
+   is left alone; an icon may stand in a drawing (2401.11605). */
+.ltx_scalerel :is(.ltx_inline-block, svg, img, object, :has(svg, img, object)):not(.ltx_scalerel svg *) {
   height: inherit !important;
 }
-.ltx_scalerel :is(svg, img, object):not(svg *) {
+.ltx_scalerel :is(svg, img, object):not(.ltx_scalerel svg *) {
   width: auto !important;
 }
 
