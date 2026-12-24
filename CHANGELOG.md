@@ -6,6 +6,11 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.11 — 2026-12-24
+
+A patch release for drawings, underlined text and tables in boxes: centred drawings stand in the middle, underlined and
+struck-out text shows its line, and pages from the next latexml-oxide may write a table in a box as a real table.
+
 ### Fixed
 - **A centred drawing in the text is centred**: a TikZ picture alone in a `center` environment stood at the left margin, or
   inside a line of a list item, because margins on the picture did not move the box around it. It now has a line of its own
