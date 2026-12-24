@@ -3733,16 +3733,14 @@ mtext math.ltx_lone_formula {
   height: 1em;
   vertical-align: -0.1em;
 }
-/* the paragraph between passes the height on (2311.17005 Table 7) */
-.ltx_scalerel > .ltx_p,
-.ltx_scalerel .ltx_inline-block {
-  height: 100%;
+/* What holds the image, and the image, take over the box's height. Not a percentage: Firefox gives a table column the
+   full width of an image with a percent height (2311.17005 Table 7). Not 1em: a drawing states its own font size
+   (2101.04106). `!important`: an image states its size in its style attribute. */
+.ltx_scalerel :is(.ltx_inline-block, svg, img, object, :has(svg, img, object)):not(svg *) {
+  height: inherit !important;
 }
-/* 1em, not 100%: Firefox gives a table column the full width of an image whose height is a percentage
-   (arXiv:2311.17005, Table 7). */
-.ltx_scalerel :is(svg, img, object) {
-  height: 1em;
-  width: auto;
+.ltx_scalerel :is(svg, img, object):not(svg *) {
+  width: auto !important;
 }
 
 /* a div where the box holds a table */
