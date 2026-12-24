@@ -6,6 +6,11 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+### Fixed
+
+- A label set in a zero-width box, such as the numbers of a hand-made reference list in plain TeX, stands before its
+  text. In 0.9.11 it was printed over the text, and before that it was broken into lines of its own.
+
 ## 0.9.11 — 2026-12-24
 
 A patch release for drawings, underlined text and tables in boxes: centred drawings stand in the middle, underlined and
