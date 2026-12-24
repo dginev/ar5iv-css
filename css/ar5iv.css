@@ -4668,8 +4668,9 @@ mjx-merror {
   deferred until the harness gets a multi-engine pass. */
 
 /* see discussion at github.com/w3c/mathml-core/issues/39 */
-mfrac > :where(:not([mathsize])) {
-  /* a part with a size of its own (`\frac{\mbox{\scriptsize …}}{…}`) keeps it */
+mfrac:where(:not(foreignObject *)) > :where(:not([mathsize])) {
+  /* a part with a size of its own (`\frac{\mbox{\scriptsize …}}{…}`) keeps it; a label of a drawing has the room TeX's
+     smaller fraction needs (2001.10058 S2.F3) */
   font-size: inherit;
 }
 mfrac > * {

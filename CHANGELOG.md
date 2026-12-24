@@ -12,6 +12,8 @@ the project follows [semantic versioning](https://semver.org/).
   in the middle of the column, at the same size.
 - **Underlined and struck-out text shows its line**: the lines of the `ulem` package (`\uline`, `\uwave`, `\sout` and the others)
   and `\overline` in text had no rule here, so struck-out words read as plain text.
+- **A fraction in a drawing keeps TeX's size**: numerators and denominators in the labels of a TikZ picture were drawn at
+  full size, as they are in running text, and ran over their boxes, arrows and neighbours.
 - **An underlined formula shows its line**: `\underline{$0.541$}`, as tables mark their best results, drew no line, because a
   text decoration does not reach a formula.
 
