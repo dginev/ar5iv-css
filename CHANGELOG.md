@@ -16,6 +16,8 @@ the project follows [semantic versioning](https://semver.org/).
   full size, as they are in running text, and ran over their boxes, arrows and neighbours.
 - **An underlined formula shows its line**: `\underline{$0.541$}`, as tables mark their best results, drew no line, because a
   text decoration does not reach a formula.
+- **A coloured rule keeps its colour**: `\textcolor{red}{\rule{2cm}{4pt}}`, as tables use for small bar charts, was painted
+  in the colour of the page's own lines. Rules without a colour of their own look as before.
 
 ## 0.9.10 — 2026-12-23
 
