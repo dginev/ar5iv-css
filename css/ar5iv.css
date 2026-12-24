@@ -3738,8 +3738,10 @@ mtext math.ltx_lone_formula {
 .ltx_scalerel .ltx_inline-block {
   height: 100%;
 }
+/* 1em, not 100%: Firefox gives a table column the full width of an image whose height is a percentage
+   (arXiv:2311.17005, Table 7). */
 .ltx_scalerel :is(svg, img, object) {
-  height: 100%;
+  height: 1em;
   width: auto;
 }
 
