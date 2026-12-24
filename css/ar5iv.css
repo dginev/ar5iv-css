@@ -3469,6 +3469,10 @@ svg foreignObject > .ltx_foreignobject_container {
   */
   background-color: var(--border-color) !important;
 }
+/* A rule drawn in the author's colour keeps it: a bar chart made of rules in a table (2310.00718 Table 3). */
+.ltx_rule[style*="--ltx-fg-color:"] {
+  --border-color: var(--ltx-fg-color);
+}
 }  /* end @layer components — transformed-wrappers feature flag follows un-layered */
 
 /* ===================================================================
