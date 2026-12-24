@@ -6,6 +6,13 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+### Fixed
+
+- **Text in a drawing's boxes stays in them**: a wrapped label of a TikZ node has TeX's width, so its lines break and
+  stand in the middle of the box instead of running over its edge. Labels scaled by the author keep to one line.
+- A drawing alone in a centred minipage stands in the middle; two on a line stay side by side.
+- Text before the first line of an algorithm wraps, as in the PDF.
+
 ## 0.9.12 — 2026-12-24
 
 A patch release for hand-made reference lists: use it instead of 0.9.11, which printed their numbers over the text.

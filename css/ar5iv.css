@@ -2288,8 +2288,9 @@ blockquote.ltx_epigraph {
     margin-inline: auto 0;
   }
 }
-/* So is one alone in a center in the text (2004.05631), where margins on the picture itself move nothing. */
-.ltx_para > .ltx_inline-block:has(> .ltx_picture.ltx_centering:only-child) {
+/* So is one alone in a center in the text (2004.05631) or in a minipage, where margins on the picture itself move nothing;
+   two on a line stay side by side. */
+:is(.ltx_para, .ltx_minipage) > .ltx_inline-block:has(> .ltx_picture.ltx_centering:only-child):not(.ltx_inline-block + *, :has(+ .ltx_inline-block)) {
   display: block;
   width: fit-content;
   margin-inline: auto;
@@ -2749,6 +2750,14 @@ svg .ltx_foreignobject_content {
 .ltx_foreignobject_content :where(.ltx_td, .ltx_th, .ltx_minipage, .ltx_parbox, .ltx_para, .ltx_title, .ltx_caption) {
   white-space: normal;
 }
+/* The paragraph of a scaled box or a \shortstack is an \hbox too; what TeX set to a width inside it still wraps, but for
+   a program's lines. */
+svg .ltx_foreignobject_content :where(.ltx_transformed_inner, .ltx_inline-block:not(.ltx_minipage, .ltx_parbox)) > .ltx_p:where(:not(.ltx_minipage, .ltx_parbox)) {
+  white-space: nowrap;
+}
+svg .ltx_foreignobject_content :where(.ltx_minipage, .ltx_parbox, .ltx_td) .ltx_p:where(:not(.ltx_verbatim *, .ltx_font_typewriter *)) {
+  white-space: normal;
+}
 /* Newer LaTeXML emits an exact TeX font anchor (`font-size:<N>pt`)
    inline on each foreignObject; the `--svg-text-size: 0.82em`
    heuristic above approximated that anchor when it was absent
@@ -2815,6 +2824,14 @@ svg foreignObject > .ltx_foreignobject_container {
      Appendix G). */
   &:has(> .ltx_foreignobject_content > .ltx_minipage) {
     align-items: start;
+  }
+  /* A node's wrapped text (`text width`, `align`) has TeX's width, for its lines to be centred in it (2102.04360 Fig. 1,
+     2406.14398 Fig. 2); one whose width is its own (`max-content`) keeps that. */
+  &:has(> .ltx_foreignobject_content > .ltx_minipage:only-child:not([style*="max-content"])) {
+    width: var(--ltx-fo-width);
+  }
+  & > .ltx_foreignobject_content:has(> .ltx_minipage:only-child) {
+    flex: 1 0 100%;
   }
   & > .ltx_foreignobject_content {
     display: block;
@@ -3322,6 +3339,10 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
    class + generic CSS for both LaTeXML.css and ar5iv.css, scheduled latexml-oxide 0.7.7. */
 .ltx_listing:not(.ltx_lstlisting) .ltx_listingline {
   white-space: nowrap !important;
+}
+/* Text before an algorithm's first line is a paragraph, no code line: it wraps, as in the PDF. */
+.ltx_listing:not(.ltx_lstlisting) .ltx_listingline.ltx_listingline_paragraph {
+  white-space: normal !important;
 }
 .ltx_listing:not(.ltx_lstlisting) {
   /* the base `.ltx_listing` doesn't set overflow (only `.ltx_table` /
