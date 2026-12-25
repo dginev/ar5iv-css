@@ -12,6 +12,7 @@ the project follows [semantic versioning](https://semver.org/).
   window scrolls in its own box. Needs the markup of latexml-oxide 0.8.1.
 - **Notes in the margin no longer cover each other** where the author set the mark and the text of a footnote apart
   (`\footnotetext`): they stack like all other margin notes, and none is placed past the edge of the window.
+- **A rule across a numbered algorithm starts at its left edge**, not where the steps' text starts.
 
 ## 0.9.13 — 2026-12-25
 
