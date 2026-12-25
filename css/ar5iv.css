@@ -3178,6 +3178,11 @@ svg foreignObject > .ltx_foreignobject_container {
   margin-inline: auto;
   max-width: max-content;
 }
+/* `\belowcaptionskip=-12pt` draws the text below nearer to the float; in a float that cuts what leaves its box it cut
+   the caption's last line (2109.15302 Tables 1-4) */
+:is(.ltx_table, .ltx_flex_cell):not(:has(> .ltx_flex_table)) > .ltx_caption:last-child[style*="margin-bottom:-"] {
+  margin-bottom: 0 !important;
+}
 
 .ltx_caption {
   font-family: var(--text-font-family);

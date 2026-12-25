@@ -24,6 +24,8 @@ the project follows [semantic versioning](https://semver.org/).
   drawn at their file's own size. An icon in a sub-figure's caption is not stretched to the panel's least width.
 - **Text in a drawing's boxes stays in them**: a wrapped label of a TikZ node has TeX's width, so its lines break and
   stand in the middle of the box instead of running over its edge. Labels scaled by the author keep to one line.
+- **The last line of a table's caption is no longer cut** where the author takes back the space below it (a negative
+  `belowskip`): the float scrolls sideways, so it hid what stood below its edge.
 - A drawing alone in a centred minipage stands in the middle; two on a line stay side by side.
 - Text before the first line of an algorithm wraps, as in the PDF.
 - A drawn line whose source states no width, such as the indent lines of many algorithms, is a hairline as in the PDF, not
