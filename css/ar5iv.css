@@ -4137,6 +4137,41 @@ span.ltx_eqn_table > span:not([class]) > .ltx_eqn_row > .ltx_eqn_cell[colspan]:o
   padding-inline-end: 1em;
 }
 
+/* On a phone, a display wider than the window scrolls in its own box, and an algorithm in its float; the whole page
+   scrolled sideways for it. The centring pads give way first. A box that scrolls in x cuts in y: half a rem is kept for
+   what reaches past the lines, and no vertical scrollbar appears (latexml-oxide #972; displays in a cell, minipage or
+   note stay as above). */
+@media only screen and (width <= 52rem) {
+  .ltx_eqn_table:not(
+    :is(.ltx_inline-block, .ltx_inline-logical-block, .ltx_minipage, .ltx_parbox, .ltx_td, .ltx_th, .ltx_note, foreignObject) *
+  ) {
+    display: block;
+    max-width: 100%;
+    overflow: auto hidden;
+    padding-block: 0.5rem;
+    margin-block: 0.15rem;
+
+    .ltx_eqn_center_padleft,
+    .ltx_eqn_center_padright {
+      min-width: 0;
+    }
+
+    &.ltx_equation > * > .ltx_eqn_row:only-child:has(> .ltx_eqn_center_padleft) {
+      grid-template-columns: minmax(0, 1fr) auto 1fr;
+    }
+
+    &.ltx_equation > * > .ltx_eqn_row:only-child:has(> .ltx_eqn_eqno.ltx_align_left) {
+      grid-template-columns: 1fr auto minmax(0, 1fr);
+    }
+  }
+
+  .ltx_float,
+  .ltx_listing {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
 /* Various lists */
 .ltx_itemize,
 .ltx_enumerate,
