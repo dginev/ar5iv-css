@@ -1195,34 +1195,6 @@ div.ltx_keywords:empty::before {
     display: none;
     opacity: 0;
   }
-  /* footnotemark + footnotetext combinations come from hand-crafted typesetting
-     see 1806.0319 for a good example. Let us try to avoid the obvious clashes
-     with similarly hand-crafted CSS typesetting. */
-  .ltx_note.ltx_role_footnotetext .ltx_note_outer {
-    position: absolute;
-    inset-inline-start: var(--main-width-margin);
-  }
-  .ltx_note.ltx_role_footnotetext:nth-of-type(2) .ltx_note_outer {
-    top: 8rem;
-  }
-  .ltx_note.ltx_role_footnotetext:nth-of-type(3) .ltx_note_outer {
-    top: 16rem;
-  }
-  .ltx_note.ltx_role_footnotetext:nth-of-type(4) .ltx_note_outer {
-    top: 24rem;
-  }
-  .ltx_note.ltx_role_footnotetext:nth-of-type(5) .ltx_note_outer {
-    top: 32rem;
-  }
-  .ltx_note.ltx_role_footnotetext:nth-of-type(6) .ltx_note_outer {
-    top: 40rem;
-  }
-  .ltx_note.ltx_role_footnotetext:nth-of-type(7) .ltx_note_outer {
-    top: 48rem;
-  }
-  .ltx_note.ltx_role_footnotetext:nth-of-type(8) .ltx_note_outer {
-    top: 56rem;
-  }
   /* notes directly in abstract, or document, don't benefit from
      having a mark on wide displays */
   .ltx_abstract > .ltx_note > .ltx_note_mark,
