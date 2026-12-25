@@ -10,6 +10,8 @@ the project follows [semantic versioning](https://semver.org/).
 
 - **The texts of a `{tabbing}` stand at their tab stops**, a line is not broken inside a field, and a tabbing wider than the
   window scrolls in its own box. Needs the markup of latexml-oxide 0.8.1.
+- **Notes in the margin no longer cover each other** where the author set the mark and the text of a footnote apart
+  (`\footnotetext`): they stack like all other margin notes, and none is placed past the edge of the window.
 
 ## 0.9.13 — 2026-12-25
 
