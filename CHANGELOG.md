@@ -6,6 +6,11 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+### Fixed
+
+- **The texts of a `{tabbing}` stand at their tab stops**, a line is not broken inside a field, and a tabbing wider than the
+  window scrolls in its own box. Needs the markup of latexml-oxide 0.8.1.
+
 ## 0.9.13 — 2026-12-25
 
 A patch release for phones, Firefox and figures: wide formulas scroll in their own box, small letters in formulas have their
