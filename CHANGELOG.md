@@ -43,6 +43,8 @@ the project follows [semantic versioning](https://semver.org/).
 - An icon from a vector file stays in its line of text, as one from an image file does.
 - A stack of lines in a label of no width is no longer twice as high in Firefox.
 - A table row without text, kept for its rules or its colour, is a line high in a boxed table too, and in a formula.
+- **The lone panel of a figure's row**: in a figure of several rows, a panel that stands alone in its row keeps the width
+  it states among the others. The third of three equal panels was drawn twice as large as the two above it.
 
 ## 0.9.12 — 2026-12-24
 

@@ -2720,6 +2720,14 @@ mtext > .ltx_graphics,
   flex-basis: 100%;
   height: 0;
 }
+/* A panel alone in its row, in a figure of several rows, keeps the width it states among them: the third of three equal
+   panels is no larger than the two above it. Its cell still spans the row, so the figure keeps its size. */
+@media only screen and (width > 46rem) {
+  .ltx_flex_figure:has(> .ltx_flex_break) > .ltx_flex_cell.ltx_flex_size_1[style*="--ltx-panel-width:"] {
+    box-sizing: border-box;
+    padding-inline: calc(50% * (1 - var(--ltx-panel-width) / var(--ltx-panel-fill, 1)));
+  }
+}
 
 .ltx_flex_cell > .ltx_figure {
   margin: 0rem;
