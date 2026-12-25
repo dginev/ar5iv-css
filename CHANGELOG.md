@@ -6,6 +6,11 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.13 — 2026-12-25
+
+A patch release for phones, Firefox and figures: wide formulas scroll in their own box, small letters in formulas have their
+size in Firefox, drawings there show all their labels, lines and thin rules, and images in a row keep their proportions.
+
 ### Fixed
 
 - **A footnote closed with Escape no longer covers the next mark in Firefox**: its preview came back over the line, and a
@@ -17,8 +22,8 @@ the project follows [semantic versioning](https://semver.org/).
 - **Small letters in formulas have their size in Firefox too**: an index of an index, the indices in a small table or an
   algorithm, and the fractions in a drawing's labels were up to two thirds too large there, because Firefox shrinks no
   such letter below 8pt; labels ran out of their boxes. The parts of a fraction in running text, which were smaller
-  than in Chrome, have the text's size again. An error marker keeps its smaller size there. An index that the author sets in display style stays as large as its
-  letter.
+  than in Chrome, have the text's size again. An error marker keeps its smaller size there. An index that the author
+  sets in display style stays as large as its letter.
 - **Small images keep their size.** An image in a heading stands in its line, and one in a heading, a caption or a
   table's cell has the width the page states: an icon of a title no longer fills a phone, a table's icons are no longer
   drawn at their file's own size. An icon in a sub-figure's caption is not stretched to the panel's least width.
