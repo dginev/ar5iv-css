@@ -8,6 +8,9 @@ the project follows [semantic versioning](https://semver.org/).
 
 ### Fixed
 
+- **Small images keep their size.** An image in a heading stands in its line, and one in a heading, a caption or a
+  table's cell has the width the page states: an icon of a title no longer fills a phone, a table's icons are no longer
+  drawn at their file's own size. An icon in a sub-figure's caption is not stretched to the panel's least width.
 - **Text in a drawing's boxes stays in them**: a wrapped label of a TikZ node has TeX's width, so its lines break and
   stand in the middle of the box instead of running over its edge. Labels scaled by the author keep to one line.
 - A drawing alone in a centred minipage stands in the middle; two on a line stay side by side.
