@@ -5023,17 +5023,18 @@ mfrac > * {
   display: none;
 }
 
-/* Esc gives the focus back to the mark: while it shows there, the note's preview (pointer or :focus-within) stays
-   hidden, so a screen reader does not read the note again (latexml-oxide PR 1354). The preview is the outer box; the
-   margin notes at >= 96rem stay. */
+/* Esc gives the focus back to the mark: while it is there, the note's preview (pointer or :focus-within) stays hidden,
+   so a screen reader does not read the note again (latexml-oxide PR 1354) and it covers no other mark. Not
+   :focus-visible: Firefox does not grant it to a mark that was clicked. The preview is the outer box; the margin notes
+   at >= 96rem stay. */
 @media only screen and (width < 96rem) {
-  .ltx_note:has(> .ltx_note_mark > button:focus-visible) > .ltx_note_outer:not(:has(> .ltx_note_content:popover-open)) {
+  .ltx_note:has(> .ltx_note_mark > button:focus) > .ltx_note_outer:not(:has(> .ltx_note_content:popover-open)) {
     display: none;
   }
 }
 
 :is(figcaption, th, td, .ltx_th, .ltx_td)
-  .ltx_note:has(> .ltx_note_mark > button:focus-visible)
+  .ltx_note:has(> .ltx_note_mark > button:focus)
   > .ltx_note_outer:not(:has(> .ltx_note_content:popover-open)) {
   display: none;
 }

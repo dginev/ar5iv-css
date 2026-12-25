@@ -8,6 +8,8 @@ the project follows [semantic versioning](https://semver.org/).
 
 ### Fixed
 
+- **A footnote closed with Escape no longer covers the next mark in Firefox**: its preview came back over the line, and a
+  click on the mark behind it did nothing. A second click on a mark now closes the note in every browser.
 - **A wide formula no longer makes the whole page scroll sideways on a phone**: it scrolls in its own box, and a wide
   algorithm in its float. A centred formula uses the window's whole width before it scrolls.
 - **Images of unequal width in one row keep their relative sizes**, where the page states them as weights
