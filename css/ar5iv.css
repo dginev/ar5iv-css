@@ -4892,7 +4892,7 @@ mfrac > * {
   [scriptlevel="+2"]:not([mathsize]) {
     font-size: max(6px, 0.55ic);
   }
-  mfrac > :not([mathsize]),
+  mfrac > :where(:not([mathsize])),
   :is(mover, munderover)[accent="true"] > :last-child:not([mathsize]),
   :is(munder, munderover)[accentunder="true"] > :nth-child(2):not([mathsize]) {
     font-size: 1ic;
