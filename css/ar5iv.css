@@ -2304,7 +2304,7 @@ blockquote.ltx_epigraph {
     margin-inline: auto 0;
   }
 
-  &.ltx_tabular {
+  &.ltx_tabular:not(.ltx_tabbing) {
     display: table;
   }
 }
@@ -3092,6 +3092,60 @@ svg foreignObject > .ltx_foreignobject_container {
 }
 .ltx_tabular.ltx_tabbing {
   display: table;
+}
+
+/* {tabbing}: each text stands at its tab stop, its column as wide as the stops are apart (`--ltx-box-width`), a line
+   never broken; past the window the tabbing scrolls, not the page. The rules are the tabbing's own cells'. */
+.ltx_tabular.ltx_tabbing > * > * > .ltx_td {
+  box-sizing: border-box;
+  max-width: none;
+  overflow-wrap: normal;
+}
+.ltx_tabular.ltx_tabbing > * > * > .ltx_td.ltx_align_left:not(.ltx_wrap) {
+  white-space: nowrap;
+}
+.ltx_tabbing > * > * > .ltx_td[style*="--ltx-box-width:"] {
+  min-width: var(--ltx-box-width);
+}
+.ltx_tabular.ltx_tabbing > * > * > .ltx_td:not(.ltx_nopad_r) {
+  padding-right: 0.25em;
+}
+/* the line that only sets stops (`\kill`) */
+.ltx_tabbing > * > .ltx_tr[style*="visibility:collapse"] > .ltx_td {
+  padding-block: 0;
+}
+.ltx_tabbing > * > .ltx_tr[style*="visibility:collapse"] > .ltx_td::after {
+  content: none;
+}
+.ltx_tabbing code.ltx_verbatim {
+  white-space: pre;
+}
+.ltx_tabular.ltx_tabbing:not(.ltx_minipage) {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 0.5em 0.2em 0;
+  overflow: auto hidden;
+}
+.ltx_tabbing:not(.ltx_minipage) > :is(tbody, .ltx_tbody) {
+  display: table;
+  width: inherit;
+}
+.ltx_flex_figure > .ltx_flex_cell:has(> .ltx_tabbing) {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .ltx_tabular.ltx_tabbing.ltx_minipage {
+    display: block;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    padding-bottom: 0.2em;
+    overflow: auto hidden;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float, .ltx_parbox) .ltx_tabular.ltx_tabbing {
+    max-width: calc(100vw - 2rem) !important;
+  }
 }
 .ltx_inline-logical-block,
 .ltx_inline-logical-block .ltx_para {
