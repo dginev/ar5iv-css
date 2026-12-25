@@ -4862,30 +4862,31 @@ mfrac > * {
 /* Firefox lets no index and no part of a fraction shrink below 8pt (10.67px): an index of an index is a third too large,
    the indices of a small table or a drawing's label are as large as their letter. It also scales down the parts of an
    inline fraction, whatever the rule above says. Both come with the `math` size of its own sheet, which a size in `em`
-   or `inherit` keeps and one in `ic` (1em in a font without ideographs) does not. */
+   or `inherit` keeps and one in `ic` (1em in a font without ideographs) does not. An index that states its
+   own level (`x_{\dfrac{a}{b}}`) keeps that size; 6px is Chrome's own floor. */
 @supports (-moz-appearance: none) {
-  :is(msub, msup, msubsup, mmultiscripts, munder, mover, munderover) > :not(:first-child, [mathsize]),
+  :is(msub, msup, msubsup, mmultiscripts, munder, mover, munderover) > :not(:first-child, [mathsize], [scriptlevel]),
   [scriptlevel="+1"]:not([mathsize]) {
-    font-size: 0.7ic;
+    font-size: max(6px, 0.7ic);
   }
-  :is(msub, msup, msubsup, mmultiscripts, munder, mover, munderover) > :not(:first-child)
-    :is(msub, msup, msubsup, mmultiscripts, munder, mover, munderover) > :not(:first-child, [mathsize]),
+  :is(msub, msup, msubsup, mmultiscripts, munder, mover, munderover) > :not(:first-child, [scriptlevel])
+    :is(msub, msup, msubsup, mmultiscripts, munder, mover, munderover) > :not(:first-child, [mathsize], [scriptlevel]),
   :is(msub, msup, msubsup, mmultiscripts, munder, mover, munderover) >
-    :is(msub, msup, msubsup, mmultiscripts, munder, mover, munderover):not(:first-child) > :not(:first-child, [mathsize]) {
-    font-size: 0.786ic;
+    :is(msub, msup, msubsup, mmultiscripts, munder, mover, munderover):not(:first-child) > :not(:first-child, [mathsize], [scriptlevel]) {
+    font-size: max(6px, 0.786ic);
   }
-  mroot > :nth-child(2):not([mathsize]),
+  mroot > :nth-child(2):not([mathsize], [scriptlevel]),
   [scriptlevel="+2"]:not([mathsize]) {
-    font-size: 0.55ic;
+    font-size: max(6px, 0.55ic);
   }
   mfrac > :not([mathsize]),
   :is(mover, munderover)[accent="true"] > :last-child:not([mathsize]),
   :is(munder, munderover)[accentunder="true"] > :nth-child(2):not([mathsize]) {
     font-size: 1ic;
   }
-  foreignObject math:not([display="block"]) mfrac:not([displaystyle="true"], [displaystyle="true"] *) > :not([mathsize]),
-  foreignObject mfrac mfrac > :not([mathsize]) {
-    font-size: 0.7ic;
+  foreignObject math:not([display="block"]) mfrac:not([displaystyle="true"], [displaystyle="true"] *) > :not([mathsize], [scriptlevel]),
+  foreignObject mfrac mfrac:not([displaystyle="true"], [displaystyle="true"] > *) > :not([mathsize], [scriptlevel]) {
+    font-size: max(6px, 0.7ic);
   }
 }
 
