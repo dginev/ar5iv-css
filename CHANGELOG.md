@@ -10,6 +10,8 @@ the project follows [semantic versioning](https://semver.org/).
 
 - **A wide formula no longer makes the whole page scroll sideways on a phone**: it scrolls in its own box, and a wide
   algorithm in its float. A centred formula uses the window's whole width before it scrolls.
+- **Images of unequal width in one row keep their relative sizes**, where the page states them as weights
+  (`--ltx-panel-weight`): a narrow colour bar beside a plot is no longer drawn as wide as the plot.
 - **Small letters in formulas have their size in Firefox too**: an index of an index, the indices in a small table or an
   algorithm, and the fractions in a drawing's labels were up to two thirds too large there, because Firefox shrinks no
   such letter below 8pt; labels ran out of their boxes. The parts of a fraction in running text, which were smaller

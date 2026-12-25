@@ -2702,6 +2702,20 @@ mtext > .ltx_graphics,
   flex: 1 1 0px;
   margin: 0.1rem 1px 0.1rem;
 }
+/* Images of unequal width side by side whose share of the line is not known: the page states their own widths as
+   weights, so the row keeps their true relative sizes. Without weights the cells are equally wide. */
+@media only screen and (width > 46rem) {
+  .ltx_flex_figure > .ltx_flex_cell[style*="--ltx-panel-weight:"] {
+    flex: var(--ltx-panel-weight) 1 0px;
+    max-width: none;
+  }
+  .ltx_flex_figure
+    > .ltx_flex_cell[style*="--ltx-panel-weight:"]
+    img.ltx_graphics:not(:where(.ltx_td, .ltx_th, .ltx_caption, .ltx_scalerel, foreignObject) *) {
+    min-width: 0;
+  }
+}
+
 .ltx_flex_figure .ltx_flex_break {
   flex-basis: 100%;
   height: 0;
