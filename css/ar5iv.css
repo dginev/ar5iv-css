@@ -318,6 +318,10 @@ math mtd[columnalign="right"] {
 math mtd[columnalign="left"] {
   justify-items: start;
 }
+/* A coloured row of empty cells is a line high, as TeX's strut makes it (2110.06084); a row without colour is a rule. */
+math mtr:is([mathbackground], :has(> mtd[mathbackground])):not(:has(> mtd:not(:empty))) > mtd {
+  height: 1em;
+}
 /* The scriptstyle arrays (smallmatrix, subarray, \substack) set their rows close to TeX's (latexml-oxide
    issue 1254): TeX sets a smallmatrix's rows a \baselineskip of 6pt (at 10pt) apart, a subarray's by the
    script fonts' fontdimens, and a \lineskip only where their ink would come closer (amsmath.sty).
@@ -4459,8 +4463,9 @@ dl.ltx_description.ltx_description_multiline > dd.ltx_item {
   vertical-align: top;
   min-height: 1em;
 }
-/* A row of thin pictures is no higher than they are (1508.00510 Table 1), in a table in a box (see @layer reset). */
-:where(div:is(.ltx_p, .ltx_text, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inline-block:not(.ltx_transformed_outer))) .ltx_tabular .ltx_tr :is(td, th):first-child::after {
+/* A row of thin pictures is no higher than they are (1508.00510 Table 1), in a table in a box (see @layer reset); a row
+   of empty cells, kept for its rules or colours, is a line high. */
+:where(div:is(.ltx_p, .ltx_text, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inline-block:not(.ltx_transformed_outer))) .ltx_tabular .ltx_tr:has(> :not(:empty)) > :is(td, th):first-child::after {
   content: none;
 }
 
@@ -5017,6 +5022,12 @@ mfrac > * {
 
     > * {
       flex: none;
+    }
+
+    /* A box or formula inside has its own white space: else the line breaks between its blocks are lines
+       (1705.01641 Fig. 34, a stack twice as high). */
+    & :is(math, .ltx_inline-block) {
+      white-space-collapse: collapse;
     }
   }
 }
