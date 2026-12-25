@@ -3518,7 +3518,13 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
    itself (`.ltx_lst_numbers_left` below). */
 .ltx_listing:not(.ltx_lstlisting, .ltx_lst_numbers_left):has(> .ltx_listingline > .ltx_tag_listingline)
   > .ltx_listingline:not(:has(> .ltx_tag_listingline)) {
-  padding-left: calc(1.3rem + 0.6rem + var(--border-hairline));
+  --indent: calc(1.3rem + 0.6rem + var(--border-hairline));
+  padding-left: var(--indent);
+  /* the author's `\hrule` is as wide as the listing, as in the PDF (2012.03618 Algorithms 1 and 2) */
+  & > .ltx_rule[style*="width:100%"] {
+    margin-left: calc(-1 * var(--indent));
+    width: calc(100% + var(--indent)) !important;
+  }
 }
 /* algorithm2e (`.ltx_algorithm`, `numbers_left`) emits the line-number tag at the
    END of the listingline in the DOM, yet the numbers belong in a LEFT gutter — the
