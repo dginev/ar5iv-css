@@ -2278,7 +2278,8 @@ blockquote.ltx_epigraph {
     max-width: var(--main-width);
   }
 }
-/* mini images in captions, personnames are used inline */
+/* mini images in headings, captions, personnames are used inline */
+.ltx_title .ltx_graphics,
 .ltx_caption .ltx_graphics,
 .ltx_personname .ltx_graphics,
 .ltx_author_notes .ltx_graphics {
@@ -2367,6 +2368,22 @@ blockquote.ltx_epigraph {
     > .ltx_img_square:not(:where(foreignObject) *) {
     height: auto;
   }
+}
+
+/* An image in a heading, a caption or a table's cell has its stated width: at its file's own size an icon of a title filled
+   a phone (2112.02721) and icons of a table were four times too wide (2211.09085 Table 1). Not in a figure's grid: its
+   images fill the line, as in the PDF, and their stated pixels are smaller (2110.02178 Fig. 14). */
+:is(.ltx_title, .ltx_caption) .ltx_graphics:is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(.ltx_scalerel *),
+.ltx_tr
+  > :is(.ltx_td, .ltx_th)
+  > .ltx_graphics:is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(:where(.ltx_figure, foreignObject) *),
+.ltx_tr
+  > :is(.ltx_td, .ltx_th)
+  > :is(.ltx_p, .ltx_text)
+  > .ltx_graphics:is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(:where(.ltx_figure, foreignObject) *) {
+  width: revert-layer;
+  height: auto;
+  max-height: none;
 }
 
 /* An image set directly in an outermost float is as wide as its author asked: its fraction of the line, at most
@@ -2481,8 +2498,10 @@ mtext > .ltx_graphics,
 }
 /* A panel's own image fills its cell; an image inside a table cell or an SVG
    foreignObject of the panel keeps the size LaTeXML gave it (2201.05989 Fig. 1:
-   framed insets in a tabular, 94x79, painted at 744x626; 1703.01909). */
-.ltx_flex_cell :is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(:where(.ltx_td, .ltx_th, foreignObject) *) {
+   framed insets in a tabular, 94x79, painted at 744x626; 1703.01909), and so does
+   an icon in its caption (2401.11605 Fig. 4, 320 px wide). */
+.ltx_flex_cell
+  :is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(:where(.ltx_td, .ltx_th, .ltx_caption, foreignObject) *) {
   width: 100%;
   height: auto;
   max-height: var(--main-width);
@@ -2597,17 +2616,17 @@ mtext > .ltx_graphics,
   max-width: 100%;
   overflow-x: auto;
 }
-.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_2 img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
+.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_2 img.ltx_graphics:not(:where(.ltx_td, .ltx_th, .ltx_caption, .ltx_scalerel, foreignObject) *) {
   min-width: 20rem;
 }
-.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_3 img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
+.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_3 img.ltx_graphics:not(:where(.ltx_td, .ltx_th, .ltx_caption, .ltx_scalerel, foreignObject) *) {
   min-width: 15rem;
 }
-.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_4 img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
+.ltx_flex_figure > .ltx_flex_cell.ltx_flex_size_4 img.ltx_graphics:not(:where(.ltx_td, .ltx_th, .ltx_caption, .ltx_scalerel, foreignObject) *) {
   min-width: 10rem;
 }
 /* default: */
-.ltx_flex_figure > .ltx_flex_cell img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
+.ltx_flex_figure > .ltx_flex_cell img.ltx_graphics:not(:where(.ltx_td, .ltx_th, .ltx_caption, .ltx_scalerel, foreignObject) *) {
   min-width: 7rem;
 }
 /* Those minimums keep a cell from shrinking under its image. A \parbox or minipage that keeps its own width in the
@@ -2615,7 +2634,7 @@ mtext > .ltx_graphics,
    box that is the cell's own child is stretched to the cell, whose image still needs the minimum. */
 .ltx_flex_cell
   :is(.ltx_parbox, .ltx_minipage)[style*="--ltx-box-width:"]:not(.ltx_flex_cell > :is(.ltx_minipage, .ltx_inline-block))
-  > img.ltx_graphics:not(:where(.ltx_td, .ltx_th, foreignObject) *) {
+  > img.ltx_graphics:not(:where(.ltx_td, .ltx_th, .ltx_caption, .ltx_scalerel, foreignObject) *) {
   min-width: 0;
   max-width: 100%;
 }
