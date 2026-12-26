@@ -3662,6 +3662,7 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
   & > .ltx_caption {
     border-block: none;
     margin-block: 0;
+    text-align: start;
   }
   & > .ltx_framed_topbottom {
     display: block;
