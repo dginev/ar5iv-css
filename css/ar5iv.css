@@ -3427,32 +3427,64 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
    (arXiv:2512.24601), #5492 (arXiv:2511.21969), #3450 (arXiv:2406.08374); witness
    arXiv:2501.13598 Algorithm 1.
 
-   `nowrap` (NOT `normal`): collapse the pretty-printer's formatting whitespace so
-   the number sits inline with its statement, while keeping each line intact. An
-   algorithm is a fixed layout the author designed for the page — its incremental
-   indentation carries meaning — so reflow would void that intent. Over-long lines
-   scroll horizontally within the box (`overflow-x:auto` below), exactly as code
-   listings do, instead of wrapping. Markup indentation survives the whitespace
-   collapse, so nothing is lost. `!important` + the extra float-class specificity so
-   it beats the layered `pre` rule (same @layer, higher specificity wins); code
-   listings are untouched. */
+   So the whitespace collapses, and a step too long for the window goes on under its own start: past its
+   number (`--gutter`) and as far in as the line states (`--ltx-line-indent`, latexml-oxide 0.8.1; a page
+   without it goes on past the number). algorithmic, algorithm2e and algpseudocodex do so in the PDF;
+   algorithmicx goes back to the list's margin, which on a narrow page would hide the nesting. The
+   window's width decides where, not the PDF's: on a phone every step is read whole (2012.03618,
+   2212.04612, 2301.12995). `!important` + the extra float-class specificity beat
+   the layered `pre` rule (same @layer, higher specificity wins); code listings are untouched. */
 /* `.ltx_listing:not(.ltx_lstlisting)` covers algorithms whether or not they sit in
    an `algorithm` float: algorithmicx/algpseudocode in an `algorithm` float →
    `.ltx_float_algorithm`; algorithm2e → `.ltx_algorithm`; BUT an algorithm authored
    outside a float — the popular `breakablealgorithm` recipe wraps `\begin{algorithmic}`
    in a bare `center` — emits a bare `.ltx_listing` with NEITHER wrapper class and so
-   missed the nowrap rule, falling through to code's `white-space:pre` and rendering
+   missed the rule, falling through to code's `white-space:pre` and rendering
    broken (numbers stacked above wildly-spaced content). Witness arXiv:2408.07803
    (html_feedback#1998). Code listings carry `.ltx_lstlisting` (lstlisting AND minted,
    verified), so `:not(.ltx_lstlisting)` excludes them — their significant leading
-   whitespace stays `pre`. Interim fix; the robust version is a shared algorithm marker
-   class + generic CSS for both LaTeXML.css and ar5iv.css, scheduled latexml-oxide 0.7.7. */
+   whitespace stays `pre`. LaTeXML.css has the same rule. */
 .ltx_listing:not(.ltx_lstlisting) .ltx_listingline {
-  white-space: nowrap !important;
-}
-/* Text before an algorithm's first line is a paragraph, no code line: it wraps, as in the PDF. */
-.ltx_listing:not(.ltx_lstlisting) .ltx_listingline.ltx_listingline_paragraph {
+  --gutter: 0px;
   white-space: normal !important;
+  padding-inline-start: calc(var(--gutter) + var(--ltx-line-indent, 0px));
+  text-indent: calc(-1 * var(--ltx-line-indent, 0px));
+  /* a flushed remark that does not fit beside its step stands under it, not over the next one */
+  display: flow-root;
+  position: relative;
+  /* below this room a step reads worse in rows of one word than behind a scroll bar */
+  min-width: 8em;
+  & > * {
+    text-indent: 0;
+  }
+  /* a box as wide as the text leaves room for the step's number, or it stands below it (1606.01289) */
+  & > :is(.ltx_parbox, .ltx_minipage, .ltx_inline-block) {
+    max-width: calc(100% - 1em);
+  }
+}
+/* On a phone an algorithm has a row of its own beside other panels: its steps wrap, so a shared row would squeeze it
+   (2106.10254, 1805.00923) or its neighbour (1206.1270). */
+@media only screen and (width <= 46rem) {
+  .ltx_flex_figure > .ltx_flex_cell:has(.ltx_listing:not(.ltx_lstlisting)) {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+/* algorithm2e's bar beside a block runs along all rows of a step, where the page states the step's indentation: else
+   the later rows start left of the bar, which would strike them through (2106.10254 before 0.8.1). */
+.ltx_listing:has([style*="--ltx-line-indent"]) .ltx_listingline .ltx_rule[style*="width:1px"][style*="height:100%"] {
+  position: absolute;
+  inset-block: 0;
+  height: auto !important;
+}
+/* There a box beside the step's spaces cannot tell its room either: it stays on the number's row (1606.01289). */
+.ltx_listing:not(.ltx_lstlisting, :has([style*="--ltx-line-indent"]))
+  > .ltx_listingline:has(> :is(.ltx_parbox, .ltx_minipage, .ltx_inline-block)) {
+  white-space: nowrap !important;
+  & > :is(.ltx_parbox, .ltx_minipage, .ltx_inline-block) {
+    white-space: normal;
+  }
 }
 .ltx_listing:not(.ltx_lstlisting) {
   /* the base `.ltx_listing` doesn't set overflow (only `.ltx_table` /
@@ -3517,13 +3549,15 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
    the PDF aligns it (2405.03553 Algorithms 1 and 2: "return Top-1 of C" under "Build"). algorithm2e places its tags
    itself (`.ltx_lst_numbers_left` below). */
 .ltx_listing:not(.ltx_lstlisting, .ltx_lst_numbers_left):has(> .ltx_listingline > .ltx_tag_listingline)
-  > .ltx_listingline:not(:has(> .ltx_tag_listingline)) {
-  --indent: calc(1.3rem + 0.6rem + var(--border-hairline));
-  padding-left: var(--indent);
+  > .ltx_listingline {
+  --gutter: calc(1.3rem + 0.6rem + var(--border-hairline));
+  & > .ltx_tag_listingline {
+    margin-inline-start: calc(-1 * var(--gutter));
+  }
   /* the author's `\hrule` is as wide as the listing, as in the PDF (2012.03618 Algorithms 1 and 2) */
   & > .ltx_rule[style*="width:100%"] {
-    margin-left: calc(-1 * var(--indent));
-    width: calc(100% + var(--indent)) !important;
+    margin-inline-start: calc(-1 * var(--gutter));
+    width: calc(100% + var(--gutter)) !important;
   }
 }
 /* algorithm2e (`.ltx_algorithm`, `numbers_left`) emits the line-number tag at the
@@ -3535,12 +3569,11 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
    Scoped to `.ltx_algorithm` so code listings (which also use `numbers_left`, with a
    DOM-leading tag) are untouched. Witness arXiv:2602.20153 Algorithm 1. */
 .ltx_algorithm .ltx_lst_numbers_left .ltx_listingline {
-  position: relative;
-  padding-left: 2rem;
+  --gutter: 2rem;
 }
 .ltx_algorithm .ltx_lst_numbers_left .ltx_tag_listingline {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   width: 1.6rem;
   margin-right: 0;
   border-right: none;
@@ -3627,6 +3660,19 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
   margin-top: 0.2rem;
   margin-bottom: 0.2rem;
   padding: 0.2rem;
+}
+/* float.sty's `ruled`: three lines as wide as the text, over the caption, under it and at the end. */
+.ltx_float.ltx_framed_top:not(:empty) {
+  display: block;
+  & > .ltx_caption {
+    border-block: none;
+    margin-block: 0;
+    text-align: start;
+  }
+  & > .ltx_framed_topbottom {
+    display: block;
+    max-width: none;
+  }
 }
 .ltx_rule {
   color: var(--border-color);
