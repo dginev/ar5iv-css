@@ -3427,11 +3427,12 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
    (arXiv:2512.24601), #5492 (arXiv:2511.21969), #3450 (arXiv:2406.08374); witness
    arXiv:2501.13598 Algorithm 1.
 
-   So the whitespace collapses, and a step too long for the window goes on under its own start, as
-   algorithmicx's `\leftmargin` and algorithm2e's `\leftskip` have it in the PDF: past its number
-   (`--gutter`) and as far in as the line states (`--ltx-line-indent`, latexml-oxide 0.8.1; a page without
-   it goes on past the number). The window's width decides where, not the PDF's: on a phone every step is
-   read whole (2012.03618, 2212.04612, 2301.12995). `!important` + the extra float-class specificity beat
+   So the whitespace collapses, and a step too long for the window goes on under its own start: past its
+   number (`--gutter`) and as far in as the line states (`--ltx-line-indent`, latexml-oxide 0.8.1; a page
+   without it goes on past the number). algorithmic, algorithm2e and algpseudocodex do so in the PDF;
+   algorithmicx goes back to the list's margin, which on a narrow page would hide the nesting. The
+   window's width decides where, not the PDF's: on a phone every step is read whole (2012.03618,
+   2212.04612, 2301.12995). `!important` + the extra float-class specificity beat
    the layered `pre` rule (same @layer, higher specificity wins); code listings are untouched. */
 /* `.ltx_listing:not(.ltx_lstlisting)` covers algorithms whether or not they sit in
    an `algorithm` float: algorithmicx/algpseudocode in an `algorithm` float →
@@ -3451,14 +3452,33 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
   /* a flushed remark that does not fit beside its step stands under it, not over the next one */
   display: flow-root;
   position: relative;
+  /* below this room a step reads worse in rows of one word than behind a scroll bar */
+  min-width: 12em;
   & > * {
     text-indent: 0;
   }
-  /* algorithm2e's bar beside a block runs along all rows of a step */
-  & .ltx_rule[style*="width:1px"][style*="height:100%"] {
-    position: absolute;
-    inset-block: 0;
-    height: auto !important;
+  /* a box as wide as the text leaves room for the step's number, or it stands below it (1606.01289) */
+  & > :is(.ltx_parbox, .ltx_minipage, .ltx_inline-block) {
+    max-width: calc(100% - 1em);
+  }
+}
+/* Algorithms side by side stand in rows of their own where each would have less than this (2106.10254, 1805.00923). */
+.ltx_flex_figure > .ltx_flex_cell:has(.ltx_listing:not(.ltx_lstlisting)) {
+  min-width: min(100%, 16rem);
+}
+/* algorithm2e's bar beside a block runs along all rows of a step, where the page states the step's indentation: else
+   the later rows start left of the bar, which would strike them through (2106.10254 before 0.8.1). */
+.ltx_listing:has([style*="--ltx-line-indent"]) .ltx_listingline .ltx_rule[style*="width:1px"][style*="height:100%"] {
+  position: absolute;
+  inset-block: 0;
+  height: auto !important;
+}
+/* There a box beside the step's spaces cannot tell its room either: it stays on the number's row (1606.01289). */
+.ltx_listing:not(.ltx_lstlisting, :has([style*="--ltx-line-indent"]))
+  > .ltx_listingline:has(> :is(.ltx_parbox, .ltx_minipage, .ltx_inline-block)) {
+  white-space: nowrap !important;
+  & > :is(.ltx_parbox, .ltx_minipage, .ltx_inline-block) {
+    white-space: normal;
   }
 }
 .ltx_listing:not(.ltx_lstlisting) {
