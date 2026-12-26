@@ -6,6 +6,11 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.14 — 2026-12-26
+
+A patch release for algorithms, margin notes and tab stops: the steps of an algorithm wrap at any width of the window, and
+notes in the margin no longer cover each other.
+
 ### Fixed
 
 - **The texts of a `{tabbing}` stand at their tab stops**, a line is not broken inside a field, and a tabbing wider than the
@@ -14,9 +19,9 @@ the project follows [semantic versioning](https://semver.org/).
   (`\footnotetext`): they stack like all other margin notes, and none is placed past the edge of the window.
 - **A rule across a numbered algorithm starts at its left edge**, not where the steps' text starts.
 - **A long step of an algorithm wraps**, on a phone as on a wide screen, and goes on under its own start instead of
-  running out of sight. A remark set flush right stands beside its own step or under it, no longer beside the
-  next one or over the text. Lines of code still scroll. How far a step is indented is stated by latexml-oxide 0.8.1; on
-  older pages a step goes on beside the line numbers.
+  running out of sight. A remark set flush right stands beside its own step or under it, no longer beside the next one
+  or over the text. Lines of code still scroll. On a phone an algorithm has a row of its own beside other panels. How
+  far a step is indented is stated by latexml-oxide 0.8.1; on older pages a step goes on beside the line numbers.
 - **A ruled algorithm has the PDF's three lines**, all as wide as the text: over the caption, under it and at the end. It
   had five, and the lower ones were as short as the longest step.
 
