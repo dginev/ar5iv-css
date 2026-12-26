@@ -3447,13 +3447,13 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
 .ltx_listing:not(.ltx_lstlisting) .ltx_listingline {
   --gutter: 0px;
   white-space: normal !important;
-  padding-left: calc(var(--gutter) + var(--ltx-line-indent, 0px));
+  padding-inline-start: calc(var(--gutter) + var(--ltx-line-indent, 0px));
   text-indent: calc(-1 * var(--ltx-line-indent, 0px));
   /* a flushed remark that does not fit beside its step stands under it, not over the next one */
   display: flow-root;
   position: relative;
   /* below this room a step reads worse in rows of one word than behind a scroll bar */
-  min-width: 12em;
+  min-width: 8em;
   & > * {
     text-indent: 0;
   }
@@ -3462,9 +3462,14 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
     max-width: calc(100% - 1em);
   }
 }
-/* Algorithms side by side stand in rows of their own where each would have less than this (2106.10254, 1805.00923). */
-.ltx_flex_figure > .ltx_flex_cell:has(.ltx_listing:not(.ltx_lstlisting)) {
-  min-width: min(100%, 16rem);
+/* On a phone an algorithm has a row of its own beside other panels: its steps wrap, so a shared row would squeeze it
+   (2106.10254, 1805.00923) or its neighbour (1206.1270). */
+@media only screen and (width <= 46rem) {
+  .ltx_flex_figure > .ltx_flex_cell:has(.ltx_listing:not(.ltx_lstlisting)) {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+  }
 }
 /* algorithm2e's bar beside a block runs along all rows of a step, where the page states the step's indentation: else
    the later rows start left of the bar, which would strike them through (2106.10254 before 0.8.1). */
@@ -3547,11 +3552,11 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
   > .ltx_listingline {
   --gutter: calc(1.3rem + 0.6rem + var(--border-hairline));
   & > .ltx_tag_listingline {
-    margin-left: calc(-1 * var(--gutter));
+    margin-inline-start: calc(-1 * var(--gutter));
   }
   /* the author's `\hrule` is as wide as the listing, as in the PDF (2012.03618 Algorithms 1 and 2) */
   & > .ltx_rule[style*="width:100%"] {
-    margin-left: calc(-1 * var(--gutter));
+    margin-inline-start: calc(-1 * var(--gutter));
     width: calc(100% + var(--gutter)) !important;
   }
 }
@@ -3568,7 +3573,7 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
 }
 .ltx_algorithm .ltx_lst_numbers_left .ltx_tag_listingline {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   width: 1.6rem;
   margin-right: 0;
   border-right: none;
