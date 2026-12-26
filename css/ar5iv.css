@@ -1677,21 +1677,10 @@ ul.ltx_toclist > .ltx_tocentry:first-of-type {
 .ltx_title_acknowledgements,
 .ltx_title_appendix,
 .ltx_title_index,
-.ltx_title_bibliography,
-/* semantic heuristic (part 1)
-   bold spans with trailing breaks are headings
-   see math/0002050 for example */
-span.ltx_font_bold > .ltx_break:last-child {
+.ltx_title_bibliography {
   font-size: 1.4rem;
   font-weight: bold;
   margin-bottom: var(--space-md);
-}
-/* semantic heuristic (part 2)
-   bold spans with trailing breaks are section headings
-   so they were preceded by a section.
-   add to top would have been the .ltx_subsection bottom margin */
-span.ltx_font_bold > .ltx_break:last-child {
-  margin-top: var(--space-lg);
 }
 .ltx_title_subsection {
   font-size: 1.2rem;
@@ -4981,6 +4970,266 @@ mfrac > * {
   }
 }
 
+
+/* (lengths of a gallery, registered so that their ratio is one of two lengths in pixels: older browsers divide no others) */
+@property --ltx-g-line {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 1px;
+}
+@property --ltx-g-slot {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 1px;
+}
+
+/* Figures drawn from the numbers they state: a float with `--ltx-panel-line` gives each panel its share of the line, as
+   in the PDF (latexml-oxide docs/parity/FIGURE_MODEL.md section 5; LaTeXML.css has the same rules). Pages made before
+   latexml-oxide 0.8.1 state `--ltx-panel-rows` and no share for an image: they keep the rules above. */
+@supports (width: 1cqi) {
+  /* 0. the document is the column */
+  .ltx_document {
+    container-type: inline-size;
+  }
+  /* 1. the float: the outer query container; its line is at most Z x its print line */
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) {
+    --ltx-print-line: calc(var(--ltx-panel-line, 1) * var(--ltx-panel-column, 34.5) * var(--ltx-em, 1rem));
+    --ltx-line-max: calc(var(--ltx-zoom, 1.5) * var(--ltx-print-line));
+    --ltx-line: min(100%, var(--ltx-line-max));
+    --ltx-outer-line: var(--ltx-panel-line, 1);
+    container-type: inline-size;
+    box-sizing: border-box;
+    contain-intrinsic-inline-size: min(var(--ltx-print-line), calc(var(--ltx-panel-line, 1) * 100cqi));
+  }
+  /* (one that is a minipage is its line all the same: its shares are of the line, not of the box) */
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *):not(.ltx_align_floatleft, .ltx_align_floatright) {
+    --ltx-box-width: 100% !important;
+    width: 100%;
+    margin-inline: 0;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *):is(span) {
+    display: block;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *)>* {
+    --ltx-panel-unit: min(100cqi, var(--ltx-line-max));
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) :is(.ltx_figure, .ltx_table, .ltx_float) {
+    container-type: normal;
+    contain-intrinsic-inline-size: none;
+    margin: 0 !important;
+  }
+  /* 2. a wrap float is the fraction panelline of the column; on a narrow screen it stops floating (ar5iv: 52rem) */
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *):is(.ltx_align_floatleft, .ltx_align_floatright) {
+    max-width: 100%;
+    --ltx-box-width: calc(var(--ltx-panel-line, 1) * min(100%, var(--ltx-zoom, 1.5) * var(--ltx-panel-column, 34.5) * var(--ltx-em, 1rem))) !important;
+    width: var(--ltx-box-width) !important;
+  }
+  @media screen and (max-width:52rem) {
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *):is(.ltx_align_floatleft, .ltx_align_floatright) {
+      float: none;
+      --ltx-box-width: var(--ltx-line) !important;
+      margin-inline: auto;
+    }
+  }
+  /* 3. every sized thing but a formula's, whose size is the formula's: f x the unit of its line box, never wider than its box;
+     the width goes through --ltx-box-width */
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) [style*="--ltx-panel-width:"]:not(.ltx_flex_cell, math *) {
+    --ltx-box-width: calc(var(--ltx-panel-width) * var(--ltx-panel-unit)) !important;
+    width: var(--ltx-box-width) !important;
+    max-width: 100%;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) :is(.ltx_graphics,.ltx_picture)[style*="--ltx-panel-width:"]:not(math *) {
+    height: auto !important;
+    max-height: none;
+    min-height: 0;
+    display: inline-block;
+    vertical-align: bottom;
+    margin: 0;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) :is(.ltx_graphics,.ltx_picture).ltx_centering[style*="--ltx-panel-width:"] {
+    display: block;
+    margin-inline: auto;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-width:"] {
+    display: inline-block;
+  }
+  /* a missing image keeps the requested box's shape when the source states one (an inline style), else the theme's */
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_missing_image[style*="--ltx-panel-width:"] {
+    aspect-ratio: var(--ltx-missing-aspect, 4 / 3);
+    outline: 1px dashed currentColor;
+    outline-offset: -1px;
+    overflow: hidden;
+  }
+  /* one that states no share keeps its own size (width:revert-layer: its px hint, whatever the sheet says), and no float's
+     drawing is wider than its place, in a float that states no line either */
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) :is(.ltx_graphics,.ltx_picture):not([style*="--ltx-panel-width:"]):not(:is(.ltx_caption, .ltx_td, .ltx_th, .ltx_transformed_inner, foreignObject, math) *) {
+    width: revert-layer;
+    height: auto;
+    min-width: 0;
+    max-width: 100%;
+    max-height: none;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float) svg.ltx_picture:not([style*="--ltx-panel-width:"]):not(:is(.ltx_caption, .ltx_td, .ltx_th, .ltx_transformed_inner, foreignObject, math) *) {
+    max-width: 100%;
+    height: auto;
+  }
+  /* 4. a row is a line box; it reads its owner's fill and columns once, and its cells hide them from what they hold. An owner
+     narrower than the line it states (a scaled box, a sub-float as wide as its body) is --ltx-row-part of it */
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_figure {
+    container-type: inline-size;
+    display: flex;
+    justify-content: safe center;
+    box-sizing: border-box;
+    gap: 0;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    padding-inline: 0;
+    --ltx-row-fill: var(--ltx-panel-fill, 1);
+    --ltx-row-cols: var(--ltx-panel-cols, 1);
+    --ltx-row-part: calc(var(--ltx-panel-width, 1) * var(--ltx-outer-line, 1) / var(--ltx-panel-line, 1));
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *)>.ltx_flex_figure {
+    width: var(--ltx-panel-unit);
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_figure>* {
+    --ltx-panel-fill: initial;
+    --ltx-panel-cols: initial;
+    --ltx-outer-line: var(--ltx-panel-line, 1);
+    --ltx-panel-unit: min(calc(100cqi / var(--ltx-row-part)), calc((100cqi - var(--ltx-row-cols) * var(--ltx-panel-gap, .4rem) - 1px) / var(--ltx-row-fill)));
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_figure>.ltx_flex_cell {
+    flex: 0 1 auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: .1rem calc(var(--ltx-panel-gap, .4rem) / 2);
+    min-width: 0;
+    max-width: 100%;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_figure>.ltx_flex_cell[style*="--ltx-panel-width:"] {
+    width: calc(var(--ltx-panel-width) * var(--ltx-panel-unit) + var(--ltx-panel-gap, .4rem));
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_cell .ltx_caption {
+    overflow-wrap: anywhere;
+  }
+  /* the row of a panel that states no width is no container, which would have none: its line is the outer row's */
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) :is(.ltx_flex_cell:not([style*="--ltx-panel-width:"]),.ltx_flex_cell:not([style*="--ltx-panel-width:"])>*)>.ltx_flex_figure {
+    container-type: normal;
+    width: auto;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) :is(.ltx_flex_cell:not([style*="--ltx-panel-width:"]),.ltx_flex_cell:not([style*="--ltx-panel-width:"])>*)>.ltx_flex_figure>* {
+    --ltx-panel-unit: inherit;
+  }
+  /* 5. a gallery wraps into balanced lines (section 5.4); without round() and the trigonometric functions it stays one row */
+  @supports (width:calc(1px*round(down,tan(atan2(1px,16px)),1))) {
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *).ltx_panels_gallery>.ltx_flex_figure>.ltx_flex_cell[style*="--ltx-panel-width:"] {
+      min-width: 0;
+      --ltx-g-line: calc(100cqi + .5px);
+      --ltx-g-slot: calc(min(var(--ltx-panel-min, 6rem), var(--ltx-print-line) * var(--ltx-row-fill) / var(--ltx-row-cols)) + var(--ltx-panel-gap, .4rem));
+      --ltx-g-fit: clamp(1, round(down, tan(atan2(var(--ltx-g-line), var(--ltx-g-slot))), 1), var(--ltx-row-cols));
+      --ltx-g-rows: round(up, var(--ltx-row-cols) / var(--ltx-g-fit), 1);
+      --ltx-g-n: round(up, var(--ltx-row-cols) / var(--ltx-g-rows), 1);
+      --ltx-g-wrapped: min(1, var(--ltx-row-cols) - var(--ltx-g-n));
+      --ltx-panel-unit: min(calc(100cqi * (1 + 1000 * var(--ltx-g-wrapped))), var(--ltx-line-max), calc((100cqi - var(--ltx-g-n) * var(--ltx-panel-gap, .4rem) - 1px) * var(--ltx-row-cols) / (var(--ltx-row-fill) * var(--ltx-g-n))));
+      width: clamp(calc((100cqi / (var(--ltx-g-n) + 1) + 1px) * var(--ltx-g-wrapped)), calc(var(--ltx-panel-width) * var(--ltx-panel-unit) + var(--ltx-panel-gap, .4rem)), calc((100cqi - 1px) / var(--ltx-g-n) * (1 + 1000 * (1 - var(--ltx-g-wrapped)))));
+    }
+  }
+  /* a row whose fill is not stated (a panel without a width, a page converted before it was) shares its line out: no panel is
+     wider than its share, and none falls on a line of its own where TeX's did not */
+  @media not all and (max-width:40rem) {
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *):not(.ltx_align_floatleft, .ltx_align_floatright) .ltx_flex_figure:not([style*="--ltx-panel-fill:"]>*)>.ltx_flex_cell.ltx_flex_cell[style*="--ltx-panel-width:"] {
+      flex: calc(1000 * var(--ltx-panel-width)) 1 0;
+      max-width: calc(var(--ltx-panel-width) * var(--ltx-panel-unit) + var(--ltx-panel-gap, .4rem));
+      min-width: 0;
+    }
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *):not(.ltx_align_floatleft, .ltx_align_floatright) .ltx_flex_figure:not([style*="--ltx-panel-fill:"]>*):has(>[style*="--ltx-panel-width:"])>.ltx_flex_cell:not([style*="--ltx-panel-width:"]):has(.ltx_flex_figure,.ltx_tabular) {
+      flex: calc(1000 / var(--ltx-row-cols)) 1 0;
+      max-width: max-content;
+    }
+  }
+  /* a table does not shrink: the row stays and the table scrolls in its panel, which has a line of its own on a narrow screen */
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_cell .ltx_tabular[style*="--ltx-panel-width:"] {
+    margin-inline: 0;
+  }
+  @media screen {
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_cell:has(.ltx_tabular,.ltx_transformed_outer) {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  }
+  @media (max-width:40rem) {
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_figure>.ltx_flex_cell.ltx_flex_cell:is(:has(.ltx_tabular),:has(.ltx_transformed_outer):not(:has(.ltx_transformed_inner :is(.ltx_graphics,.ltx_picture)))) {
+      width: 100%;
+    }
+    /* (nor does a formula, in a caption mostly: its panel is no narrower, and the row wraps) */
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_figure>.ltx_flex_cell:has(math):not(:is(:has(.ltx_tabular),:has(.ltx_transformed_outer):not(:has(.ltx_transformed_inner :is(.ltx_graphics,.ltx_picture))))) {
+      min-width: min-content !important;
+    }
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *) .ltx_flex_figure>.ltx_flex_cell:is(:has(.ltx_tabular),:has(.ltx_transformed_outer):not(:has(.ltx_transformed_inner :is(.ltx_graphics,.ltx_picture))),:has(math))>[style*="--ltx-panel-width:"] {
+      --ltx-box-width: 100% !important;
+    }
+  }
+  /* 6. a matrix shrinks to its floor, a table in no panel does not: then they scroll inside their own float */
+  @media screen {
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *):is(.ltx_panels_matrix,:has(:is(.ltx_tabular,.ltx_transformed_outer):not(.ltx_flex_cell *))) {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *).ltx_panels_matrix .ltx_tabular :is(.ltx_td,.ltx_th) {
+    white-space: normal;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):not(:is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]) *).ltx_panels_matrix>.ltx_flex_figure {
+    min-width: min(calc(var(--ltx-row-cols) * (var(--ltx-matrix-min, 4rem) + var(--ltx-panel-gap, .4rem))), calc(var(--ltx-row-fill) * var(--ltx-print-line) + var(--ltx-row-cols) * var(--ltx-panel-gap, .4rem)));
+  }
+  /* (a note's hover preview leaves the scroller, which keeps its place, for the foot of the window: clicked, the note is a popover, in the top layer) */
+  @media screen {
+    :is(.ltx_figure, .ltx_table, .ltx_float)[style*="--ltx-panel-line:"]:not([style*="--ltx-panel-rows:"]):is(.ltx_panels_matrix,:has(.ltx_tabular,.ltx_transformed_outer)) .ltx_note:hover>.ltx_note_outer:not(.ltx_note_outer *) {
+      position: fixed !important;
+      inset: auto 0 0 !important;
+      height: auto !important;
+      max-width: 100%;
+    }
+  }
+}
+/* an image alone in its row, in a float that states no line, fills no more of it than of the narrowest print column (240pt):
+   a 48px licence badge is no banner */
+.ltx_flex_cell.ltx_flex_size_1[style*="--ltx-panel-weight:"] .ltx_graphics:not([style*="--ltx-panel-width:"]):not(:is(.ltx_caption, .ltx_td, .ltx_th, .ltx_transformed_inner, foreignObject, math) *) {
+  width: calc(var(--ltx-panel-weight) / 320 * 100%);
+  height: auto;
+  max-height: none;
+}
+/* an icon beside an author's name keeps its own size, as one in a title or a caption does */
+.ltx_authors .ltx_graphics:is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square):not(.ltx_scalerel *) {
+  width: revert-layer;
+  height: auto;
+  max-height: none;
+}
+
+
+/* Images in a table in a figure stand side by side, on one baseline, as TeX sets them, and a row of images is not broken; a
+   figure too wide for the window scrolls, a note's preview in it stands at the foot of the window. */
+:is(.ltx_figure, .ltx_table, .ltx_float) :is(.ltx_td, .ltx_th) .ltx_graphics:not(foreignObject *, .ltx_scalerel *, math *, .ltx_caption *) {
+  display: inline-block;
+  vertical-align: baseline !important;
+}
+:is(.ltx_figure, .ltx_table, .ltx_float) .ltx_tr > :is(.ltx_td, .ltx_th):not(.ltx_align_justify):has(> .ltx_graphics, > .ltx_text > .ltx_graphics) {
+  white-space: nowrap;
+}
+@media screen {
+  :is(.ltx_figure, .ltx_table, .ltx_float):has(.ltx_tabular .ltx_graphics):not(:is(.ltx_figure, .ltx_table, .ltx_float) *) {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  :is(.ltx_figure, .ltx_table, .ltx_float):has(.ltx_tabular .ltx_graphics) .ltx_note:hover > .ltx_note_outer:not(.ltx_note_outer *) {
+    position: fixed !important;
+    inset: auto 0 0 !important;
+    height: auto !important;
+    max-width: 100%;
+  }
+}
 }  /* end @layer components — known-bug fixes follow in @layer fixes */
 
 @layer fixes {
