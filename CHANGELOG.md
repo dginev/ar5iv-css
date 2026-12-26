@@ -10,7 +10,7 @@ the project follows [semantic versioning](https://semver.org/).
 
 - **Figures have the PDF's proportions**: panels, images and tables in a figure take the share of the line the paper gives them,
   a row stays a row, galleries wrap into balanced lines, and what cannot shrink scrolls in its own figure. Needs the markup of
-  latexml-oxide 0.8.1; older pages keep their rows.
+  latexml-oxide 0.8.1; pages made before it are drawn as they were.
 - **Images in a table in a figure stand side by side**, on one baseline, and no longer cover each other; a figure wider than the
   window scrolls instead of the page. Works on every page.
 - **No empty band under a bold line in Firefox**: a bold text that ends with a line break had a heading's margins there, up to
