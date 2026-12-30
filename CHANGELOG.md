@@ -13,6 +13,10 @@ the project follows [semantic versioning](https://semver.org/).
   latexml-oxide 0.8.1; pages made before it are drawn as they were.
 - **Images in a table in a figure stand side by side**, on one baseline, and no longer cover each other; a figure wider than the
   window scrolls instead of the page. Works on every page.
+- **Tables side by side in a box stand in a row where they fit**: each table of the row has a cell (the markup of
+  latexml-oxide 0.8.1), keeps its own width, and shares what the row has left as the paper's shares; tables that do not
+  fit one line stand one above the other, whole, and only a table wider than its box scrolls. Pages made before are
+  drawn as they were.
 - **No empty band under a bold line in Firefox**: a bold text that ends with a line break had a heading's margins there, up to
   three lines of blank space. Chrome never drew them.
 
