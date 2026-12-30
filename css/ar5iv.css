@@ -5230,6 +5230,34 @@ mfrac > * {
     max-width: 100%;
   }
 }
+/* A box's row of tables (latexml-oxide 0.8.1 sets each table in a panel's cell; 1603.07142 Table 1): the tables stand in a
+   row where each fits whole and share what is left of it as TeX's shares; else they wrap and stand whole, at their own
+   width (1509.02847 Table I, 1811.04248 Tables I-II). Only a table wider than the whole box scrolls, on a screen. */
+:is(.ltx_block, .ltx_inline-block)[style*="--ltx-panel-cols:"] > .ltx_flex_figure > .ltx_flex_cell[style*="--ltx-panel-width:"]:has(> .ltx_tabular) {
+  flex: calc(1000 * var(--ltx-panel-width)) 1 min-content;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  align-self: center;
+}
+/* (the table keeps its own width: the 100% a minipage in a cell is given above would stretch it over its line) */
+:is(.ltx_block, .ltx_inline-block)[style*="--ltx-panel-cols:"] > .ltx_flex_figure > .ltx_flex_cell[style*="--ltx-panel-width:"] > .ltx_tabular {
+  margin: 0 auto;
+  max-width: 100%;
+  width: auto !important;
+  min-width: min(100%, var(--ltx-box-width, 0px));
+}
+@media screen {
+  :is(.ltx_block, .ltx_inline-block)[style*="--ltx-panel-cols:"] > .ltx_flex_figure > .ltx_flex_cell[style*="--ltx-panel-width:"]:has(> .ltx_tabular) {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+@media (width <= 40rem) {
+  :is(.ltx_block, .ltx_inline-block)[style*="--ltx-panel-cols:"] > .ltx_flex_figure > .ltx_flex_cell[style*="--ltx-panel-width:"]:has(> .ltx_tabular) {
+    flex-basis: 100%;
+  }
+}
 }  /* end @layer components — known-bug fixes follow in @layer fixes */
 
 @layer fixes {
