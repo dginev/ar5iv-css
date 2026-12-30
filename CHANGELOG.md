@@ -6,6 +6,11 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.15 — 2026-12-30
+
+A patch release for figures and tables: the panels of a figure have the PDF's proportions, and tables set side by side
+stand in a row where they fit.
+
 ### Fixed
 
 - **Figures have the PDF's proportions**: panels, images and tables in a figure take the share of the line the paper gives them,
