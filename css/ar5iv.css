@@ -4117,10 +4117,12 @@ span.ltx_eqn_table {
   max-width: 100%;
 }
 /* CSS tables ignore colspan, so a row of one spanning cell (\intertext, a
-   constraint) is a block across the display, not a cell of the first column. */
-span.ltx_eqn_table > span:not([class]):has(> .ltx_eqn_row > .ltx_eqn_cell[colspan]:only-child),
-span.ltx_eqn_table > span:not([class]) > .ltx_eqn_row:has(> .ltx_eqn_cell[colspan]:only-child),
-span.ltx_eqn_table > span:not([class]) > .ltx_eqn_row > .ltx_eqn_cell[colspan]:only-child {
+   constraint) is a block across the display, not a cell of the first column.
+   The cell says so by attribute (pages up to latexml-oxide 0.8.0) or by class
+   (from 0.8.1: HTML allows colspan on td and th only). */
+span.ltx_eqn_table > span:not([class]):has(> .ltx_eqn_row > .ltx_eqn_cell:is([colspan], .ltx_colspan):only-child),
+span.ltx_eqn_table > span:not([class]) > .ltx_eqn_row:has(> .ltx_eqn_cell:is([colspan], .ltx_colspan):only-child),
+span.ltx_eqn_table > span:not([class]) > .ltx_eqn_row > .ltx_eqn_cell:is([colspan], .ltx_colspan):only-child {
   display: block;
 }
 .ltx_eqn_row {
@@ -4759,6 +4761,38 @@ span.ltx_framed {
 .ltx_ulem_sout,
 .ltx_ulem_xout {
   text-decoration: line-through;
+}
+/* cancel.sty in running text: a stroke from corner to corner of the cancelled words, as the PDF draws it, in the
+   element's colour (\CancelColor); each line of a broken passage has its own. A level strike only where the browser
+   cannot paint the gradient. Classes of latexml-oxide 0.8.1; in a formula the stroke is the formula's own. A gradient
+   "to bottom right" has its middle line from the lower left corner to the upper right one: \cancel's stroke. */
+:is(.ltx_cancel_up, .ltx_cancel_down) {
+  --ltx-cancel-up: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 0.035em),
+    currentColor calc(50% - 0.035em),
+    currentColor calc(50% + 0.035em),
+    transparent calc(50% + 0.035em)
+  );
+  --ltx-cancel-down: linear-gradient(
+    to top right,
+    transparent calc(50% - 0.035em),
+    currentColor calc(50% - 0.035em),
+    currentColor calc(50% + 0.035em),
+    transparent calc(50% + 0.035em)
+  );
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ltx_cancel_up {
+  background-image: var(--ltx-cancel-up);
+}
+.ltx_cancel_down {
+  background-image: var(--ltx-cancel-down);
+}
+.ltx_cancel_up.ltx_cancel_down {
+  background-image: var(--ltx-cancel-up), var(--ltx-cancel-down);
 }
 /* A formula is a box no text decoration reaches (`\underline{$0.541$}`, 2304.09409 S4.T1), and so are its symbols: there
    the line is a border under the whole text, or under the symbol, and a strike is painted over it. */
