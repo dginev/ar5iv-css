@@ -6,6 +6,10 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.16 — 2026-12-30
+
+A patch release for two markup changes of latexml-oxide 0.8.1: the spanning cell of a display in a note, and cancelled text.
+
 ### Fixed
 
 - **A text row of a display in a footnote or caption runs across the display** on pages of latexml-oxide 0.8.1 too, where
