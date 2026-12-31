@@ -6,6 +6,13 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+### Fixed
+
+- **A text row of a display in a footnote or caption runs across the display** on pages of latexml-oxide 0.8.1 too, where
+  the spanning cell says so by class (`ltx_colspan`) and no longer by a `colspan` attribute HTML allows only on table cells.
+- **`\cancel`, `\bcancel` and `\xcancel` in running text are diagonal strokes**, in the colour of `\CancelColor`, each line of
+  a broken passage with its own; they were a level strike. Needs the classes of latexml-oxide 0.8.1.
+
 ## 0.9.15 — 2026-12-30
 
 A patch release for figures and tables: the panels of a figure have the PDF's proportions, and tables set side by side
