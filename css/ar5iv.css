@@ -3350,6 +3350,13 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
      LTR even in an RTL document. Line numbers, indentation, and
      monospace columns all assume left-to-right flow. */
   text-align: left;
+  --ltx-listing-size: 1em;
+}
+/* the size of the text around a listing (registered, or `1em` would be read where it is used) */
+@property --ltx-listing-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 16px;
 }
 .ltx_framed > .ltx_listing {
   margin-bottom: 0rem;
@@ -3432,6 +3439,22 @@ div:is(.ltx_p, .ltx_inline-logical-block, .ltx_inline-sectional-block, .ltx_inli
   /* default font-size for a listing line, as sometimes text doesn't have a wrapper,
      e.g. see the leading "#" in 2109.04981, figure 5 */
   font-size: 0.7rem;
+}
+/* Text with a size of its own (`basicstyle=\scriptsize`) takes it from the text around the listing, once: from the line's
+   0.7rem it came out at 8px (2203.07814 "Example Input/Output", ar5iv issue 268); never below 0.6rem, as in a table. Not the
+   line numbers, a size inside another (a part of that one), or a drawing's text, whose frame would not hold it (2605.12521). */
+.ltx_listing .ltx_listingline [style*="--ltx-font-scale:"]:not(.ltx_tag_listingline *, .ltx_listingline [style*="--ltx-font-scale:"] *, svg *) {
+  font-size: max(calc(var(--ltx-font-scale) * var(--ltx-listing-size)), 0.6rem) !important;
+}
+/* A formula of a sized algorithm states its size as `mathsize` alone, which CSS cannot read as a number: its first digit
+   is near enough to stand beside that text (2601.05827, 2602.12681). */
+.ltx_listing .ltx_listingline > math:is([mathsize^="0.5"], [mathsize^="0.6"], [mathsize^="0.7"], [mathsize^="0.8"], [mathsize^="0.9"]):not(svg *) {
+  font-size: max(calc(var(--math-scale) * var(--ltx-listing-size)), 0.6rem);
+  &[mathsize^="0.5"] { --math-scale: 0.5; }
+  &[mathsize^="0.6"] { --math-scale: 0.65; }
+  &[mathsize^="0.7"] { --math-scale: 0.7; }
+  &[mathsize^="0.8"] { --math-scale: 0.8; }
+  &[mathsize^="0.9"] { --math-scale: 0.9; }
 }
 /* Algorithm listings (algorithmicx / algpseudocode in an `algorithm` float →
    `.ltx_float_algorithm`; algorithm2e → `.ltx_algorithm`) lay out with MARKUP — a
@@ -4649,6 +4672,15 @@ dl.ltx_description.ltx_description_multiline > dd.ltx_item {
   content: none;
 }
 
+/* No text of a table is set below 0.6rem: a `\tiny` one is 50% (1611.02036 Tables 1 to 3, ar5iv issue 163). Taken once, at
+   the outermost size; a formula follows its text, its scripts keep their ratio. Not in an index, a formula or a drawing,
+   whose places are measured for the author's size. A `\resizebox` table has its scale undone above, so it counts too. */
+:is(.ltx_table, .ltx_tabular) [style*="--ltx-font-scale:"]:not(:is(.ltx_table, .ltx_tabular) [style*="--ltx-font-scale:"] *, sup *, sub *, math *, svg *, .ltx_listing *) {
+  font-size: max(calc(var(--ltx-font-scale) * 1em), 0.6rem) !important;
+}
+:is(.ltx_table, .ltx_tabular) math:is([mathsize^="0.3"], [mathsize^="0.4"], [mathsize^="0.5"]):not([style*="--ltx-font-scale:"] *, sup *, sub *, svg *, .ltx_listing *) {
+  font-size: max(0.5em, 0.6rem);
+}
 /* see the last table in 1607.01446 for why
    th should be nowrap;
   TODO: Maybe our latexml data model needs to evolve to add classes,

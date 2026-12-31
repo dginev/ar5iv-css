@@ -6,6 +6,18 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.18 — 2026-12-31
+
+A patch release for text that was too small to read: sized code listings and `\tiny` tables.
+
+### Fixed
+
+- **Code listings with a size of their own are readable** (ar5iv issue 268): the author's size was taken from a line that is already
+  small, so `\scriptsize` code came out at 7.84px; it is 11.2px now. Algorithms and their formulas follow the same rule. Listings
+  without a size, line numbers and code inside a drawing keep their size.
+- **No text of a table is smaller than 0.6rem** (ar5iv issue 163): `\tiny` cells, notes and captions were 8px and are 9.6px, in
+  tables scaled by `\resizebox` too. A table that just filled the column may break some of its cells over two lines.
+
 ## 0.9.17 — 2026-12-31
 
 A patch release for tables in formulas, ready for the markup of latexml-oxide 0.8.1.
