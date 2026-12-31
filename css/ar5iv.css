@@ -2496,6 +2496,29 @@ mtext > .ltx_graphics,
   height: auto;
   max-height: var(--main-width);
 }
+/* Deeper in the panel (a paragraph, a \resizebox, a drawn label's block) the caps of a lone image above win, and a square or
+   portrait one took its file's own size and ran under the next panel (2011.06276 Fig. 6): the panel's box is its limit, as
+   it is a landscape one's. The one image of a panel's own block fills it (2205.09766 Fig. 2, 2411.08121 Fig. 2). */
+@media only screen and (width > 52rem) {
+  .ltx_flex_figure
+    > .ltx_flex_cell
+    > *
+    :is(img, object).ltx_graphics:is(.ltx_img_portrait, .ltx_img_square):not(:where(.ltx_td, .ltx_th, .ltx_caption, foreignObject) *) {
+    max-width: 100%;
+
+    &.ltx_img_portrait {
+      max-width: min(100%, calc(var(--main-width) / 1.33));
+    }
+  }
+}
+.ltx_flex_cell
+  > .ltx_figure_panel
+  > .ltx_block:not(:has(> .ltx_graphics ~ .ltx_graphics))
+  > .ltx_graphics:is(.ltx_img_landscape, .ltx_img_portrait, .ltx_img_square) {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
 /* A framed image (`\fbox{\includegraphics…}`) in a gallery cell stays in its cell, as TeX's panel box holds it: the
    frame is capped at the cell, border inside, so the image's width resolves against the frame (2406.02507).
    `:is(img, object)` outranks the generic `.ltx_img_*` caps above, whose 39rem would win in a cell. */
