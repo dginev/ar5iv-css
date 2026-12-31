@@ -6,6 +6,20 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.17 — 2026-12-31
+
+A patch release for tables in formulas, ready for the markup of latexml-oxide 0.8.1.
+
+### Fixed
+
+- **Matrices and `cases` have TeX's column gap in Chrome**: the browser's own cell padding, 0.8em between two columns; it was 0.2rem,
+  a third of the gap in the PDF.
+- **A matrix or `cases` inside `split` or `aligned` keeps its column gap**: the zero gap of the outer table is its own cells' only.
+- **The author's gaps and alignments are read from the classes and custom properties of latexml-oxide 0.8.1** (`ltx_nocolsep`,
+  `ltx_align_*`, `--ltx-colsep`, `--ltx-rowsep`), which replace attributes MathML Core does not have. Pages made before are drawn as
+  the attributes say, in Firefox with the spacing they had.
+- **A framed part of a formula stays on its line in Chrome** (`\fcolorbox` in math); its symbols stood one above the other.
+
 ## 0.9.16 — 2026-12-30
 
 A patch release for two markup changes of latexml-oxide 0.8.1: the spanning cell of a display in a note, and cancelled text.
