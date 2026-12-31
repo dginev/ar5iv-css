@@ -6,6 +6,18 @@ the project follows [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.19 — 2026-12-31
+
+A patch release for figures of several panels.
+
+### Fixed
+
+- **A panel's image no longer covers the next panel**: a square or tall image that stands deeper in its panel (in a paragraph, a
+  `\resizebox`, a box with a drawn label) was shown at its file's own size, over its neighbour or in a column of its own (arXiv
+  2011.06276, figure 6). It is held to its panel now, as a wide image always was. Photographs in table cells and pages at phone
+  width are unchanged.
+- **The one image of a panel's own block fills the panel** (arXiv 2205.09766, figure 2).
+
 ## 0.9.18 — 2026-12-31
 
 A patch release for text that was too small to read: sized code listings and `\tiny` tables.
