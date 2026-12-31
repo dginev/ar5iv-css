@@ -298,24 +298,49 @@ mjx-container {
 .ltx_p.ltx_align_center > math > * {
   white-space: nowrap;
 }
-/* Rows keep the browser's own 0.5ex above and below, so that a row of digits or dots does not touch the
-   one above it (TeX gives each row a strut); the columns sit closer than its 0.4em. */
+/* The browser's own padding (MathML Core): rows of digits or dots do not touch (TeX gives each row a strut), and the
+   columns of a matrix stand 0.8em apart, near TeX's twice \arraycolsep. */
 mtd {
-  padding: 0.5ex 0.1rem;
+  padding: 0.5ex 0.4em;
 }
-/* An `aligned`/`split` table (columnspacing="0pt") meets its columns at the relation, as TeX
-   does: its cells carry no padding (latexml-oxide issue 756). Mirrors latexml-oxide's LaTeXML.css. */
-math mtable[columnspacing="0pt"] mtd {
+/* An `aligned`/`split` table (class ltx_nocolsep; columnspacing="0pt" on pages made before latexml-oxide 0.8.1) meets
+   its columns at the relation, as TeX does: its own cells carry no padding (latexml-oxide issue 756), those of a matrix
+   inside it do. These rules mirror latexml-oxide's LaTeXML.css. */
+math mtable:is(.ltx_nocolsep, [columnspacing="0pt"], [columnspacing="0.0pt"]) > mtr > mtd {
   padding-left: 0;
   padding-right: 0;
 }
-/* MathML Core dropped `columnalign`, and Chrome sets a `columnalign="right"` cell flush left,
-   so the left column of an `aligned` did not meet its relation (latexml-oxide issues 809, 755).
-   Mirrors latexml-oxide's LaTeXML.css. */
-math mtd[columnalign="right"] {
+/* The author's own column and row gap (\arraycolsep, \arraystretch): half of the column gap on each side of a cell, the
+   row gap between two rows and not outside them. */
+math mtable[style*="--ltx-colsep:"] > mtr > mtd {
+  padding-left: var(--ltx-colsep);
+  padding-right: var(--ltx-colsep);
+}
+math mtable[style*="--ltx-rowsep:"] > mtr:not(:first-child) > mtd {
+  padding-top: calc(0.5ex + var(--ltx-rowsep) / 2);
+}
+math mtable[style*="--ltx-rowsep:"] > mtr:not(:last-child) > mtd {
+  padding-bottom: calc(0.5ex + var(--ltx-rowsep) / 2);
+}
+/* Pages made before latexml-oxide 0.8.1 state the gap by attribute, which Firefox adds to the padding (Chrome ignores it). */
+@supports (-moz-appearance: none) {
+  math mtable[columnspacing] > mtr > mtd {
+    padding-left: 0.1rem;
+    padding-right: 0.1rem;
+  }
+  math mtable:is([columnspacing="0pt"], [columnspacing="0.0pt"]) > mtr > mtd {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+/* MathML Core has no `columnalign` (class ltx_align_* since latexml-oxide 0.8.1), and Chrome sets a right-aligned cell
+   flush left, so the left column of an `aligned` did not meet its relation (latexml-oxide issues 809, 755). */
+math mtd:is(.ltx_align_right, [columnalign="right"]) {
+  text-align: right;
   justify-items: end;
 }
-math mtd[columnalign="left"] {
+math mtd:is(.ltx_align_left, [columnalign="left"]) {
+  text-align: left;
   justify-items: start;
 }
 /* A coloured row of empty cells is a line high, as TeX's strut makes it (2110.06084); a row without colour is a rule. */
@@ -328,6 +353,10 @@ math mtr:is([mathbackground], :has(> mtd[mathbackground])):not(:has(> mtd:not(:e
    line-height: 1 trims the full-size line Firefox gives each row; a table nested in such a cell (a pmatrix
    in a smallmatrix) keeps its own row height.
    Mirrors latexml-oxide's LaTeXML.css. */
+:where(mtable.ltx_scriptstyle_array) > mtr > mtd {
+  padding-left: 0.1rem;
+  padding-right: 0.1rem;
+}
 math mtable.ltx_scriptstyle_array > mtr > mtd {
   padding-top: 0.15ex;
   padding-bottom: 0.15ex;
@@ -4025,6 +4054,7 @@ span.ltx_transformed_inner,
   font-family: sans-serif;
   font-style: italic;
 }
+.ltx_mathvariant_sans-serif-bold-italic,
 .ltx_mathvariant_bold-sans-serif-italic {
   font-family: sans-serif;
   font-style: italic;
@@ -4712,6 +4742,18 @@ span.ltx_framed {
 .ltx_framed_underline:not(:empty),
 .ltx_framed_topbottom:not(:empty) {
   display: inline-block;
+}
+/* a framed part of a formula (`\fcolorbox` in math) stays a row of the formula */
+mrow:is(
+  .ltx_framed_rectangle,
+  .ltx_framed_top,
+  .ltx_framed_left,
+  .ltx_framed_right,
+  .ltx_framed_bottom,
+  .ltx_framed_underline,
+  .ltx_framed_topbottom
+):not(:empty) {
+  display: revert;
 }
 /* specific features */
 .ltx_framed_rectangle {
